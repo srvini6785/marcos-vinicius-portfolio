@@ -1,27 +1,138 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#121212">
-  <meta name="description" content="Contato de Marcos Vinicius: perfil do GitHub e Discord.">
+  <meta name="theme-color" content="#07080c">
+  <meta name="description" content="Contato de Marcos Vinicius â€” GitHub, Discord e presenÃ§a online.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Contato — Marcos Vinicius">
+  <meta property="og:title" content="Contato â€” Marcos Vinicius">
   <meta property="og:description" content="Fale com Marcos Vinicius pelo GitHub ou Discord.">
-  <title>Contato | Marcos Vinicius</title>
+  <title>Contato â€” Marcos Vinicius</title>
   <script>
-    (() => { try { const saved=localStorage.getItem('mv-portfolio-theme'); const light=window.matchMedia('(prefers-color-scheme: light)').matches; document.documentElement.dataset.theme=saved||(light?'light':'dark'); } catch { document.documentElement.dataset.theme='dark'; } })();
+    (() => { try { const t = localStorage.getItem('mv-theme'); const light = window.matchMedia('(prefers-color-scheme: light)').matches; document.documentElement.dataset.theme = t || (light ? 'light' : 'dark'); } catch { document.documentElement.dataset.theme = 'dark'; } })();
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
-  <script src="assets/js/i18n.js" defer></script><script src="assets/js/main.js" defer></script>
-</head><body><a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-  <header class="topbar"><a class="wordmark" href="index.html" aria-label="Marcos Vinicius, início">MV<span> /</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button><nav id="primary-nav" class="nav" aria-label="Navegação principal"><a href="index.html" data-page="index.html">Início</a><a href="svr.html" data-page="svr.html">SVR</a><a href="projetos.html" data-page="projetos.html">Projetos</a><a href="sistemas.html" data-page="sistemas.html">Sistemas</a><a href="contato.html" data-page="contato.html">Contato</a></nav><button class="theme-toggle" type="button" aria-label="Mudar para tema claro" aria-pressed="false"><span class="theme-symbol" aria-hidden="true">☼</span><span class="theme-label">Tema claro</span></button><label class="sr-only" for="language-select">Idioma</label><select id="language-select" class="language-select" aria-label="Idioma"><option value="pt-BR">PT-BR</option><option value="en">EN</option><option value="es">ES</option><option value="fr">FR</option><option value="de">DE</option></select></header><div class="reading-progress" aria-hidden="true"><span></span></div>
-  <main id="conteudo"><section class="contact section-wrap" id="inicio"><div class="contact-top"><span class="mono">05 / CONTATO</span><h1>Vamos falar<br>de <em>software.</em></h1></div><p class="contact-intro">Entre em contato pelo GitHub ou pelo Discord.</p><div class="contact-links"><a href="https://github.com/srvini6785" target="_blank" rel="noopener noreferrer"><svg class="brand-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.729.083-.729 1.205.084 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.776.42-1.305.763-1.605-2.665-.304-5.467-1.333-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.536-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.046.138 3.003.404 2.291-1.552 3.297-1.23 3.297-1.23.655 1.652.243 2.873.12 3.176.77.84 1.235 1.91 1.235 3.221 0 4.61-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .322.216.694.825.576C20.565 22.092 24 17.593 24 12c0-6.627-5.373-12-12-12"/></svg><span class="mono">GITHUB</span><strong>github.com/srvini6785</strong><b>↗</b></a><a href="#discord"><svg class="brand-icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M13.487-.002c.936 0 1.693.758 1.738 1.65v14.35l-1.783-1.515-.98-.892-1.07-.935.446 1.47h-9.36c-.935 0-1.693-.712-1.693-1.648V1.647c0-.89.758-1.65 1.694-1.65h11.007zm-4.08 3.788h-.02l-.134.134c1.382.4 2.05 1.025 2.05 1.025-.89-.446-1.694-.668-2.496-.758-.58-.09-1.16-.044-1.65 0h-.132c-.312 0-.98.134-1.872.49-.312.134-.49.223-.49.223s.668-.668 2.14-1.025l-.09-.09s-1.115-.043-2.318.848c0 0-1.203 2.095-1.203 4.68 0 0 .668 1.158 2.495 1.203 0 0 .268-.356.535-.668-1.025-.312-1.426-.936-1.426-.936s.09.044.223.133h.044c.02 0 .032.01.042.02l.004.005c.01.01.022.02.043.02.223.09.445.178.624.267.312.134.713.268 1.203.357.624.09 1.337.134 2.14 0 .4-.09.8-.178 1.203-.357.267-.133.58-.267.935-.49 0 0-.4.624-1.47.936.223.312.535.668.535.668 1.827-.043 2.54-1.202 2.584-1.157 0-2.585-1.203-4.68-1.203-4.68-1.09-.808-2.108-.847-2.29-.847h-.007zm.113 2.942c.468 0 .847.4.847.89 0 .493-.38.892-.847.892-.467 0-.846-.4-.846-.89 0-.493.38-.892.846-.892zm-3.03 0c.467 0 .846.4.846.89 0 .493-.38.892-.846.892-.468 0-.847-.4-.847-.89 0-.493.38-.892.847-.892z"/></svg><span class="mono">DISCORD</span><strong>@nlyny</strong><b>↓</b></a></div></section>
-    <section class="section-wrap discord-section" id="discord"><div class="discord-head"><span class="mono">DISCORD / PERFIL</span><span id="discord-connection-label" class="mono">INTEGRAÇÃO DO DISCORD</span></div><div class="discord-grid"><div><h2>Perfil e<br>presença.</h2><p>Perfil público <strong>@nlyny</strong>. O cartão mostra o status recebido do Discord enquanto a integração do portfólio estiver conectada; a página atualiza a cada 30 segundos.</p><div class="tags"><span>Perfil: @nlyny</span><span>Atualização da página: 30 s</span></div></div><aside class="presence" aria-live="polite" data-endpoint="/api/discord/profile"><div class="presence-label mono"><span class="presence-dot"></span><span id="presence-status">STATUS INDISPONÍVEL</span></div><div class="presence-user"><div class="avatar" id="discord-avatar" aria-hidden="true">N</div><div><strong id="discord-name">@nlyny</strong><span id="discord-detail">Perfil do Discord</span></div></div><p id="discord-activity" class="presence-activity">Aguardando dados de presença do Discord.</p><div class="presence-actions"><a id="discord-profile-link" href="https://discord.com/users/1391275957121192037" target="_blank" rel="noopener noreferrer" class="text-link">Abrir perfil <span>↗</span></a><button id="copy-discord" class="copy-button" type="button">Copiar @nlyny</button></div><p class="presence-foot mono">DISCORD · @NLYNY</p></aside></div></section>
-    <section class="section-wrap architecture"><span class="mono">INTEGRAÇÃO DO PERFIL</span><div class="flow-line"><span>Discord Gateway</span><i>→</i><span>Serviço Node</span><i>→</i><span>API do portfólio</span><i>→</i><span>Card</span></div><p>O backend recebe os eventos de presença disponíveis no servidor do Discord e entrega um resumo para este cartão. A página atualiza os dados a cada 30 segundos e identifica quando a conexão não está ativa.</p></section>
-  </main><footer class="footer section-wrap"><a href="index.html">Marcos Vinicius</a><span class="mono">GITHUB · DISCORD</span><a href="#inicio">VOLTAR AO TOPO ↑</a><nav class="footer-nav" aria-label="Navegação do rodapé"><a href="index.html">Início</a><a href="svr.html">SVR</a><a href="projetos.html">Projetos</a><a href="sistemas.html">Sistemas</a><a href="contato.html">Contato</a></nav></footer></body>
+  <script src="assets/js/i18n.js" defer></script>
+  <script type="module" src="src/js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteÃºdo</a>
+  <div class="ambient"><div class="ambient-orb orb-a"></div><div class="ambient-orb orb-b"></div><div class="ambient-grid"></div></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="page-shell">
+    <header class="site-header" data-header>
+      <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="Marcos Vinicius â€” inÃ­cio"><span class="brand-mark">MV</span><span class="brand-name">Marcos Vinicius</span></a>
+        <nav class="primary-nav" id="primary-nav" aria-label="NavegaÃ§Ã£o principal">
+          <a href="index.html" data-page="index.html">InÃ­cio</a>
+          <a href="projetos.html" data-page="projetos.html">Projetos</a>
+          <a href="sobre.html" data-page="sobre.html">Sobre</a>
+          <a href="sistemas.html" data-page="sistemas.html">Sistemas</a>
+          <a href="contato.html" data-page="contato.html">Contato</a>
+        </nav>
+        <div class="header-actions">
+          <div class="lang-switch" data-lang-switch>
+            <button class="lang-current" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Idioma"><span class="lang-current-code">PT</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="lang-menu" role="listbox">
+              <button role="option" data-lang="pt-BR" aria-selected="true">PortuguÃªs</button>
+              <button role="option" data-lang="en" aria-selected="false">English</button>
+              <button role="option" data-lang="es" aria-selected="false">EspaÃ±ol</button>
+              <button role="option" data-lang="fr" aria-selected="false">FranÃ§ais</button>
+              <button role="option" data-lang="de" aria-selected="false">Deutsch</button>
+            </div>
+          </div>
+          <button class="theme-toggle" type="button" aria-label="Alternar tema" data-theme-toggle>
+            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          </button>
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Abrir menu"><span></span><span></span></button>
+        </div>
+      </div>
+    </header>
+    <div class="reading-progress" aria-hidden="true"><span></span></div>
+
+    <main id="conteudo">
+      <section class="section page-hero">
+        <div class="container">
+          <p class="eyebrow"><span class="eyebrow-line"></span><span>Contato</span></p>
+          <h1 class="display-title">Vamos <span class="accent">conversar.</span></h1>
+          <p class="section-desc">Se vocÃª tem um projeto, uma ideia ou sÃ³ quer trocar uma ideia sobre software, me encontra por aqui.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container contact-grid">
+          <div class="contact-channels" data-reveal>
+            <a class="contact-card" href="https://github.com/srvini6785" target="_blank" rel="noopener noreferrer">
+              <div class="contact-card-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.729.083-.729 1.205.084 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.776.42-1.305.763-1.605-2.665-.304-5.467-1.333-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.536-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.046.138 3.003.404 2.291-1.552 3.297-1.23 3.297-1.23.655 1.652.243 2.873.12 3.176.77.84 1.235 1.91 1.235 3.221 0 4.61-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .322.216.694.825.576C20.565 22.092 24 17.593 24 12c0-6.627-5.373-12-12-12"/></svg>
+              </div>
+              <div class="contact-card-body">
+                <span class="mono">GitHub</span>
+                <strong>github.com/srvini6785</strong>
+                <p>RepositÃ³rios, cÃ³digo e experimentos.</p>
+              </div>
+              <span class="contact-card-arrow">â†—</span>
+            </a>
+
+            <a class="contact-card" href="https://discord.com/users/1391275957121192037" target="_blank" rel="noopener noreferrer" id="discord-profile-link">
+              <div class="contact-card-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+              </div>
+              <div class="contact-card-body">
+                <span class="mono">Discord</span>
+                <strong>@nlyny</strong>
+                <p>Canal direto para conversar.</p>
+              </div>
+              <span class="contact-card-arrow">â†—</span>
+            </a>
+          </div>
+
+          <aside class="presence-card" data-reveal data-endpoint="/api/discord/profile" aria-live="polite">
+            <div class="presence-head">
+              <span class="mono">PresenÃ§a Discord</span>
+              <span class="presence-live" id="presence-status"><span class="presence-dot"></span> IndisponÃ­vel</span>
+            </div>
+            <div class="presence-user">
+              <div class="avatar" id="discord-avatar">N</div>
+              <div>
+                <strong id="discord-name">@nlyny</strong>
+                <span id="discord-detail" class="muted">Perfil do Discord</span>
+              </div>
+            </div>
+            <p id="discord-activity" class="presence-activity muted">Aguardando dados de presenÃ§a do Discord.</p>
+            <div class="presence-actions">
+              <button id="copy-discord" class="btn btn-ghost btn-sm" type="button">Copiar @nlyny</button>
+            </div>
+            <p class="presence-foot mono">Atualiza a cada 30s Â· Discord Gateway</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section section-sm">
+        <div class="container">
+          <div class="info-strip">
+            <span class="mono">IntegraÃ§Ã£o</span>
+            <p class="muted">O card de presenÃ§a lÃª um resumo servido por <code>/api/discord/profile</code>, alimentado por um bot Node.js conectado ao Discord Gateway. Se a integraÃ§Ã£o estiver offline, o card mostra estado indisponÃ­vel com clareza â€” sem dados inventados.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a class="brand brand-sm" href="index.html"><span class="brand-mark">MV</span></a>
+        <p class="footer-copy">Â© <span data-year></span> Marcos Vinicius. ConstruÃ­do com cuidado.</p>
+        <div class="footer-links">
+          <a href="https://github.com/srvini6785" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="contato.html">Contato</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
 </html>
-
-
-
-

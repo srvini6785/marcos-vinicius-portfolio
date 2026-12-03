@@ -7,10 +7,20 @@
     "node": ">=20"
   },
   "scripts": {
-    "start": "node server.js",
-    "build:pages": "node scripts/build-pages.js"
+    "dev": "vite",
+    "start": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "build:pages": "vite build"
   },
   "dependencies": {
-    "express": "^5.1.0"
+    "@fontsource/inter": "^5.2.5",
+    "@fontsource/space-grotesk": "^5.2.8",
+    "gsap": "^3.12.7",
+    "lenis": "^1.2.3",
+    "ogl": "^1.0.11"
+  },
+  "devDependencies": {
+    "vite": "^6.2.1"
   }
 }
