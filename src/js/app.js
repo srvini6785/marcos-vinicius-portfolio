@@ -1,4 +1,4 @@
-﻿import { projects, getFeaturedProjects, getProjectsByCategory, STAGE_LABELS, CATEGORY_LABELS } from '../data/projects.js';
+import { projects, getFeaturedProjects, getProjectsByCategory, STAGE_LABELS, CATEGORY_LABELS } from '../data/projects.js';
 
 import gsap from 'gsap';
 
@@ -6,7 +6,7 @@ const $ = (s, ctx = document) => ctx.querySelector(s);
 const $$ = (s, ctx = document) => Array.from(ctx.querySelectorAll(s));
 const prefersReduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* â”€â”€ Theme â”€â”€ */
+/* ── Theme ── */
 function initTheme() {
   const root = document.documentElement;
   const key = 'mv-theme';
@@ -23,7 +23,7 @@ function initTheme() {
     toggle.setAttribute('aria-label', label);
     toggle.title = label;
     const icon = toggle.querySelector('.theme-icon');
-    if (icon) icon.textContent = isDark ? 'â˜€' : 'â˜¾';
+    if (icon) icon.textContent = isDark ? '☀' : '☾';
   };
   syncLabel();
   toggle?.addEventListener('click', () => {
@@ -34,7 +34,7 @@ function initTheme() {
   });
 }
 
-/* â”€â”€ Nav â”€â”€ */
+/* ── Nav ── */
 function initNav() {
   const header = $('.site-header');
   const toggle = $('.menu-toggle');
@@ -65,7 +65,7 @@ function initNav() {
   });
 }
 
-/* â”€â”€ Reveal â”€â”€ */
+/* ── Reveal ── */
 function initReveal() {
   const items = $$('[data-reveal]');
   if (!items.length) return;
@@ -84,7 +84,7 @@ function initReveal() {
   });
 }
 
-/* â”€â”€ Smooth scroll (Lenis lazy) â”€â”€ */
+/* ── Smooth scroll (Lenis lazy) ── */
 async function initLenis() {
   if (prefersReduced()) return;
   try {
@@ -105,7 +105,7 @@ async function initLenis() {
   } catch { /* fallback: native smooth scroll */ }
 }
 
-/* â”€â”€ Hero word reveal â”€â”€ */
+/* ── Hero word reveal ── */
 function initHeroReveal() {
   const title = $('.hero-title[data-split]');
   if (!title || prefersReduced()) return;
@@ -128,7 +128,7 @@ function initHeroReveal() {
   }));
 }
 
-/* â”€â”€ Counters â”€â”€ */
+/* ── Counters ── */
 function initCounters() {
   const counters = $$('[data-count-to]');
   if (!counters.length) return;
@@ -155,7 +155,7 @@ function initCounters() {
   counters.forEach((c) => io.observe(c));
 }
 
-/* â”€â”€ Magnetic buttons â”€â”€ */
+/* ── Magnetic buttons ── */
 function initMagnetic() {
   if (prefersReduced() || window.matchMedia('(pointer: coarse)').matches) return;
   $$('.magnetic').forEach((btn) => {
@@ -169,7 +169,7 @@ function initMagnetic() {
   });
 }
 
-/* â”€â”€ Cursor glow â”€â”€ */
+/* ── Cursor glow ── */
 function initCursorGlow() {
   if (prefersReduced() || window.matchMedia('(pointer: coarse)').matches) return;
   const glow = document.createElement('div');
@@ -186,7 +186,7 @@ function initCursorGlow() {
   requestAnimationFrame(loop);
 }
 
-/* â”€â”€ Projects rendering â”€â”€ */
+/* ── Projects rendering ── */
 function locale() { return window.portfolioI18n?.locale || document.documentElement.lang || 'pt-BR'; }
 function t(key) { return window.portfolioI18n?.t?.(key) || key; }
 function pick(obj) { if (!obj) return ''; if (typeof obj === 'string') return obj; return obj[locale()] || obj['pt-BR'] || Object.values(obj)[0] || ''; }
@@ -242,7 +242,7 @@ function initProjectsPage() {
   }));
 }
 
-/* â”€â”€ Case page â”€â”€ */
+/* ── Case page ── */
 function initCasePage() {
   const root = document.body.dataset.case;
   if (!root) return;
@@ -268,21 +268,21 @@ function initCasePage() {
     let html = '';
     if (gh) html += `<a class="btn btn-primary magnetic" href="${gh}" target="_blank" rel="noopener noreferrer">GitHub <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></a>`;
     if (demo) html += `<a class="btn btn-ghost magnetic" href="${demo}" target="_blank" rel="noopener noreferrer">Demo</a>`;
-    if (!gh && !demo) html += `<span class="badge badge-plan">${locale().startsWith('pt') ? 'CÃ³digo sob solicitaÃ§Ã£o / privado' : 'Code on request / private'}</span>`;
+    if (!gh && !demo) html += `<span class="badge badge-plan">${locale().startsWith('pt') ? 'Código sob solicitação / privado' : 'Code on request / private'}</span>`;
     links.innerHTML = html;
   }
   // update title
   const name = pick(p.name);
-  document.title = `${name} â€” Case | Marcos Vinicius`;
+  document.title = `${name} — Case | Marcos Vinicius`;
   const metaDesc = document.querySelector('meta[name="description"]');
   if (metaDesc) metaDesc.setAttribute('content', pick(p.tagline));
 }
 
-/* â”€â”€ Command palette â”€â”€ */
+/* ── Command palette ── */
 function initCommandPalette() {
   const overlay = document.createElement('div');
   overlay.className = 'cmdk-overlay';
-  overlay.innerHTML = `<div class="cmdk" role="dialog" aria-modal="true" aria-label="NavegaÃ§Ã£o rÃ¡pida">
+  overlay.innerHTML = `<div class="cmdk" role="dialog" aria-modal="true" aria-label="Navegação rápida">
     <div class="cmdk-head"><input class="cmdk-input" placeholder="Ir para... (projetos, contato, SVR)" autocomplete="off" /><kbd class="mono">Esc</kbd></div>
     <ul class="cmdk-list"></ul>
   </div>`;
@@ -290,7 +290,7 @@ function initCommandPalette() {
   const input = overlay.querySelector('.cmdk-input');
   const list = overlay.querySelector('.cmdk-list');
   const actions = [
-    { label: 'InÃ­cio', href: '/index.html' },
+    { label: 'Início', href: '/index.html' },
     { label: 'Projetos', href: '/projetos.html' },
     { label: 'Sobre / Sistemas', href: '/sistemas.html' },
     { label: 'Contato', href: '/contato.html' },
@@ -317,7 +317,7 @@ function initCommandPalette() {
   });
 }
 
-/* â”€â”€ Discord copy â”€â”€ */
+/* ── Discord copy ── */
 function initCopyDiscord() {
   $$('.copy-discord').forEach((btn) => btn.addEventListener('click', async () => {
     try {
@@ -329,10 +329,10 @@ function initCopyDiscord() {
   }));
 }
 
-/* â”€â”€ Year â”€â”€ */
+/* ── Year ── */
 function initYear() { $$('#year').forEach((el) => { el.textContent = String(new Date().getFullYear()); }); }
 
-/* â”€â”€ Init â”€â”€ */
+/* ── Init ── */
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
   initNav();
