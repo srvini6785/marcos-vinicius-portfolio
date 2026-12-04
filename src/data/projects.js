@@ -1,12 +1,14 @@
 /**
  * Fonte única dos cases de projeto.
  * Conteúdo factual — não inventar métricas, clientes ou resultados.
+ * Itens marcados [CONFIRMAR] são placeholders até o usuário responder.
  */
+
 export const STAGE_LABELS = {
-  implemented:    { pt: 'Implementado', en: 'Implemented', es: 'Implementado', fr: 'Implémenté', de: 'Implementiert' },
+  implemented:     { pt: 'Implementado', en: 'Implemented', es: 'Implementado', fr: 'Implémenté', de: 'Implementiert' },
   'in-development': { pt: 'Em desenvolvimento', en: 'In development', es: 'En desarrollo', fr: 'En développement', de: 'In Entwicklung' },
-  prototype:      { pt: 'Protótipo', en: 'Prototype', es: 'Prototipo', fr: 'Prototype', de: 'Prototyp' },
-  planned:        { pt: 'Planejado', en: 'Planned', es: 'Planeado', fr: 'Planifié', de: 'Geplant' },
+  prototype:       { pt: 'Protótipo', en: 'Prototype', es: 'Prototipo', fr: 'Prototype', de: 'Prototyp' },
+  planned:         { pt: 'Planejado', en: 'Planned', es: 'Planeado', fr: 'Planifié', de: 'Geplant' },
 };
 
 export const CATEGORY_LABELS = {
@@ -18,55 +20,103 @@ export const CATEGORY_LABELS = {
 
 export const projects = [
   {
-    id: 'occds',
-    name: { pt: 'OCCDS BETA', en: 'OCCDS BETA', es: 'OCCDS BETA', fr: 'OCCDS BETA', de: 'OCCDS BETA' },
+    id: 'kage-bot',
+    name: { pt: 'Kage Bot', en: 'Kage Bot', es: 'Kage Bot', fr: 'Kage Bot', de: 'Kage Bot' },
     tagline: {
-      pt: 'Dashboard financeiro pessoal com visão de fluxo, contas e recorrências.',
-      en: 'Personal finance dashboard with cash flow, accounts, and recurring items.',
-      es: 'Panel financiero personal con flujo de caja, cuentas y recurrencias.',
-      fr: 'Tableau de bord financier personnel avec flux, comptes et récurrences.',
-      de: 'Persönliches Finanz-Dashboard mit Cashflow, Konten und Wiederholungen.',
+      pt: 'Bot administrativo e de moderação para Discord, modular e com funções de IA.',
+      en: 'Discord admin and moderation bot, modular and with AI features.',
+      es: 'Bot administrativo y de moderación para Discord, modular y con funciones de IA.',
+      fr: 'Bot Discord d’administration et de modération, modulaire et doté de fonctions d’IA.',
+      de: 'Discord-Bot für Verwaltung und Moderation, modular und mit KI-Funktionen.',
     },
-    category: 'web',
-    stage: 'implemented',
+    category: 'integration',
+    stage: 'in-development',
     year: '2025',
-    stack: ['HTML', 'CSS', 'JavaScript', 'LocalStorage'],
+    stack: ['Node.js', 'discord.js', 'MongoDB'],
     featured: true,
-    links: {
-      repo: 'https://github.com/srvini6785/marcos-vinicius-portfolio',
-      demo: null,
-    },
+    visual: 'mock-bot',
+    links: { repo: null, demo: null },
     context: {
-      pt: 'Projeto de estudo e uso pessoal para organizar finanças com interface clara e sem depender de backend.',
-      en: 'Study and personal-use project to organize finances with a clear interface, without depending on a backend.',
-      es: 'Proyecto de estudio y uso personal para organizar finanzas con una interfaz clara, sin depender de backend.',
-      fr: 'Projet d\'étude et d\'usage personnel pour organiser les finances avec une interface claire, sans backend.',
-      de: 'Studien- und Eigenprojekt zur Organisation von Finanzen mit klarer Oberfläche, ohne Backend.',
+      pt: 'Bot para rodar uma comunidade Discord com poucos bots: junta administração, moderação e automação num só lugar.',
+      en: 'Bot to run a Discord community with few bots: combines administration, moderation and automation in one place.',
+      es: 'Bot para gestionar una comunidad de Discord con pocos bots: une administración, moderación y automatización en un solo lugar.',
+      fr: 'Bot pour faire tourner une communauté Discord avec peu de bots : il réunit administration, modération et automatisation.',
+      de: 'Bot, um eine Discord-Community mit wenigen Bots zu betreiben: Verwaltung, Moderation und Automatisierung in einem.',
     },
     problem: {
-      pt: 'Planilhas soltas dificultam ver saldo, contas a pagar e recorrências no mesmo lugar.',
-      en: 'Scattered spreadsheets make it hard to see balance, bills, and recurring items in one place.',
-      es: 'Las hojas de cálculo dispersas dificultan ver saldo, cuentas y recurrencias en un solo lugar.',
-      fr: 'Des feuilles de calcul dispersées rendent difficile la vue d\'ensemble du solde, des factures et des récurrences.',
-      de: 'Verstreute Tabellen erschweren es, Saldo, Rechnungen und Wiederholungen an einem Ort zu sehen.',
+      pt: 'Manter uma comunidade exige vários bots e muitos comandos, o que complica a gestão para quem administra.',
+      en: 'Running a community takes several bots and many commands, which complicates management for admins.',
+      es: 'Mantener una comunidad requiere varios bots y muchos comandos, lo que complica la gestión.',
+      fr: 'Gérer une communauté demande plusieurs bots et de nombreuses commandes, ce qui complique la gestion.',
+      de: 'Eine Community zu betreiben erfordert viele Bots und Befehle, was die Verwaltung erschwert.',
     },
     solution: {
-      pt: 'Dashboard web local com painéis de resumo, cadastro de transações e persistência no navegador.',
-      en: 'Local web dashboard with summary panels, transaction entry, and browser persistence.',
-      es: 'Panel web local con resúmenes, registro de transacciones y persistencia en el navegador.',
-      fr: 'Tableau de bord web local avec résumés, saisie de transactions et persistance navigateur.',
-      de: 'Lokales Web-Dashboard mit Übersichten, Transaktionserfassung und Browser-Persistenz.',
+      pt: 'Arquitetura modular com comandos de moderação, utilitários e automação, mais uma camada de IA para rotinas comuns.',
+      en: 'Modular architecture with moderation commands, utilities and automation, plus an AI layer for common routines.',
+      es: 'Arquitectura modular con comandos de moderación, utilidades y automatización, más una capa de IA para rutinas comunes.',
+      fr: 'Architecture modulaire avec commandes de modération, utilitaires et automatisation, plus une couche d’IA pour les routines.',
+      de: 'Modulare Architektur mit Moderations-, Utility- und Automatisierungsbefehlen plus KI-Schicht für häufige Routinen.',
     },
     contribution: {
-      pt: 'Defini a estrutura de dados, implementei a interface responsiva e a lógica de cálculo e persistência.',
-      en: 'Defined the data structure, implemented the responsive UI and the calculation/persistence logic.',
-      es: 'Definí la estructura de datos, implementé la interfaz responsiva y la lógica de cálculo y persistencia.',
-      fr: 'J\'ai défini la structure de données, implémenté l\'UI responsive et la logique de calcul/persistance.',
-      de: 'Ich definierte die Datenstruktur, implementierte die responsive UI und die Berechnungs-/Persistenzlogik.',
+      pt: 'Defini a arquitetura modular, implementei os módulos de moderação e a camada de integração com o banco.',
+      en: 'Defined the modular architecture, implemented the moderation modules and the database integration layer.',
+      es: 'Definí la arquitectura modular, implementé los módulos de moderación y la capa de integración con la base de datos.',
+      fr: 'J’ai défini l’architecture modulaire, implémenté les modules de modération et la couche d’intégration base de données.',
+      de: 'Ich definierte die modulare Architektur, implementierte die Moderationsmodule und die DB-Integrationsschicht.',
     },
     decisions: [
-      { pt: 'Persistência local para uso pessoal sem servidor.', en: 'Local persistence for personal use without a server.', es: 'Persistencia local para uso personal sin servidor.', fr: 'Persistance locale pour un usage personnel sans serveur.', de: 'Lokale Persistenz für persönliche Nutzung ohne Server.' },
-      { pt: 'Interface focada em leitura rápida de saldo e pendências.', en: 'Interface focused on quick reading of balance and pending items.', es: 'Interfaz enfocada en lectura rápida de saldo y pendientes.', fr: 'Interface centrée sur la lecture rapide du solde et des éléments en attente.', de: 'Oberfläche für schnelles Erfassen von Saldo und offenen Posten.' },
+      { pt: 'Módulos isolados para adicionar funções sem mexer no núcleo.', en: 'Isolated modules to add features without touching the core.', es: 'Módulos aislados para añadir funciones sin tocar el núcleo.', fr: 'Modules isolés pour ajouter des fonctions sans toucher au cœur.', de: 'Isolierte Module, um Funktionen ohne Kernänderungen hinzuzufügen.' },
+      { pt: 'Persistência em MongoDB para dados de configuração e histórico.', en: 'MongoDB persistence for configuration data and history.', es: 'Persistencia en MongoDB para datos de configuración e historial.', fr: 'Persistance MongoDB pour la configuration et l’historique.', de: 'MongoDB-Persistenz für Konfigurationsdaten und Verlauf.' },
+      { pt: 'Camada de IA para responder rotinas comuns automaticamente.', en: 'AI layer to automatically answer common routines.', es: 'Capa de IA para responder rutinas comunes automáticamente.', fr: 'Couche d’IA pour répondre automatiquement aux routines.', de: 'KI-Schicht, um häufige Routinen automatisch zu beantworten.' },
+    ],
+  },
+  {
+    id: 'kyze',
+    name: { pt: 'Kyze', en: 'Kyze', es: 'Kyze', fr: 'Kyze', de: 'Kyze' },
+    tagline: {
+      pt: 'Plataforma para freelancers e clientes se encontrarem e trabalharem de forma mais fácil.',
+      en: 'Platform that makes it easier for freelancers and clients to connect and work together.',
+      es: 'Plataforma para que freelancers y clientes se encuentren y trabajen de forma más fácil.',
+      fr: 'Plateforme qui facilite la mise en relation et la collaboration entre freelances et clients.',
+      de: 'Plattform, die Freelancern und Kunden Kontakt und Zusammenarbeit erleichtert.',
+    },
+    category: 'web',
+    stage: 'in-development',
+    year: '2025',
+    stack: ['Web', 'API'],
+    featured: true,
+    visual: 'mock-marketplace',
+    links: { repo: null, demo: null },
+    context: {
+      pt: 'Plataforma em desenvolvimento para conectar freelancers e clientes que procuram profissionais de forma mais direta.',
+      en: 'Platform in development to connect freelancers and clients looking for professionals more directly.',
+      es: 'Plataforma en desarrollo para conectar freelancers y clientes que buscan profesionales de forma más directa.',
+      fr: 'Plateforme en développement pour connecter freelances et clients cherchant des professionnels plus directement.',
+      de: 'Plattform in Entwicklung, die Freelancer und Kunden, die Fachleute suchen, direkter verbindet.',
+    },
+    problem: {
+      pt: 'Achar um profissional ou um cliente de forma clara e direta ainda é um processo espalhado por várias plataformas.',
+      en: 'Finding a professional or a client clearly and directly is still scattered across several platforms.',
+      es: 'Encontrar un profesional o un cliente de forma clara y directa sigue disperso en varias plataformas.',
+      fr: 'Trouver un professionnel ou un client de façon claire reste dispersé sur plusieurs plateformes.',
+      de: 'Fachleute oder Kunden klar und direkt zu finden ist über mehrere Plattformen verstreut.',
+    },
+    solution: {
+      pt: 'Mercado de serviços com perfis, busca e conexão direta entre quem oferece e quem procura trabalho.',
+      en: 'Service marketplace with profiles, search and direct connection between offer and demand.',
+      es: 'Mercado de servicios con perfiles, búsqueda y conexión directa entre oferta y demanda.',
+      fr: 'Marché de services avec profils, recherche et connexion directe entre l’offre et la demande.',
+      de: 'Dienstleistungsmarktplatz mit Profilen, Suche und direkter Verbindung zwischen Angebot und Nachfrage.',
+    },
+    contribution: {
+      pt: 'Em desenvolvimento — estrutura de perfis, cadastro de serviços e o fluxo de conexão entre as partes. [CONFIRMAR]',
+      en: 'In development — profile structure, service listing and the connection flow between parties. [CONFIRMAR]',
+      es: 'En desarrollo — estructura de perfiles, registro de servicios y el flujo de conexión entre las partes. [CONFIRMAR]',
+      fr: 'En développement — structure des profils, inscription des services et flux de connexion entre les parties. [CONFIRMAR]',
+      de: 'In Entwicklung — Profilstruktur, Dienstleistungslisten und Verbindungsfluss zwischen den Parteien. [CONFIRMAR]',
+    },
+    decisions: [
+      { pt: 'Foco na conexão direta e simples entre freelancer e cliente. [CONFIRMAR]', en: 'Focus on the direct, simple connection between freelancer and client. [CONFIRMAR]', es: 'Enfoque en la conexión directa y simple entre freelancer y cliente. [CONFIRMAR]', fr: 'Focus sur la connexion directe et simple entre freelance et client. [CONFIRMAR]', de: 'Fokus auf die direkte, einfache Verbindung zwischen Freelancer und Kunde. [CONFIRMAR]' },
     ],
   },
   {
@@ -84,6 +134,7 @@ export const projects = [
     year: '2024',
     stack: ['PHP', 'WordPress', 'WooCommerce', 'MySQL'],
     featured: true,
+    visual: 'mock-plugin',
     links: { repo: null, demo: null },
     context: {
       pt: 'Plugin sob medida para loja WooCommerce que precisava vender números de rifa com controle de estoque por número.',
@@ -110,7 +161,7 @@ export const projects = [
       pt: 'Modelei os dados, implementei hooks do WooCommerce e a interface de administração.',
       en: 'Modeled the data, implemented WooCommerce hooks and the admin interface.',
       es: 'Modelé los datos, implementé hooks de WooCommerce y la interfaz de administración.',
-      fr: 'J\'ai modélisé les données, implémenté les hooks WooCommerce et l\'interface admin.',
+      fr: 'J’ai modélisé les données, implémenté les hooks WooCommerce et l’interface admin.',
       de: 'Ich modellierte die Daten, implementierte WooCommerce-Hooks und die Admin-Oberfläche.',
     },
     decisions: [
@@ -119,59 +170,10 @@ export const projects = [
     ],
   },
   {
-    id: 'bot-discord',
-    name: { pt: 'Bot Discord', en: 'Discord Bot', es: 'Bot de Discord', fr: 'Bot Discord', de: 'Discord-Bot' },
-    tagline: {
-      pt: 'Bot para automação de comunidade com comandos, moderação e integrações.',
-      en: 'Community automation bot with commands, moderation, and integrations.',
-      es: 'Bot para automatización de comunidad con comandos, moderación e integraciones.',
-      fr: 'Bot d\'automatisation de communauté avec commandes, modération et intégrations.',
-      de: 'Bot zur Community-Automatisierung mit Befehlen, Moderation und Integrationen.',
-    },
-    category: 'integration',
-    stage: 'prototype',
-    year: '2024',
-    stack: ['Node.js', 'discord.js', 'APIs'],
-    featured: true,
-    links: { repo: null, demo: null },
-    context: {
-      pt: 'Projeto de estudo para automatizar rotinas de comunidades no Discord, com foco em comandos e moderação.',
-      en: 'Study project to automate Discord community routines, focused on commands and moderation.',
-      es: 'Proyecto de estudio para automatizar rutinas de comunidades en Discord, con foco en comandos y moderación.',
-      fr: 'Projet d\'étude pour automatiser les routines de communautés Discord, centré sur les commandes et la modération.',
-      de: 'Studienprojekt zur Automatisierung von Discord-Community-Routinen mit Fokus auf Befehle und Moderation.',
-    },
-    problem: {
-      pt: 'Tarefas repetitivas de moderação e organização consomem tempo de quem administra a comunidade.',
-      en: 'Repetitive moderation and organization tasks consume community admin time.',
-      es: 'Las tareas repetitivas de moderación y organización consumen tiempo de administración.',
-      fr: 'Les tâches répétitives de modération et d\'organisation consomment du temps d\'administration.',
-      de: 'Wiederholte Moderations- und Organisationsaufgaben kosten Admin-Zeit.',
-    },
-    solution: {
-      pt: 'Bot modular com comandos de utilidade, fluxos básicos de moderação e estrutura pronta para novas integrações.',
-      en: 'Modular bot with utility commands, basic moderation flows, and a structure ready for new integrations.',
-      es: 'Bot modular con comandos de utilidad, flujos básicos de moderación y estructura lista para nuevas integraciones.',
-      fr: 'Bot modulaire avec commandes utilitaires, flux de modération de base et structure prête pour de nouvelles intégrations.',
-      de: 'Modularer Bot mit Utility-Befehlen, grundlegenden Moderationsabläufen und erweiterbarer Struktur.',
-    },
-    contribution: {
-      pt: 'Estruturei os comandos, implementei handlers de eventos e organizei o projeto para evolução incremental.',
-      en: 'Structured commands, implemented event handlers, and organized the project for incremental evolution.',
-      es: 'Estructuré los comandos, implementé handlers de eventos y organicé el proyecto para evolución incremental.',
-      fr: 'J\'ai structuré les commandes, implémenté les handlers d\'événements et organisé le projet pour évoluer.',
-      de: 'Ich strukturierte Befehle, implementierte Event-Handler und organisierte das Projekt für inkrementelle Weiterentwicklung.',
-    },
-    decisions: [
-      { pt: 'Arquitetura modular para adicionar comandos sem mexer no núcleo.', en: 'Modular architecture to add commands without touching the core.', es: 'Arquitectura modular para añadir comandos sin tocar el núcleo.', fr: 'Architecture modulaire pour ajouter des commandes sans toucher au cœur.', de: 'Modulare Architektur, um Befehle ohne Kernänderungen hinzuzufügen.' },
-      { pt: 'Separação clara entre eventos, comandos e serviços.', en: 'Clear separation between events, commands, and services.', es: 'Separación clara entre eventos, comandos y servicios.', fr: 'Séparation claire entre événements, commandes et services.', de: 'Klare Trennung zwischen Events, Befehlen und Services.' },
-    ],
-  },
-  {
     id: 'android-tool',
     name: { pt: 'Android Utility Tool', en: 'Android Utility Tool', es: 'Herramienta Android', fr: 'Outil Android', de: 'Android-Tool' },
     tagline: {
-      pt: 'Utilitário desktop para automação de tarefas ADB em dispositivos Android.',
+      pt: 'Utilitário desktop para automatizar tarefas ADB em dispositivos Android.',
       en: 'Desktop utility for automating ADB tasks on Android devices.',
       es: 'Utilidad de escritorio para automatizar tareas ADB en dispositivos Android.',
       fr: 'Utilitaire bureau pour automatiser les tâches ADB sur appareils Android.',
@@ -182,12 +184,13 @@ export const projects = [
     year: '2024',
     stack: ['Python', 'ADB', 'Tkinter'],
     featured: false,
+    visual: 'mock-adb',
     links: { repo: null, demo: null },
     context: {
       pt: 'Ferramenta pessoal para agilizar tarefas repetitivas ao configurar dispositivos Android.',
       en: 'Personal tool to speed up repetitive tasks when setting up Android devices.',
       es: 'Herramienta personal para agilizar tareas repetitivas al configurar dispositivos Android.',
-      fr: 'Outil personnel pour accélérer les tâches répétitives lors de la configuration d\'appareils Android.',
+      fr: 'Outil personnel pour accélérer les tâches répétitives lors de la configuration d’appareils Android.',
       de: 'Persönliches Tool zur Beschleunigung repetitiver Aufgaben bei der Einrichtung von Android-Geräten.',
     },
     problem: {
@@ -208,7 +211,7 @@ export const projects = [
       pt: 'Prototipei a interface, mapeei os comandos e implementei feedback de execução.',
       en: 'Prototyped the UI, mapped commands, and implemented execution feedback.',
       es: 'Prototipé la interfaz, mapeé los comandos e implementé feedback de ejecución.',
-      fr: 'J\'ai prototypé l\'UI, cartographié les commandes et implémenté le retour d\'exécution.',
+      fr: 'J’ai prototypé l’UI, cartographié les commandes et implémenté le retour d’exécution.',
       de: 'Ich prototypisierte die UI, kartierte Befehle und implementierte Ausführungsfeedback.',
     },
     decisions: [
@@ -218,14 +221,27 @@ export const projects = [
   },
 ];
 
+// Objeto da iniciativa SVR (não é um case de código — é a empresa em fundação).
+export const svr = {
+  products: [
+    { id: 'svr-mod', name: { pt: 'SVR MOD', en: 'SVR MOD', es: 'SVR MOD', fr: 'SVR MOD', de: 'SVR MOD' }, status: 'planned', summary: { pt: 'Bot de moderação para comunidades. [CONFIRMAR]', en: 'Moderation bot for communities. [CONFIRMAR]', es: 'Bot de moderación para comunidades. [CONFIRMAR]', fr: 'Bot de modération pour communautés. [CONFIRMAR]', de: 'Moderations-Bot für Communities. [CONFIRMAR]' } },
+    { id: 'svr-creat', name: { pt: 'SVR Creat', en: 'SVR Creat', es: 'SVR Creat', fr: 'SVR Creat', de: 'SVR Creat' }, status: 'planned', summary: { pt: 'Ferramenta para criação e gestão de conteúdo. [CONFIRMAR]', en: 'Content creation and management tool. [CONFIRMAR]', es: 'Herramienta de creación y gestión de contenido. [CONFIRMAR]', fr: 'Outil de création et de gestion de contenu. [CONFIRMAR]', de: 'Tool für Content-Erstellung und -Verwaltung. [CONFIRMAR]' } },
+    { id: 'svr-pulse', name: { pt: 'SVR Pulse', en: 'SVR Pulse', es: 'SVR Pulse', fr: 'SVR Pulse', de: 'SVR Pulse' }, status: 'planned', summary: { pt: 'Sistema de automação e monitoramento. [CONFIRMAR]', en: 'Automation and monitoring system. [CONFIRMAR]', es: 'Sistema de automatización y monitoreo. [CONFIRMAR]', fr: 'Système d’automatisation et de surveillance. [CONFIRMAR]', de: 'Automatisierungs- und Überwachungssystem. [CONFIRMAR]' } },
+  ],
+  phases: [
+    { pt: 'Fundação', en: 'Foundation', es: 'Fundación', fr: 'Fondation', de: 'Gründung' },
+    { pt: 'Estrutura', en: 'Structure', es: 'Estructura', fr: 'Structure', de: 'Aufbau' },
+    { pt: 'Análise', en: 'Analysis', es: 'Análisis', fr: 'Analyse', de: 'Analyse' },
+    { pt: 'Validação', en: 'Validation', es: 'Validación', fr: 'Validation', de: 'Validierung' },
+  ],
+};
+
 export function getProjectById(id) {
   return projects.find((p) => p.id === id);
 }
-
 export function getFeaturedProjects() {
   return projects.filter((p) => p.featured);
 }
-
 export function getProjectsByCategory(category) {
   if (!category || category === 'all') return projects;
   return projects.filter((p) => p.category === category);

@@ -1,51 +1,36 @@
-﻿import { defineConfig } from 'vite';
-import { resolve } from 'path';
-import { copyFileSync, mkdirSync, cpSync, existsSync, readdirSync } from 'fs';
+import { defineConfig } from 'vite';
+import { readdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { render, metadata } from './src/js/pages.js';
 
-function copyDir(src, dest) {
-  if (!existsSync(src)) return;
-  mkdirSync(dest, { recursive: true });
-  cpSync(src, dest, { recursive: true });
-}
-
-function staticCopyPlugin() {
-  return {
-    name: 'static-copy',
-    closeBundle() {
-      const out = 'dist';
-      for (const f of ['_headers', 'robots.txt', 'sitemap.xml', 'CNAME']) {
-        if (existsSync(f)) copyFileSync(f, `${out}/${f}`);
-      }
-      for (const d of ['assets', 'public']) copyDir(d, `${out}/${d}`);
-    },
-  };
-}
-
-const caseInputs = {};
-if (existsSync('cases')) {
-  for (const f of readdirSync('cases').filter((n) => n.endsWith('.html'))) {
-    caseInputs[`cases/${f.replace('.html', '')}`] = resolve(__dirname, 'cases', f);
-  }
-}
+const pages = [...readdirSync('.').filter(f => f.endsWith('.html')),
+  ...readdirSync('cases').filter(f => f.endsWith('.html')).map(f => 'cases/' + f)];
 
 export default defineConfig({
   base: '/',
-  publicDir: false,
-  build: {
-    outDir: 'dist',
-    emptyOutDir: true,
-    rollupOptions: {
-      input: {
-        main: resolve(__dirname, 'index.html'),
-        projetos: resolve(__dirname, 'projetos.html'),
-        sobre: resolve(__dirname, 'sobre.html'),
-        sistemas: resolve(__dirname, 'sistemas.html'),
-        contato: resolve(__dirname, 'contato.html'),
-        svr: resolve(__dirname, 'svr.html'),
-        case: resolve(__dirname, 'case.html'),
-        ...caseInputs,
+  plugins: [{
+    name: 'portfolio-static-pages',
+    transformIndexHtml: {
+      order: 'pre',
+      handler(html, ctx) {
+        const page = ctx.filename.replaceAll('\\', '/').split('/').pop().replace('.html','');
+        const { title, description } = metadata(page, 'pt-BR');
+        const canonical = page === 'index' ? '' : (ctx.filename.includes('cases') ? 'cases/' : '') + page;
+        return html.replace('<!--portfolio-->', () => render(page, 'pt-BR'))
+          .replaceAll('%page%', page)
+          .replaceAll('%canonical%', canonical)
+          .replaceAll('%title%', title)
+          .replaceAll('%description%', description);
       },
     },
+  }],
+  build: {
+    rollupOptions: {
+      output: { manualChunks(id) {
+        if (id.includes('/three/build/three.core')) return 'geometry';
+        if (id.includes('/three/build/three.module')) return 'renderer';
+      } },
+      input: Object.fromEntries(pages.map(p => [p.slice(0,-5), resolve(p)])),
+    },
   },
-  plugins: [staticCopyPlugin()],
 });
