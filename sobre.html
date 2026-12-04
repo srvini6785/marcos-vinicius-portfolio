@@ -1,134 +1,30 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0d0f14">
-  <title>Sobre — Marcos Vinicius</title>
-  <meta name="description" content="Desenvolvedor Full Stack em formação. Base técnica, ferramentas e processo.">
-  <meta property="og:locale" content="pt_BR">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05090f">
+  <title>%title%</title>
+  <meta name="description" content="%description%">
+  <link rel="canonical" href="https://nlyny.is-a.dev/sobre.html">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Sobre — Marcos Vinicius">
-  <meta property="og:description" content="Base técnica, ferramentas e processo.">
-  <meta property="og:image" content="/og/og-sobre.png">
+  <meta property="og:title" content="%title%">
+  <meta property="og:description" content="%description%">
+  <meta property="og:url" content="https://nlyny.is-a.dev/sobre.html">
+  <meta property="og:image" content="https://nlyny.is-a.dev/art/valley.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/SpaceGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/art/valley.webp" as="image">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script>try{if(localStorage.getItem('mv-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
+
 </head>
-<body>
-  <a class="skip-link" href="#conteudo" data-i18n="skipToContent">Pular para o conteúdo</a>
-  <div class="ambient" aria-hidden="true"><div class="ambient-orb orb-a"></div><div class="ambient-orb orb-b"></div><div class="ambient-grid"></div></div>
-  <div class="grain" aria-hidden="true"></div>
-  <div class="page-shell">
-    <header class="site-header">
-      <div class="container header-inner">
-        <a class="brand" href="index.html"><span class="brand-mark">MV</span><span class="brand-name">Marcos Vinicius</span></a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" data-i18n="nav.menu" data-i18n-aria-label="nav.menu">Menu</button>
-        <nav class="site-nav" id="primary-nav" aria-label="Navegação principal">
-          <a href="index.html" data-i18n="nav.home">Início</a>
-          <a href="projetos.html" data-i18n="nav.projects">Projetos</a>
-          <a href="sobre.html" aria-current="page" data-i18n="nav.about">Sobre</a>
-          <a href="contato.html" data-i18n="nav.contact">Contato</a>
-        </nav>
-        <div class="header-actions">
-          <div class="lang-switch" role="group" aria-label="Idioma">
-            <button class="lang-btn" type="button" data-lang="pt-BR">PT</button>
-            <button class="lang-btn" type="button" data-lang="en">EN</button>
-            <button class="lang-btn" type="button" data-lang="es">ES</button>
-            <button class="lang-btn" type="button" data-lang="fr">FR</button>
-            <button class="lang-btn" type="button" data-lang="de">DE</button>
-          </div>
-          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Alternar tema"></button>
-        </div>
-      </div>
-    </header>
-
-    <main id="conteudo">
-      <section class="section page-hero">
-        <div class="container">
-          <p class="eyebrow" data-reveal><span data-i18n="nav.about">Sobre</span></p>
-          <h1 class="page-title" data-reveal data-i18n="aboutTitle">Base técnica, contexto <em>e processo.</em></h1>
-          <p class="page-lead" data-reveal data-i18n="aboutLead">Desenvolvedor Full Stack em formação, construindo projetos de software com atenção a estrutura, clareza e evolução contínua.</p>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="container about-grid">
-          <div class="about-bio" data-reveal>
-            <p data-i18n="heroText">Desenvolvedor Full Stack em formação, construindo projetos de software com atenção a estrutura, clareza e evolução contínua.</p>
-            <p data-i18n="aboutBio2">Trabalho em projetos web, desktop e integrações, priorizando escopo honesto, código legível e entregas que possam ser mantidas. Este portfólio documenta o que existe hoje e o que está em evolução.</p>
-            <div class="about-stats">
-              <div class="stat"><span class="stat-value" data-count-to="4">4</span><span class="stat-label" data-i18n="statProjects">projetos</span></div>
-              <div class="stat"><span class="stat-value" data-count-to="3">3</span><span class="stat-label" data-i18n="statAreas">frentes</span></div>
-              <div class="stat"><span class="stat-value">1</span><span class="stat-label" data-i18n="statFocus">foco: clareza</span></div>
-            </div>
-          </div>
-          <div class="about-panel" data-reveal>
-            <h2 class="panel-title" data-i18n="aboutPrinciplesTitle">Como trabalho</h2>
-            <ul class="principle-list">
-              <li><span class="principle-num">01</span><div><strong data-i18n="principle1Title">Escopo honesto</strong><p data-i18n="principle1Text">Cada case declara o que foi feito, o que está em desenvolvimento e o que é planejamento.</p></div></li>
-              <li><span class="principle-num">02</span><div><strong data-i18n="principle2Title">Estrutura antes de enfeite</strong><p data-i18n="principle2Text">Organização de código, dados e interface para que o projeto cresça sem virar dívida.</p></div></li>
-              <li><span class="principle-num">03</span><div><strong data-i18n="principle3Title">Evolução documentada</strong><p data-i18n="principle3Text">Mudanças e decisões registradas. Nada de "em breve" sem contexto.</p></div></li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="stack">
-        <div class="container">
-          <div class="section-head" data-reveal>
-            <p class="eyebrow"><span data-i18n="capabilitiesEyebrow">Ferramentas</span></p>
-            <h2 class="section-title" data-i18n="capabilitiesTitle">Stack e <em>competências.</em></h2>
-          </div>
-          <div class="stack-grid" data-reveal>
-            <div class="stack-group">
-              <h3 class="stack-group-title" data-i18n="stackLangs">Linguagens</h3>
-              <div class="chip-list">
-                <span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">Python</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">SQL</span>
-              </div>
-            </div>
-            <div class="stack-group">
-              <h3 class="stack-group-title" data-i18n="stackFrameworks">Frameworks & libs</h3>
-              <div class="chip-list">
-                <span class="chip">Node.js</span><span class="chip">Vite</span><span class="chip">GSAP</span><span class="chip">Express</span>
-              </div>
-            </div>
-            <div class="stack-group">
-              <h3 class="stack-group-title" data-i18n="stackTools">Ferramentas</h3>
-              <div class="chip-list">
-                <span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">VS Code</span><span class="chip">Figma</span><span class="chip">Cloudflare</span>
-              </div>
-            </div>
-            <div class="stack-group">
-              <h3 class="stack-group-title" data-i18n="stackPractices">Práticas</h3>
-              <div class="chip-list">
-                <span class="chip" data-i18n="practiceResponsive">Responsivo</span><span class="chip" data-i18n="practiceA11y">Acessibilidade</span><span class="chip" data-i18n="practicePerf">Performance</span><span class="chip" data-i18n="practiceSemver">Versionamento</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section section-cta">
-        <div class="container cta-banner" data-reveal>
-          <div>
-            <p class="eyebrow"><span data-i18n="contactEyebrow">Contato</span></p>
-            <h2 class="section-title" data-i18n="ctaTitle">Vamos <em>conversar?</em></h2>
-          </div>
-          <a class="btn btn-primary" href="contato.html" data-magnetic><span data-i18n="heroCtaContact">Entrar em contato</span></a>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <p class="footer-copy">&copy; <span data-year></span> Marcos Vinicius. <span data-i18n="footerRights">Todos os direitos reservados.</span></p>
-        <p class="footer-note" data-i18n="footerBuilt">Desenhado e desenvolvido por Marcos Vinicius.</p>
-      </div>
-    </footer>
+<body data-page="%page%">
+  <div class="world" aria-hidden="true">
+    <div class="landscape"></div>
+    <canvas id="matter"></canvas>
   </div>
-  <script type="module" src="src/js/app.js"></script>
+  <div id="site"><!--portfolio--></div>
+  <script type="module" src="/src/js/app.js"></script>
 </body>
 </html>
-

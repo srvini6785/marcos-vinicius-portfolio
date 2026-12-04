@@ -1,79 +1,30 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0d0f14">
-  <title>Projetos — Marcos Vinicius</title>
-  <meta name="description" content="Casos de software com escopo, estágio e contribuição claros.">
-  <meta property="og:locale" content="pt_BR">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05090f">
+  <title>%title%</title>
+  <meta name="description" content="%description%">
+  <link rel="canonical" href="https://nlyny.is-a.dev/projetos.html">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Projetos — Marcos Vinicius">
-  <meta property="og:description" content="Casos de software com escopo, estágio e contribuição claros.">
-  <meta property="og:image" content="/og/og-projetos.png">
+  <meta property="og:title" content="%title%">
+  <meta property="og:description" content="%description%">
+  <meta property="og:url" content="https://nlyny.is-a.dev/projetos.html">
+  <meta property="og:image" content="https://nlyny.is-a.dev/art/valley.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/SpaceGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/art/valley.webp" as="image">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script>try{if(localStorage.getItem('mv-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
+
 </head>
-<body>
-  <a class="skip-link" href="#conteudo" data-i18n="skipToContent">Pular para o conteúdo</a>
-  <div class="ambient" aria-hidden="true"><div class="ambient-orb orb-a"></div><div class="ambient-orb orb-b"></div><div class="ambient-grid"></div></div>
-  <div class="grain" aria-hidden="true"></div>
-  <div class="page-shell">
-    <header class="site-header">
-      <div class="container header-inner">
-        <a class="brand" href="index.html" aria-label="Marcos Vinicius — início"><span class="brand-mark">MV</span><span class="brand-name">Marcos Vinicius</span></a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" data-i18n="nav.menu" data-i18n-aria-label="nav.menu">Menu</button>
-        <nav class="site-nav" id="primary-nav" aria-label="Navegação principal">
-          <a href="index.html" data-i18n="nav.home">Início</a>
-          <a href="projetos.html" aria-current="page" data-i18n="nav.projects">Projetos</a>
-          <a href="sobre.html" data-i18n="nav.about">Sobre</a>
-          <a href="contato.html" data-i18n="nav.contact">Contato</a>
-        </nav>
-        <div class="header-actions">
-          <div class="lang-switch" role="group" aria-label="Idioma">
-            <button class="lang-btn" type="button" data-lang="pt-BR">PT</button>
-            <button class="lang-btn" type="button" data-lang="en">EN</button>
-            <button class="lang-btn" type="button" data-lang="es">ES</button>
-            <button class="lang-btn" type="button" data-lang="fr">FR</button>
-            <button class="lang-btn" type="button" data-lang="de">DE</button>
-          </div>
-          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Alternar tema"></button>
-        </div>
-      </div>
-    </header>
-
-    <main id="conteudo">
-      <section class="section page-hero">
-        <div class="container">
-          <p class="eyebrow" data-reveal><span data-i18n="nav.projects">Projetos</span></p>
-          <h1 class="page-title" data-reveal data-i18n="projectsPageTitle">Projetos</h1>
-          <p class="page-lead" data-reveal data-i18n="projectsPageLead">Casos de software com escopo, estágio e contribuição claros. Sem promessas infladas.</p>
-        </div>
-      </section>
-
-      <section class="section-sm">
-        <div class="container">
-          <div class="filter-bar" data-reveal role="toolbar" aria-label="Filtrar projetos">
-            <button class="filter-btn is-active" type="button" data-filter="all" data-i18n="filterAll">Todos</button>
-            <button class="filter-btn" type="button" data-filter="web" data-i18n="filterWeb">Web</button>
-            <button class="filter-btn" type="button" data-filter="desktop" data-i18n="filterDesktop">Desktop</button>
-            <button class="filter-btn" type="button" data-filter="integrations" data-i18n="filterIntegrations">Integrações</button>
-          </div>
-          <div class="projects-grid" id="projects-grid" data-projects-grid aria-live="polite"></div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <p class="footer-copy">&copy; <span data-year></span> Marcos Vinicius. <span data-i18n="footerRights">Todos os direitos reservados.</span></p>
-        <p class="footer-note" data-i18n="footerBuilt">Desenhado e desenvolvido por Marcos Vinicius.</p>
-      </div>
-    </footer>
+<body data-page="%page%">
+  <div class="world" aria-hidden="true">
+    <div class="landscape"></div>
+    <canvas id="matter"></canvas>
   </div>
-  <script type="module" src="src/js/app.js"></script>
+  <div id="site"><!--portfolio--></div>
+  <script type="module" src="/src/js/app.js"></script>
 </body>
 </html>
-

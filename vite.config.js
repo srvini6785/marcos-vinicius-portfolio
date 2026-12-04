@@ -1,48 +1,34 @@
-﻿import { defineConfig } from 'vite';
-import { resolve } from 'path';
-import { copyFileSync, mkdirSync, cpSync, existsSync, readdirSync } from 'fs';
+import { defineConfig } from 'vite';
+import { readdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { render, metadata } from './src/js/pages.js';
 
-function copyDir(src, dest) {
-  if (!existsSync(src)) return;
-  mkdirSync(dest, { recursive: true });
-  cpSync(src, dest, { recursive: true });
-}
-
-function staticCopyPlugin() {
-  return {
-    name: 'static-copy',
-    closeBundle() {
-      const out = 'dist';
-      ['assets/img', 'assets/js'].forEach((dir) => copyDir(dir, `${out}/${dir}`));
-      copyDir('domains', `${out}/domains`);
-      if (existsSync('_redirects')) copyFileSync('_redirects', `${out}/_redirects`);
-      if (existsSync('_headers')) copyFileSync('_headers', `${out}/_headers`);
-    },
-  };
-}
-
-const caseInputs = {};
-try {
-  for (const f of readdirSync('cases')) {
-    if (f.endsWith('.html')) caseInputs[`cases/${f.replace('.html','')}`] = resolve(__dirname, `cases/${f}`);
-  }
-} catch {}
+const pages = [...readdirSync('.').filter(f => f.endsWith('.html')),
+  ...readdirSync('cases').filter(f => f.endsWith('.html')).map(f => 'cases/' + f)];
 
 export default defineConfig({
-  appType: 'mpa',
-  base: './',
-  build: {
-    rollupOptions: {
-      input: {
-        main: resolve(__dirname, 'index.html'),
-        projetos: resolve(__dirname, 'projetos.html'),
-        sobre: resolve(__dirname, 'sobre.html'),
-        sistemas: resolve(__dirname, 'sistemas.html'),
-        contato: resolve(__dirname, 'contato.html'),
-        svr: resolve(__dirname, 'svr.html'),
-        ...caseInputs,
+  base: '/',
+  plugins: [{
+    name: 'portfolio-static-pages',
+    transformIndexHtml: {
+      order: 'pre',
+      handler(html, ctx) {
+        const page = ctx.filename.replaceAll('\\', '/').split('/').pop().replace('.html','');
+        const { title, description } = metadata(page, 'pt-BR');
+        return html.replace('<!--portfolio-->', () => render(page, 'pt-BR'))
+          .replaceAll('%page%', page)
+          .replaceAll('%title%', title)
+          .replaceAll('%description%', description);
       },
     },
+  }],
+  build: {
+    rollupOptions: {
+      output: { manualChunks(id) {
+        if (id.includes('/three/build/three.core')) return 'geometry';
+        if (id.includes('/three/build/three.module')) return 'renderer';
+      } },
+      input: Object.fromEntries(pages.map(p => [p.slice(0,-5), resolve(p)])),
+    },
   },
-  plugins: [staticCopyPlugin()],
 });
