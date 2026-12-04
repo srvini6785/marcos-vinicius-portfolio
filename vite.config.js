@@ -13,25 +13,27 @@ function staticCopyPlugin() {
     name: 'static-copy',
     closeBundle() {
       const out = 'dist';
-      ['assets/img', 'assets/js'].forEach((dir) => copyDir(dir, `${out}/${dir}`));
-      copyDir('domains', `${out}/domains`);
-      if (existsSync('_redirects')) copyFileSync('_redirects', `${out}/_redirects`);
-      if (existsSync('_headers')) copyFileSync('_headers', `${out}/_headers`);
+      for (const f of ['_headers', 'robots.txt', 'sitemap.xml', 'CNAME']) {
+        if (existsSync(f)) copyFileSync(f, `${out}/${f}`);
+      }
+      for (const d of ['assets', 'public']) copyDir(d, `${out}/${d}`);
     },
   };
 }
 
 const caseInputs = {};
-try {
-  for (const f of readdirSync('cases')) {
-    if (f.endsWith('.html')) caseInputs[`cases/${f.replace('.html','')}`] = resolve(__dirname, `cases/${f}`);
+if (existsSync('cases')) {
+  for (const f of readdirSync('cases').filter((n) => n.endsWith('.html'))) {
+    caseInputs[`cases/${f.replace('.html', '')}`] = resolve(__dirname, 'cases', f);
   }
-} catch {}
+}
 
 export default defineConfig({
-  appType: 'mpa',
-  base: './',
+  base: '/',
+  publicDir: false,
   build: {
+    outDir: 'dist',
+    emptyOutDir: true,
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),
@@ -40,6 +42,7 @@ export default defineConfig({
         sistemas: resolve(__dirname, 'sistemas.html'),
         contato: resolve(__dirname, 'contato.html'),
         svr: resolve(__dirname, 'svr.html'),
+        case: resolve(__dirname, 'case.html'),
         ...caseInputs,
       },
     },

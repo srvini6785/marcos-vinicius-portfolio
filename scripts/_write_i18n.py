@@ -1,1 +1,0 @@
-[archived in <gambiarra-backend-memory-ledger>: target=C:\Users\Occds Santos\Desktop\portfolio\scripts\_write_i18n.py field=content (212 lines, 24285 chars)]

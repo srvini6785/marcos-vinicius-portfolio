@@ -1,18 +1,19 @@
 /**
- * FONTE ÚNICA DOS CASES DE PROJETO
+ * Fonte única dos cases de projeto.
+ * Conteúdo factual — não inventar métricas, clientes ou resultados.
  */
 export const STAGE_LABELS = {
-  'implemented':    { pt: 'Implementado', en: 'Implemented', es: 'Implementado', fr: 'Implémenté', de: 'Implementiert' },
+  implemented:    { pt: 'Implementado', en: 'Implemented', es: 'Implementado', fr: 'Implémenté', de: 'Implementiert' },
   'in-development': { pt: 'Em desenvolvimento', en: 'In development', es: 'En desarrollo', fr: 'En développement', de: 'In Entwicklung' },
-  'prototype':      { pt: 'Protótipo', en: 'Prototype', es: 'Prototipo', fr: 'Prototype', de: 'Prototyp' },
-  'planned':        { pt: 'Planejado', en: 'Planned', es: 'Planeado', fr: 'Planifié', de: 'Geplant' },
+  prototype:      { pt: 'Protótipo', en: 'Prototype', es: 'Prototipo', fr: 'Prototype', de: 'Prototyp' },
+  planned:        { pt: 'Planejado', en: 'Planned', es: 'Planeado', fr: 'Planifié', de: 'Geplant' },
 };
 
 export const CATEGORY_LABELS = {
-  'web':          { pt: 'Web', en: 'Web', es: 'Web', fr: 'Web', de: 'Web' },
-  'desktop':      { pt: 'Desktop', en: 'Desktop', es: 'Escritorio', fr: 'Bureau', de: 'Desktop' },
-  'integration':  { pt: 'Integrações', en: 'Integrations', es: 'Integraciones', fr: 'Intégrations', de: 'Integrationen' },
-  'system':       { pt: 'Sistema', en: 'System', es: 'Sistema', fr: 'Système', de: 'System' },
+  web:         { pt: 'Web', en: 'Web', es: 'Web', fr: 'Web', de: 'Web' },
+  desktop:     { pt: 'Desktop', en: 'Desktop', es: 'Escritorio', fr: 'Bureau', de: 'Desktop' },
+  integration: { pt: 'Integrações', en: 'Integrations', es: 'Integraciones', fr: 'Intégrations', de: 'Integrationen' },
+  system:      { pt: 'Sistema', en: 'System', es: 'Sistema', fr: 'Système', de: 'System' },
 };
 
 export const projects = [
@@ -69,58 +70,6 @@ export const projects = [
     ],
   },
   {
-    id: 'bot-discord',
-    name: { pt: 'Bot Discord.js v14', en: 'Discord.js v14 Bot', es: 'Bot Discord.js v14', fr: 'Bot Discord.js v14', de: 'Discord.js v14 Bot' },
-    tagline: {
-      pt: 'Bot modular com comandos slash, automações e integração com API externa.',
-      en: 'Modular bot with slash commands, automations, and external API integration.',
-      es: 'Bot modular con comandos slash, automatizaciones e integración con API externa.',
-      fr: 'Bot modulaire avec commandes slash, automatisations et intégration API externe.',
-      de: 'Modularer Bot mit Slash-Commands, Automationen und externer API-Integration.',
-    },
-    category: 'integration',
-    stage: 'implemented',
-    year: '2025',
-    stack: ['Node.js', 'Discord.js v14', 'REST API'],
-    featured: true,
-    links: {
-      repo: 'https://github.com/srvini6785/marcos-vinicius-portfolio',
-      demo: null,
-    },
-    context: {
-      pt: 'Bot para servidor pessoal/comunidade, com foco em comandos úteis e presença online confiável.',
-      en: 'Bot for a personal/community server, focused on useful commands and reliable online presence.',
-      es: 'Bot para servidor personal/comunidad, enfocado en comandos útiles y presencia confiable.',
-      fr: 'Bot pour serveur personnel/communauté, axé sur des commandes utiles et une présence fiable.',
-      de: 'Bot für einen persönlichen/Community-Server, fokussiert auf nützliche Befehle und zuverlässige Präsenz.',
-    },
-    problem: {
-      pt: 'Comandos espalhados e sem padrão dificultavam manutenção e evolução do bot.',
-      en: 'Scattered, inconsistent commands made the bot hard to maintain and evolve.',
-      es: 'Comandos dispersos y sin estándar dificultaban el mantenimiento y la evolución del bot.',
-      fr: 'Des commandes dispersées et incohérentes rendaient le bot difficile à maintenir.',
-      de: 'Verstreute, inkonsistente Befehle machten den Bot schwer wartbar.',
-    },
-    solution: {
-      pt: 'Arquitetura modular com carregamento dinâmico de comandos, eventos e handlers separados.',
-      en: 'Modular architecture with dynamic command loading, separate events and handlers.',
-      es: 'Arquitectura modular con carga dinámica de comandos, eventos y handlers separados.',
-      fr: 'Architecture modulaire avec chargement dynamique des commandes, événements et handlers séparés.',
-      de: 'Modulare Architektur mit dynamischem Laden von Befehlen, separaten Events und Handlern.',
-    },
-    contribution: {
-      pt: 'Estruturei os módulos, implementei comandos slash e integrei a API de perfil usada pelo portfólio.',
-      en: 'Structured the modules, implemented slash commands, and integrated the profile API used by the portfolio.',
-      es: 'Estructuré los módulos, implementé comandos slash e integré la API de perfil usada por el portafolio.',
-      fr: 'J\'ai structuré les modules, implémenté les commandes slash et intégré l\'API de profil du portfolio.',
-      de: 'Ich strukturierte die Module, implementierte Slash-Commands und integrierte die vom Portfolio genutzte Profil-API.',
-    },
-    decisions: [
-      { pt: 'Discord.js v14 com slash commands nativos.', en: 'Discord.js v14 with native slash commands.', es: 'Discord.js v14 con comandos slash nativos.', fr: 'Discord.js v14 avec commandes slash natives.', de: 'Discord.js v14 mit nativen Slash-Commands.' },
-      { pt: 'Separação de comandos/eventos para facilitar manutenção.', en: 'Command/event separation for easier maintenance.', es: 'Separación de comandos/eventos para facilitar mantenimiento.', fr: 'Séparation commandes/événements pour faciliter la maintenance.', de: 'Trennung von Befehlen/Events für einfachere Wartung.' },
-    ],
-  },
-  {
     id: 'woocommerce-raffle',
     name: { pt: 'WooCommerce Raffle Plugin', en: 'WooCommerce Raffle Plugin', es: 'Plugin de Rifas WooCommerce', fr: 'Plugin Tirage WooCommerce', de: 'WooCommerce-Raffle-Plugin' },
     tagline: {
@@ -141,32 +90,81 @@ export const projects = [
       en: 'Custom plugin for a WooCommerce store that needed to sell raffle numbers with per-number stock control.',
       es: 'Plugin a medida para una tienda WooCommerce que necesitaba vender números de rifa con control por número.',
       fr: 'Plugin sur mesure pour une boutique WooCommerce devant vendre des numéros de tirage avec contrôle par numéro.',
-      de: 'Individuelles Plugin für einen WooCommerce-Shop zum Verkauf von Losnummern mit Bestandskontrolle pro Nummer.',
+      de: 'Maßgeschneidertes Plugin für einen WooCommerce-Shop, der Losnummern mit Bestand pro Nummer verkaufen musste.',
     },
     problem: {
-      pt: 'WooCommerce padrão não suporta venda de números individuais com reserva e sorteio.',
-      en: 'Stock WooCommerce does not support selling individual numbers with reservation and drawing.',
-      es: 'WooCommerce estándar no soporta vender números individuales con reserva y sorteo.',
-      fr: 'WooCommerce standard ne supporte pas la vente de numéros individuels avec réservation et tirage.',
-      de: 'Standard-WooCommerce unterstützt keinen Verkauf einzelner Nummern mit Reservierung und Ziehung.',
+      pt: 'WooCommerce padrão não controla números individuais nem sorteio.',
+      en: 'Default WooCommerce does not handle individual numbers or drawing.',
+      es: 'WooCommerce por defecto no controla números individuales ni sorteo.',
+      fr: 'WooCommerce par défaut ne gère pas les numéros individuels ni le tirage.',
+      de: 'Standard-WooCommerce verwaltet weder einzelne Nummern noch die Ziehung.',
     },
     solution: {
-      pt: 'Plugin com tipo de produto customizado, tabela própria, reserva temporária e sorteio auditável no admin.',
-      en: 'Plugin with custom product type, own table, temporary reservation, and auditable admin drawing.',
-      es: 'Plugin con tipo de producto personalizado, tabla propia, reserva temporal y sorteo auditable en admin.',
-      fr: 'Plugin avec type de produit personnalisé, table propre, réservation temporaire et tirage auditable.',
-      de: 'Plugin mit eigenem Produkttyp, eigener Tabelle, temporärer Reservierung und nachvollziehbarer Ziehung.',
+      pt: 'Plugin com tabela própria, reserva de número no checkout e tela de sorteio no admin.',
+      en: 'Plugin with its own table, number reservation at checkout, and draw screen in admin.',
+      es: 'Plugin con tabla propia, reserva de número en checkout y pantalla de sorteo en admin.',
+      fr: 'Plugin avec table dédiée, réservation au checkout et écran de tirage en admin.',
+      de: 'Plugin mit eigener Tabelle, Nummernreservierung beim Checkout und Ziehungsbildschirm im Admin.',
     },
     contribution: {
-      pt: 'Desenvolvi o plugin completo: modelagem, hooks WooCommerce, interface de seleção e painel de sorteio.',
-      en: 'Built the full plugin: modeling, WooCommerce hooks, selection UI, and drawing panel.',
-      es: 'Desarrollé el plugin completo: modelado, hooks WooCommerce, interfaz de selección y panel de sorteo.',
-      fr: 'J\'ai développé le plugin complet : modélisation, hooks WooCommerce, UI de sélection et panneau de tirage.',
-      de: 'Ich entwickelte das komplette Plugin: Modellierung, WooCommerce-Hooks, Auswahl-UI und Ziehungspanel.',
+      pt: 'Modelei os dados, implementei hooks do WooCommerce e a interface de administração.',
+      en: 'Modeled the data, implemented WooCommerce hooks and the admin interface.',
+      es: 'Modelé los datos, implementé hooks de WooCommerce y la interfaz de administración.',
+      fr: 'J\'ai modélisé les données, implémenté les hooks WooCommerce et l\'interface admin.',
+      de: 'Ich modellierte die Daten, implementierte WooCommerce-Hooks und die Admin-Oberfläche.',
     },
     decisions: [
-      { pt: 'Tabela própria para evitar sobrecarga no postmeta.', en: 'Own table to avoid postmeta overhead.', es: 'Tabla propia para evitar sobrecarga en postmeta.', fr: 'Table propre pour éviter la surcharge postmeta.', de: 'Eigene Tabelle, um Postmeta-Overhead zu vermeiden.' },
-      { pt: 'Reserva temporária de números para evitar conflitos no checkout.', en: 'Temporary number reservation to avoid checkout conflicts.', es: 'Reserva temporal de números para evitar conflictos en el checkout.', fr: 'Réservation temporaire des numéros pour éviter les conflits au checkout.', de: 'Temporäre Nummernreservierung zur Vermeidung von Checkout-Konflikten.' },
+      { pt: 'Tabela dedicada para evitar colisões com pedidos.', en: 'Dedicated table to avoid collisions with orders.', es: 'Tabla dedicada para evitar colisiones con pedidos.', fr: 'Table dédiée pour éviter les collisions avec les commandes.', de: 'Eigene Tabelle, um Kollisionen mit Bestellungen zu vermeiden.' },
+      { pt: 'Reserva temporária de número para evitar conflito no checkout.', en: 'Temporary number reservation to avoid checkout conflicts.', es: 'Reserva temporal de número para evitar conflicto en el checkout.', fr: 'Réservation temporaire pour éviter les conflits au checkout.', de: 'Temporäre Nummernreservierung zur Vermeidung von Checkout-Konflikten.' },
+    ],
+  },
+  {
+    id: 'bot-discord',
+    name: { pt: 'Bot Discord', en: 'Discord Bot', es: 'Bot de Discord', fr: 'Bot Discord', de: 'Discord-Bot' },
+    tagline: {
+      pt: 'Bot para automação de comunidade com comandos, moderação e integrações.',
+      en: 'Community automation bot with commands, moderation, and integrations.',
+      es: 'Bot para automatización de comunidad con comandos, moderación e integraciones.',
+      fr: 'Bot d\'automatisation de communauté avec commandes, modération et intégrations.',
+      de: 'Bot zur Community-Automatisierung mit Befehlen, Moderation und Integrationen.',
+    },
+    category: 'integration',
+    stage: 'prototype',
+    year: '2024',
+    stack: ['Node.js', 'discord.js', 'APIs'],
+    featured: true,
+    links: { repo: null, demo: null },
+    context: {
+      pt: 'Projeto de estudo para automatizar rotinas de comunidades no Discord, com foco em comandos e moderação.',
+      en: 'Study project to automate Discord community routines, focused on commands and moderation.',
+      es: 'Proyecto de estudio para automatizar rutinas de comunidades en Discord, con foco en comandos y moderación.',
+      fr: 'Projet d\'étude pour automatiser les routines de communautés Discord, centré sur les commandes et la modération.',
+      de: 'Studienprojekt zur Automatisierung von Discord-Community-Routinen mit Fokus auf Befehle und Moderation.',
+    },
+    problem: {
+      pt: 'Tarefas repetitivas de moderação e organização consomem tempo de quem administra a comunidade.',
+      en: 'Repetitive moderation and organization tasks consume community admin time.',
+      es: 'Las tareas repetitivas de moderación y organización consumen tiempo de administración.',
+      fr: 'Les tâches répétitives de modération et d\'organisation consomment du temps d\'administration.',
+      de: 'Wiederholte Moderations- und Organisationsaufgaben kosten Admin-Zeit.',
+    },
+    solution: {
+      pt: 'Bot modular com comandos de utilidade, fluxos básicos de moderação e estrutura pronta para novas integrações.',
+      en: 'Modular bot with utility commands, basic moderation flows, and a structure ready for new integrations.',
+      es: 'Bot modular con comandos de utilidad, flujos básicos de moderación y estructura lista para nuevas integraciones.',
+      fr: 'Bot modulaire avec commandes utilitaires, flux de modération de base et structure prête pour de nouvelles intégrations.',
+      de: 'Modularer Bot mit Utility-Befehlen, grundlegenden Moderationsabläufen und erweiterbarer Struktur.',
+    },
+    contribution: {
+      pt: 'Estruturei os comandos, implementei handlers de eventos e organizei o projeto para evolução incremental.',
+      en: 'Structured commands, implemented event handlers, and organized the project for incremental evolution.',
+      es: 'Estructuré los comandos, implementé handlers de eventos y organicé el proyecto para evolución incremental.',
+      fr: 'J\'ai structuré les commandes, implémenté les handlers d\'événements et organisé le projet pour évoluer.',
+      de: 'Ich strukturierte Befehle, implementierte Event-Handler und organisierte das Projekt für inkrementelle Weiterentwicklung.',
+    },
+    decisions: [
+      { pt: 'Arquitetura modular para adicionar comandos sem mexer no núcleo.', en: 'Modular architecture to add commands without touching the core.', es: 'Arquitectura modular para añadir comandos sin tocar el núcleo.', fr: 'Architecture modulaire pour ajouter des commandes sans toucher au cœur.', de: 'Modulare Architektur, um Befehle ohne Kernänderungen hinzuzufügen.' },
+      { pt: 'Separação clara entre eventos, comandos e serviços.', en: 'Clear separation between events, commands, and services.', es: 'Separación clara entre eventos, comandos y servicios.', fr: 'Séparation claire entre événements, commandes et services.', de: 'Klare Trennung zwischen Events, Befehlen und Services.' },
     ],
   },
   {
