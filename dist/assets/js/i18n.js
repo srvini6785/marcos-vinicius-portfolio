@@ -1,630 +1,316 @@
-﻿(() => {
+(() => {
   const supported = ['pt-BR', 'en', 'es', 'fr', 'de'];
-  const STORAGE_KEY = 'mv-portfolio-language';
-
-  const messages = {
+  const STORAGE_KEY = 'mv-lang';
+  const dictionaries = {
     'pt-BR': {
+      skipToContent: 'Pular para o conteúdo',
+      navProjects: 'Projetos', navAbout: 'Sobre', navContact: 'Contato',
+      changeTheme: 'Alternar tema', theme: 'Tema', language: 'Idioma',
+      status: 'Disponível para oportunidades',
+      heroKicker: 'Desenvolvedor Full Stack',
+      heroLead: 'Construo produtos web, software desktop e integrações com clareza, cuidado técnico e foco no que realmente precisa ser entregue.',
+      heroCtaProjects: 'Ver projetos', heroCtaContact: 'Entrar em contato',
+      heroMeta1Label: 'Base', heroMeta1Value: 'Goiânia, Brasil',
+      heroMeta2Label: 'Foco', heroMeta2Value: 'Web · Desktop · Integrações',
+      heroMeta3Label: 'Atuação', heroMeta3Value: 'Remoto / Freelance',
+      heroScroll: 'Role para explorar',
+      marquee1: 'Desenvolvimento Web', marquee2: 'Software Desktop', marquee3: 'Integrações', marquee4: 'Automação', marquee5: 'Cibersegurança', marquee6: 'Sistemas',
+      identityKicker: 'Quem eu sou',
+      identityTitle: 'Construo com intenção, não com ruído.',
+      identityLead: 'Sou Marcos Vinicius, desenvolvedor em formação em Goiânia. Gosto de pegar problemas reais e transformar em software claro, útil e bem acabado — do front ao back, do script ao produto.',
+      identityP1: 'Meu trabalho fica na interseção entre produto, engenharia e cuidado. Não me interessa só "fazer funcionar": quero entender o contexto, escolher a solução certa e entregar algo que outra pessoa consiga usar e manter.',
+      identityP2: 'Hoje meu foco está em desenvolvimento web, desktop e integrações, sempre com atenção à segurança, performance e clareza.',
+      aboutLink: 'Mais sobre mim',
+      capKicker: 'O que eu faço',
+      capTitle: 'Capacidades construídas na prática.',
+      capWebTitle: 'Produtos Web', capWebDesc: 'Sites e aplicações com front-end cuidado, performance e base pronta para crescer.',
+      capDesktopTitle: 'Software Desktop', capDesktopDesc: 'Ferramentas para Windows com C#/.NET, integração com sistema e fluxos práticos.',
+      capArchTitle: 'Arquitetura & produto', capArchDesc: 'Organização de projeto, documentação, decisões de escopo e cuidado com o que é prometido.',
+      workKicker: 'Trabalhos selecionados',
+      workTitle: 'Projetos com contexto, não vitrine vazia.',
+      workLead: 'Cada case mostra o que existe, o estágio real e o papel que eu desempenhei.',
+      allProjects: 'Ver todos os projetos',
+      svrKicker: 'Iniciativa em fundação',
+      svrTitle: 'SVR',
+      svrLead: 'Uma iniciativa em fase de fundação, focada em definir escopo, proposta de valor e primeiros produtos com calma antes de prometer demais.',
+      svrStatusLabel: 'Estágio', svrStatusValue: 'Em fundação',
+      svrFocusLabel: 'Foco', svrFocusValue: 'Produto, sistemas e operações',
+      svrNextLabel: 'Próximo passo', svrNextValue: 'Definir MVP e validar demanda',
+      svrLink: 'Saber mais sobre a SVR',
+      contactKicker: 'Contato',
+      contactTitle: 'Vamos construir algo sério.',
+      contactLead: 'Aberto a freelas, colaborações e oportunidades remotas. Se você tem um projeto real, me conta o contexto.',
+      contactEmailLabel: 'E-mail', contactDiscordLabel: 'Discord',
+      nameLabel: 'Nome', emailLabel: 'E-mail', messageLabel: 'Mensagem',
+      namePh: 'Seu nome', emailPh: 'voce@exemplo.com', messagePh: 'Conte sobre o projeto, prazo e contexto...',
+      send: 'Enviar mensagem',
+      footerRights: 'Todos os direitos reservados.',
+      footerBuilt: 'Desenhado e desenvolvido por Marcos Vinicius.',
+      projectsPageKicker: 'Projetos',
+      projectsPageTitle: 'Casos, experimentos e sistemas.',
+      projectsPageLead: 'Um panorama honesto do que construí, do que está em andamento e do que foi explorado. Sem inflar estágio.',
+      filterAll: 'Todos', filterWeb: 'Web', filterDesktop: 'Desktop', filterBots: 'Bots', filterExperiments: 'Experimentos',
+      aboutPageKicker: 'Sobre',
+      aboutPageTitle: 'Engenharia com cuidado, sem teatro.',
+      aboutPageLead: 'Desenvolvedor em formação, baseado em Goiânia. Meu interesse é construir software que funcione, que seja claro de manter e que resolva um problema real.',
+      trajectoryKicker: 'Trajetória',
+      trajectoryTitle: 'Como cheguei aqui',
+      traj1Title: 'Primeiros passos na web', traj1Desc: 'Comecei pelo front-end — HTML, CSS, JS — entendendo como interfaces ganham forma e comportamento.',
+      traj2Title: 'Back-end e automação', traj2Desc: 'Migrei para Node.js, APIs, bots e integrações. Aprendi a ligar sistemas e automatizar trabalho repetitivo.',
+      traj3Title: 'Desktop e sistemas', traj3Desc: 'Expandi para C#/.NET e ferramentas Windows, explorando software mais próximo do sistema operacional.',
+      traj4Title: 'Produto e fundação', traj4Desc: 'Hoje penso além do código: escopo, clareza, documentação e a SVR como iniciativa em construção.',
+      stackKicker: 'Ferramentas',
+      stackTitle: 'Stack que uso no dia a dia',
+      stackWeb: 'Web', stackDesktop: 'Desktop', stackInfra: 'Infra & Ferramentas',
+      principlesKicker: 'Princípios',
+      principlesTitle: 'Como eu gosto de trabalhar',
+      principle1Title: 'Clareza antes de complexidade', principle1Desc: 'Prefiro a solução que eu consigo explicar a uma que só eu consigo manter.',
+      principle2Title: 'Honestidade sobre estágio', principle2Desc: 'Não vendo protótipo como produto. Cada projeto tem seu estágio real declarado.',
+      principle3Title: 'Cuidado com o detalhe', principle3Desc: 'Performance, acessibilidade e acabamento não são "extra" — fazem parte da entrega.',
+      principle4Title: 'Aprendizado contínuo', principle4Desc: 'Ainda estou em formação e trato isso como vantagem: curiosidade, humildade e vontade de melhorar.',
+      contactPageKicker: 'Contato',
+      contactPageTitle: 'Vamos conversar.',
+      contactPageLead: 'Se você tem um projeto, uma ideia ou uma oportunidade, me manda uma mensagem. Respondo assim que possível.',
+      directContact: 'Canais diretos',
+      availability: 'Disponibilidade', availabilityValue: 'Aberto a freelas e oportunidades remotas',
+      location: 'Localização', locationValue: 'Goiânia, Brasil (GMT-3)',
+      caseKicker: 'Case de projeto',
+      caseOverview: 'Visão geral', caseProblem: 'Problema', caseSolution: 'Solução',
+      caseStack: 'Stack', caseRole: 'Meu papel', caseResult: 'Resultado / Estado atual',
+      caseGallery: 'Galeria', caseLinks: 'Links',
+      casePrev: 'Projeto anterior', caseNext: 'Próximo projeto',
+      backToProjects: 'Voltar para projetos',
+      caseNotFound: 'Projeto não encontrado.',
+      privateLinks: 'Links privados ou indisponíveis publicamente.',
+      viewCase: 'Ver case', viewProject: 'Ver projeto',
+      implemented: 'Implementado', inDev: 'Em desenvolvimento', prototype: 'Protótipo', planned: 'Planejado', private: 'Privado',
+      catWeb: 'Web', catDesktop: 'Desktop', catBots: 'Bots', catExperiments: 'Experimentos',
       themeLight: 'Tema claro', themeDark: 'Tema escuro',
       themeAriaLight: 'Mudar para tema claro', themeAriaDark: 'Mudar para tema escuro',
-      copied: 'Copiado', copyDiscord: 'Copiar @nlyny', copyFallback: '@nlyny',
-      status_online: 'ONLINE', status_idle: 'AUSENTE', status_dnd: 'NÃƒO PERTURBE', status_offline: 'OFFLINE',
-      statusStale: 'ÃšLTIMO STATUS Â· BOT OFFLINE', statusWaiting: 'AGUARDANDO PRESENÃ‡A', statusUnavailable: 'STATUS INDISPONÃVEL',
-      discordHandle: '@nlyny', discordLoading: 'Buscando status...', discordMeta: 'Status e atividade via bot prÃ³prio',
-      discordCta: 'Abrir perfil Discord',
-      contactLabel: 'DISCORD', activityNone: 'Nenhuma atividade pÃºblica no momento.',
-      discordProfile: 'Perfil no Discord',
-      filterAll: 'Todos', filterWeb: 'Web', filterDesktop: 'Desktop', filterIntegrations: 'IntegraÃ§Ãµes',
-      filterOne: ' projeto exibido', filterMany: ' projetos exibidos',
-      cmdK: 'Buscar...', cmdKTitle: 'Paleta de comandos', cmdKPlaceholder: 'Ir para pÃ¡gina, projeto ou aÃ§Ã£o...',
-      cmdNoResults: 'Nenhum resultado', cmdPages: 'PÃ¡ginas', cmdProjects: 'Projetos', cmdActions: 'AÃ§Ãµes',
-      cmdTheme: 'Alternar tema', cmdLang: 'Mudar idioma', cmdTop: 'Voltar ao topo',
-      caseChallenge: 'O desafio', caseSolution: 'A soluÃ§Ã£o', caseStack: 'Stack', caseDecisions: 'DecisÃµes tÃ©cnicas',
-      caseLearned: 'O que aprendi', caseNext: 'PrÃ³ximos passos', caseGallery: 'Galeria', caseLinks: 'Links',
-      caseBack: 'Todos os projetos', caseNotFound: 'Case nÃ£o encontrado',
-      available: 'DisponÃ­vel para oportunidades', heroRole: 'Desenvolvedor Full Stack em formaÃ§Ã£o',
-      viewProjects: 'Ver projetos', contactMe: 'Falar comigo',
-      featuredLabel: 'Projetos em destaque', featuredSub: 'Cases selecionados com contexto, stack e decisÃµes.',
-      viewCase: 'Ver case', viewCode: 'CÃ³digo', viewDemo: 'Demo',
-      scrollHint: 'Role para explorar',
+      copied: 'Copiado!', copyDiscord: 'Copiar @nlyny',
+      status_online: 'ONLINE', status_idle: 'AUSENTE', status_dnd: 'OCUPADO', status_offline: 'OFFLINE',
+      formSending: 'Enviando...', formSuccess: 'Mensagem enviada. Obrigado!', formError: 'Não foi possível enviar. Tente por e-mail.',
     },
     en: {
-    heroArtLabel: "Abstract portrait / living system",
-    heroEyebrow: "Full Stack Developer in training Â· 17 Â· Brazil",
-    heroDesc: "I build web products, desktop software, and integrations between apps and services â€” with clear scope, visual polish, and respect for what is actually implemented.",
-    heroCta: "View projects",
-    heroSecondary: "Get in touch",
-    heroScroll: "Scroll to explore",
-    heroNote: "Available for freelance, collaborations, and remote opportunities.",
-    workKicker: "Selected work",
-    workTitle: "Projects with context, not an empty showcase.",
-    workLead: "Each case shows what exists, the real stage, and the role I played.",
-    allProjects: "View all projects",
-    capKicker: "Capabilities",
-    capTitle: "From front to desktop, with integration in between.",
-    capLead: "A full-stack foundation in progress, applied in real, public projects.",
-    capFrontendTitle: "Web interfaces",
-    capFrontendDesc: "Landing pages, portfolios, and responsive interfaces with attention to hierarchy, accessibility, and polish.",
-    capBackendTitle: "Integrations & APIs",
-    capBackendDesc: "Discord bots, HTTP APIs, persistence, and automations that connect services reliably.",
-    capDesktopTitle: "Desktop software",
-    capDesktopDesc: "Windows tools with C#/.NET, system integration, and practical workflows.",
-    capArchTitle: "Architecture & product",
-    capArchDesc: "Project organization, documentation, scope decisions, and care for what is promised.",
-    svrKicker: "Founding initiative",
-    svrTitle: "SVR",
-    svrLead: "An initiative in the founding phase, focused on defining scope, priorities, and initial decisions with care. No premature promises.",
-    svrCta: "Learn about SVR",
-    contactKicker: "Contact",
-    contactTitle: "Let's build something solid.",
-    contactLead: "Open to freelance, collaborations, and opportunities. I respond with clarity about scope and timeline.",
-    contactCta: "Talk to me",
-    formName: "Name",
-    formEmail: "Email",
-    formMessage: "Message",
-    formSend: "Send message",
-    formDirect: "Or reach out directly",
-    projectsPageTitle: "Projects",
-    projectsPageLead: "Software cases with clear scope, stage, and contribution. No inflated promises.",
-    filterAll: "All",
-    filterWeb: "Web",
-    filterDesktop: "Desktop",
-    filterIntegrations: "Integrations",
-    filterSystems: "Systems",
-    caseProblem: "Problem",
-    caseSolution: "Solution",
-    caseStack: "Stack",
-    caseRole: "My role",
-    caseStatus: "Status",
-    caseHighlights: "Highlights",
-    caseLinks: "Links",
-    caseGallery: "Gallery",
-    casePrev: "Previous project",
-    caseNext: "Next project",
-    caseBack: "All projects",
-    aboutPageTitle: "About & Capabilities",
-    aboutPageLead: "Who I am, how I work, and what technologies I build with.",
-    aboutBioTitle: "About",
-    aboutBioP1: "I'm Marcos Vinicius, a full stack developer in training, 17, Brazil. I build web, desktop, and integration projects with focus on clarity, polish, and honest scope.",
-    aboutBioP2: "I prefer showing what is implemented, what is in development, and what is still planned â€” without inflating stage.",
-    aboutStackTitle: "Stack & Tools",
-    aboutProcessTitle: "How I work",
-    aboutProcess1: "I understand the problem before choosing the tool.",
-    aboutProcess2: "I define realistic scope and deliver in verifiable steps.",
-    aboutProcess3: "I document decisions and keep projects easy to maintain.",
-    contactPageTitle: "Contact",
-    contactPageLead: "Got a project, idea, or opportunity? Reach out.",
-    contactDiscord: "Discord",
-    contactEmail: "Email",
-    contactGithub: "GitHub",
-    contactLinkedin: "LinkedIn",
-    notFoundTitle: "Page not found",
-    notFoundDesc: "The path you tried to open does not exist or has been moved.",
-    notFoundCta: "Back to home",
-    viewCase: "View case",
-    implemented: "Implemented",
-    inDev: "In development",
-    prototype: "Prototype",
-    planned: "Planned",
-    footerRights: "All rights reserved.",
-    footerBuilt: "Designed and built by Marcos Vinicius.",
-    skipToContent: "Skip to content",
+      skipToContent: 'Skip to content',
+      navProjects: 'Projects', navAbout: 'About', navContact: 'Contact',
+      changeTheme: 'Toggle theme', theme: 'Theme', language: 'Language',
+      status: 'Available for opportunities',
+      heroKicker: 'Full Stack Developer',
+      heroLead: 'I build web products, desktop software, and integrations with clarity, technical care, and focus on what actually needs to ship.',
+      heroCtaProjects: 'View projects', heroCtaContact: 'Get in touch',
+      heroMeta1Label: 'Based in', heroMeta1Value: 'Goiânia, Brazil',
+      heroMeta2Label: 'Focus', heroMeta2Value: 'Web · Desktop · Integrations',
+      heroMeta3Label: 'Work', heroMeta3Value: 'Remote / Freelance',
+      heroScroll: 'Scroll to explore',
+      marquee1: 'Web Development', marquee2: 'Desktop Software', marquee3: 'Integrations', marquee4: 'Automation', marquee5: 'Cybersecurity', marquee6: 'Systems',
+      identityKicker: 'Who I am',
+      identityTitle: 'I build with intention, not noise.',
+      identityLead: "I'm Marcos Vinicius, a developer in training based in Goiânia. I like taking real problems and turning them into clear, useful, well-finished software — from front to back, from script to product.",
+      identityP1: "My work sits at the intersection of product, engineering, and care. I'm not interested in just \"making it work\": I want to understand the context, choose the right solution, and deliver something someone else can use and maintain.",
+      identityP2: 'Today my focus is on web development, desktop, and integrations, always with attention to security, performance, and clarity.',
+      aboutLink: 'More about me',
+      capKicker: 'What I do',
+      capTitle: 'Capabilities built in practice.',
+      capWebTitle: 'Web Products', capWebDesc: 'Sites and applications with careful front-end, performance, and a base ready to grow.',
+      capDesktopTitle: 'Desktop Software', capDesktopDesc: 'Windows tools with C#/.NET, system integration, and practical workflows.',
+      capArchTitle: 'Architecture & product', capArchDesc: 'Project organization, documentation, scope decisions, and care for what is promised.',
+      workKicker: 'Selected work',
+      workTitle: 'Projects with context, not an empty showcase.',
+      workLead: 'Each case shows what exists, the real stage, and the role I played.',
+      allProjects: 'View all projects',
+      svrKicker: 'Founding initiative',
+      svrTitle: 'SVR',
+      svrLead: 'An initiative in the founding phase, focused on defining scope, value proposition, and first products calmly before overpromising.',
+      svrStatusLabel: 'Stage', svrStatusValue: 'In foundation',
+      svrFocusLabel: 'Focus', svrFocusValue: 'Product, systems, and operations',
+      svrNextLabel: 'Next step', svrNextValue: 'Define MVP and validate demand',
+      svrLink: 'Learn more about SVR',
+      contactKicker: 'Contact',
+      contactTitle: "Let's build something serious.",
+      contactLead: "Open to freelance, collaborations, and remote opportunities. If you have a real project, tell me the context.",
+      contactEmailLabel: 'Email', contactDiscordLabel: 'Discord',
+      nameLabel: 'Name', emailLabel: 'Email', messageLabel: 'Message',
+      namePh: 'Your name', emailPh: 'you@example.com', messagePh: 'Tell me about the project, timeline, and context...',
+      send: 'Send message',
+      footerRights: 'All rights reserved.',
+      footerBuilt: 'Designed and built by Marcos Vinicius.',
+      projectsPageKicker: 'Projects',
+      projectsPageTitle: 'Cases, experiments, and systems.',
+      projectsPageLead: "An honest overview of what I've built, what's in progress, and what was explored. No inflated stages.",
+      filterAll: 'All', filterWeb: 'Web', filterDesktop: 'Desktop', filterBots: 'Bots', filterExperiments: 'Experiments',
+      aboutPageKicker: 'About',
+      aboutPageTitle: 'Engineering with care, no theater.',
+      aboutPageLead: "A developer in training based in Goiânia. I'm interested in building software that works, is clear to maintain, and solves a real problem.",
+      trajectoryKicker: 'Trajectory',
+      trajectoryTitle: 'How I got here',
+      traj1Title: 'First steps on the web', traj1Desc: 'I started with front-end — HTML, CSS, JS — understanding how interfaces take shape and behavior.',
+      traj2Title: 'Back-end and automation', traj2Desc: 'Moved to Node.js, APIs, bots, and integrations. Learned to connect systems and automate repetitive work.',
+      traj3Title: 'Desktop and systems', traj3Desc: 'Expanded to C#/.NET and Windows tools, exploring software closer to the operating system.',
+      traj4Title: 'Product and foundation', traj4Desc: 'Today I think beyond code: scope, clarity, documentation, and SVR as an initiative under construction.',
+      stackKicker: 'Tools',
+      stackTitle: 'Stack I use day to day',
+      stackWeb: 'Web', stackDesktop: 'Desktop', stackInfra: 'Infra & Tools',
+      principlesKicker: 'Principles',
+      principlesTitle: 'How I like to work',
+      principle1Title: 'Clarity before complexity', principle1Desc: 'I prefer a solution I can explain over one only I can maintain.',
+      principle2Title: 'Honesty about stage', principle2Desc: "I don't sell a prototype as a product. Every project has its real stage declared.",
+      principle3Title: 'Care for detail', principle3Desc: 'Performance, accessibility, and polish are not "extras" — they are part of delivery.',
+      principle4Title: 'Continuous learning', principle4Desc: "I'm still in training and I treat that as an advantage: curiosity, humility, and drive to improve.",
+      contactPageKicker: 'Contact',
+      contactPageTitle: "Let's talk.",
+      contactPageLead: "If you have a project, an idea, or an opportunity, send me a message. I'll reply as soon as I can.",
+      directContact: 'Direct channels',
+      availability: 'Availability', availabilityValue: 'Open to freelance and remote opportunities',
+      location: 'Location', locationValue: 'Goiânia, Brazil (GMT-3)',
+      caseKicker: 'Project case',
+      caseOverview: 'Overview', caseProblem: 'Problem', caseSolution: 'Solution',
+      caseStack: 'Stack', caseRole: 'My role', caseResult: 'Result / Current state',
+      caseGallery: 'Gallery', caseLinks: 'Links',
+      casePrev: 'Previous project', caseNext: 'Next project',
+      backToProjects: 'Back to projects',
+      caseNotFound: 'Project not found.',
+      privateLinks: 'Links are private or not publicly available.',
+      viewCase: 'View case', viewProject: 'View project',
+      implemented: 'Implemented', inDev: 'In development', prototype: 'Prototype', planned: 'Planned', private: 'Private',
+      catWeb: 'Web', catDesktop: 'Desktop', catBots: 'Bots', catExperiments: 'Experiments',
       themeLight: 'Light theme', themeDark: 'Dark theme',
       themeAriaLight: 'Switch to light theme', themeAriaDark: 'Switch to dark theme',
-      copied: 'Copied', copyDiscord: 'Copy @nlyny', copyFallback: '@nlyny',
-      status_online: 'ONLINE', status_idle: 'IDLE', status_dnd: 'DO NOT DISTURB', status_offline: 'OFFLINE',
-      statusStale: 'LAST STATUS Â· BOT OFFLINE', statusWaiting: 'WAITING FOR PRESENCE', statusUnavailable: 'STATUS UNAVAILABLE',
-      discordHandle: '@nlyny', discordLoading: 'Fetching status...', discordMeta: 'Status and activity via custom bot',
-      discordCta: 'Open Discord profile',
-      contactLabel: 'DISCORD', activityNone: 'No public activity right now.',
-      discordProfile: 'Discord profile',
-      filterAll: 'All', filterWeb: 'Web', filterDesktop: 'Desktop', filterIntegrations: 'Integrations',
-      filterOne: ' project shown', filterMany: ' projects shown',
-      cmdK: 'Search...', cmdKTitle: 'Command palette', cmdKPlaceholder: 'Go to page, project or action...',
-      cmdNoResults: 'No results', cmdPages: 'Pages', cmdProjects: 'Projects', cmdActions: 'Actions',
-      cmdTheme: 'Toggle theme', cmdLang: 'Change language', cmdTop: 'Back to top',
-      caseChallenge: 'The challenge', caseSolution: 'The solution', caseStack: 'Stack', caseDecisions: 'Technical decisions',
-      caseLearned: 'What I learned', caseNext: 'Next steps', caseGallery: 'Gallery', caseLinks: 'Links',
-      caseBack: 'All projects', caseNotFound: 'Case not found',
-      available: 'Available for opportunities', heroRole: 'Full-Stack Developer in Training',
-      viewProjects: 'View projects', contactMe: 'Get in touch',
-      featuredLabel: 'Featured projects', featuredSub: 'Selected cases with context, stack, and decisions.',
-      viewCase: 'View case', viewCode: 'Code', viewDemo: 'Demo',
-      scrollHint: 'Scroll to explore',
-    },
-    es: {
-    heroArtLabel: "Abstract portrait / living system",
-    heroEyebrow: "Full Stack Developer in training Â· 17 Â· Brazil",
-    heroDesc: "I build web products, desktop software, and integrations between apps and services â€” with clear scope, visual polish, and respect for what is actually implemented.",
-    heroCta: "View projects",
-    heroSecondary: "Get in touch",
-    heroScroll: "Scroll to explore",
-    heroNote: "Available for freelance, collaborations, and remote opportunities.",
-    workKicker: "Selected work",
-    workTitle: "Projects with context, not an empty showcase.",
-    workLead: "Each case shows what exists, the real stage, and the role I played.",
-    allProjects: "View all projects",
-    capKicker: "Capabilities",
-    capTitle: "From front to desktop, with integration in between.",
-    capLead: "A full-stack foundation in progress, applied in real, public projects.",
-    capFrontendTitle: "Web interfaces",
-    capFrontendDesc: "Landing pages, portfolios, and responsive interfaces with attention to hierarchy, accessibility, and polish.",
-    capBackendTitle: "Integrations & APIs",
-    capBackendDesc: "Discord bots, HTTP APIs, persistence, and automations that connect services reliably.",
-    capDesktopTitle: "Desktop software",
-    capDesktopDesc: "Windows tools with C#/.NET, system integration, and practical workflows.",
-    capArchTitle: "Architecture & product",
-    capArchDesc: "Project organization, documentation, scope decisions, and care for what is promised.",
-    svrKicker: "Founding initiative",
-    svrTitle: "SVR",
-    svrLead: "An initiative in the founding phase, focused on defining scope, priorities, and initial decisions with care. No premature promises.",
-    svrCta: "Learn about SVR",
-    contactKicker: "Contact",
-    contactTitle: "Let's build something solid.",
-    contactLead: "Open to freelance, collaborations, and opportunities. I respond with clarity about scope and timeline.",
-    contactCta: "Talk to me",
-    formName: "Name",
-    formEmail: "Email",
-    formMessage: "Message",
-    formSend: "Send message",
-    formDirect: "Or reach out directly",
-    projectsPageTitle: "Projects",
-    projectsPageLead: "Software cases with clear scope, stage, and contribution. No inflated promises.",
-    filterAll: "All",
-    filterWeb: "Web",
-    filterDesktop: "Desktop",
-    filterIntegrations: "Integrations",
-    filterSystems: "Systems",
-    caseProblem: "Problem",
-    caseSolution: "Solution",
-    caseStack: "Stack",
-    caseRole: "My role",
-    caseStatus: "Status",
-    caseHighlights: "Highlights",
-    caseLinks: "Links",
-    caseGallery: "Gallery",
-    casePrev: "Previous project",
-    caseNext: "Next project",
-    caseBack: "All projects",
-    aboutPageTitle: "About & Capabilities",
-    aboutPageLead: "Who I am, how I work, and what technologies I build with.",
-    aboutBioTitle: "About",
-    aboutBioP1: "I'm Marcos Vinicius, a full stack developer in training, 17, Brazil. I build web, desktop, and integration projects with focus on clarity, polish, and honest scope.",
-    aboutBioP2: "I prefer showing what is implemented, what is in development, and what is still planned â€” without inflating stage.",
-    aboutStackTitle: "Stack & Tools",
-    aboutProcessTitle: "How I work",
-    aboutProcess1: "I understand the problem before choosing the tool.",
-    aboutProcess2: "I define realistic scope and deliver in verifiable steps.",
-    aboutProcess3: "I document decisions and keep projects easy to maintain.",
-    contactPageTitle: "Contact",
-    contactPageLead: "Got a project, idea, or opportunity? Reach out.",
-    contactDiscord: "Discord",
-    contactEmail: "Email",
-    contactGithub: "GitHub",
-    contactLinkedin: "LinkedIn",
-    notFoundTitle: "Page not found",
-    notFoundDesc: "The path you tried to open does not exist or has been moved.",
-    notFoundCta: "Back to home",
-    viewCase: "View case",
-    implemented: "Implemented",
-    inDev: "In development",
-    prototype: "Prototype",
-    planned: "Planned",
-    footerRights: "All rights reserved.",
-    footerBuilt: "Designed and built by Marcos Vinicius.",
-    skipToContent: "Skip to content",
-      themeLight: 'Tema claro', themeDark: 'Tema oscuro',
-      themeAriaLight: 'Cambiar al tema claro', themeAriaDark: 'Cambiar al tema oscuro',
-      copied: 'Copiado', copyDiscord: 'Copiar @nlyny', copyFallback: '@nlyny',
-      status_online: 'EN LÃNEA', status_idle: 'AUSENTE', status_dnd: 'NO MOLESTAR', status_offline: 'DESCONECTADO',
-      statusStale: 'ÃšLTIMO ESTADO Â· BOT DESCONECTADO', statusWaiting: 'ESPERANDO PRESENCIA', statusUnavailable: 'ESTADO NO DISPONIBLE',
-      discordHandle: '@nlyny', discordLoading: 'Buscando estado...', discordMeta: 'Estado y actividad vÃ­a bot propio',
-      discordCta: 'Abrir perfil de Discord',
-      contactLabel: 'DISCORD', activityNone: 'Sin actividad pÃºblica por ahora.',
-      discordProfile: 'Perfil de Discord',
-      filterAll: 'Todos', filterWeb: 'Web', filterDesktop: 'Escritorio', filterIntegrations: 'Integraciones',
-      filterOne: ' proyecto mostrado', filterMany: ' proyectos mostrados',
-      cmdK: 'Buscar...', cmdKTitle: 'Paleta de comandos', cmdKPlaceholder: 'Ir a pÃ¡gina, proyecto o acciÃ³n...',
-      cmdNoResults: 'Sin resultados', cmdPages: 'PÃ¡ginas', cmdProjects: 'Proyectos', cmdActions: 'Acciones',
-      cmdTheme: 'Cambiar tema', cmdLang: 'Cambiar idioma', cmdTop: 'Volver arriba',
-      caseChallenge: 'El desafÃ­o', caseSolution: 'La soluciÃ³n', caseStack: 'Stack', caseDecisions: 'Decisiones tÃ©cnicas',
-      caseLearned: 'Lo que aprendÃ­', caseNext: 'PrÃ³ximos pasos', caseGallery: 'GalerÃ­a', caseLinks: 'Enlaces',
-      caseBack: 'Todos los proyectos', caseNotFound: 'Caso no encontrado',
-      available: 'Disponible para oportunidades', heroRole: 'Desarrollador Full Stack en formaciÃ³n',
-      viewProjects: 'Ver proyectos', contactMe: 'Contactarme',
-      featuredLabel: 'Proyectos destacados', featuredSub: 'Casos seleccionados con contexto, stack y decisiones.',
-      viewCase: 'Ver caso', viewCode: 'CÃ³digo', viewDemo: 'Demo',
-      scrollHint: 'DesplÃ¡zate para explorar',
-    },
-    fr: {
-    heroArtLabel: "Abstract portrait / living system",
-    heroEyebrow: "Full Stack Developer in training Â· 17 Â· Brazil",
-    heroDesc: "I build web products, desktop software, and integrations between apps and services â€” with clear scope, visual polish, and respect for what is actually implemented.",
-    heroCta: "View projects",
-    heroSecondary: "Get in touch",
-    heroScroll: "Scroll to explore",
-    heroNote: "Available for freelance, collaborations, and remote opportunities.",
-    workKicker: "Selected work",
-    workTitle: "Projects with context, not an empty showcase.",
-    workLead: "Each case shows what exists, the real stage, and the role I played.",
-    allProjects: "View all projects",
-    capKicker: "Capabilities",
-    capTitle: "From front to desktop, with integration in between.",
-    capLead: "A full-stack foundation in progress, applied in real, public projects.",
-    capFrontendTitle: "Web interfaces",
-    capFrontendDesc: "Landing pages, portfolios, and responsive interfaces with attention to hierarchy, accessibility, and polish.",
-    capBackendTitle: "Integrations & APIs",
-    capBackendDesc: "Discord bots, HTTP APIs, persistence, and automations that connect services reliably.",
-    capDesktopTitle: "Desktop software",
-    capDesktopDesc: "Windows tools with C#/.NET, system integration, and practical workflows.",
-    capArchTitle: "Architecture & product",
-    capArchDesc: "Project organization, documentation, scope decisions, and care for what is promised.",
-    svrKicker: "Founding initiative",
-    svrTitle: "SVR",
-    svrLead: "An initiative in the founding phase, focused on defining scope, priorities, and initial decisions with care. No premature promises.",
-    svrCta: "Learn about SVR",
-    contactKicker: "Contact",
-    contactTitle: "Let's build something solid.",
-    contactLead: "Open to freelance, collaborations, and opportunities. I respond with clarity about scope and timeline.",
-    contactCta: "Talk to me",
-    formName: "Name",
-    formEmail: "Email",
-    formMessage: "Message",
-    formSend: "Send message",
-    formDirect: "Or reach out directly",
-    projectsPageTitle: "Projects",
-    projectsPageLead: "Software cases with clear scope, stage, and contribution. No inflated promises.",
-    filterAll: "All",
-    filterWeb: "Web",
-    filterDesktop: "Desktop",
-    filterIntegrations: "Integrations",
-    filterSystems: "Systems",
-    caseProblem: "Problem",
-    caseSolution: "Solution",
-    caseStack: "Stack",
-    caseRole: "My role",
-    caseStatus: "Status",
-    caseHighlights: "Highlights",
-    caseLinks: "Links",
-    caseGallery: "Gallery",
-    casePrev: "Previous project",
-    caseNext: "Next project",
-    caseBack: "All projects",
-    aboutPageTitle: "About & Capabilities",
-    aboutPageLead: "Who I am, how I work, and what technologies I build with.",
-    aboutBioTitle: "About",
-    aboutBioP1: "I'm Marcos Vinicius, a full stack developer in training, 17, Brazil. I build web, desktop, and integration projects with focus on clarity, polish, and honest scope.",
-    aboutBioP2: "I prefer showing what is implemented, what is in development, and what is still planned â€” without inflating stage.",
-    aboutStackTitle: "Stack & Tools",
-    aboutProcessTitle: "How I work",
-    aboutProcess1: "I understand the problem before choosing the tool.",
-    aboutProcess2: "I define realistic scope and deliver in verifiable steps.",
-    aboutProcess3: "I document decisions and keep projects easy to maintain.",
-    contactPageTitle: "Contact",
-    contactPageLead: "Got a project, idea, or opportunity? Reach out.",
-    contactDiscord: "Discord",
-    contactEmail: "Email",
-    contactGithub: "GitHub",
-    contactLinkedin: "LinkedIn",
-    notFoundTitle: "Page not found",
-    notFoundDesc: "The path you tried to open does not exist or has been moved.",
-    notFoundCta: "Back to home",
-    viewCase: "View case",
-    implemented: "Implemented",
-    inDev: "In development",
-    prototype: "Prototype",
-    planned: "Planned",
-    footerRights: "All rights reserved.",
-    footerBuilt: "Designed and built by Marcos Vinicius.",
-    skipToContent: "Skip to content",
-      themeLight: 'ThÃ¨me clair', themeDark: 'ThÃ¨me sombre',
-      themeAriaLight: 'Passer au thÃ¨me clair', themeAriaDark: 'Passer au thÃ¨me sombre',
-      copied: 'CopiÃ©', copyDiscord: 'Copier @nlyny', copyFallback: '@nlyny',
-      status_online: 'EN LIGNE', status_idle: 'INACTIF', status_dnd: 'NE PAS DÃ‰RANGER', status_offline: 'HORS LIGNE',
-      statusStale: 'DERNIER STATUT Â· BOT HORS LIGNE', statusWaiting: 'EN ATTENTE DE PRÃ‰SENCE', statusUnavailable: 'STATUT INDISPONIBLE',
-      discordHandle: '@nlyny', discordLoading: 'RÃ©cupÃ©ration du statut...', discordMeta: 'Statut et activitÃ© via bot dÃ©diÃ©',
-      discordCta: 'Ouvrir le profil Discord',
-      contactLabel: 'DISCORD', activityNone: 'Aucune activitÃ© publique pour le moment.',
-      discordProfile: 'Profil Discord',
-      filterAll: 'Tous', filterWeb: 'Web', filterDesktop: 'Desktop', filterIntegrations: 'IntÃ©grations',
-      filterOne: ' projet affichÃ©', filterMany: ' projets affichÃ©s',
-      cmdK: 'Rechercher...', cmdKTitle: 'Palette de commandes', cmdKPlaceholder: 'Aller Ã  une page, projet ou action...',
-      cmdNoResults: 'Aucun rÃ©sultat', cmdPages: 'Pages', cmdProjects: 'Projets', cmdActions: 'Actions',
-      cmdTheme: 'Changer de thÃ¨me', cmdLang: 'Changer de langue', cmdTop: 'Retour en haut',
-      caseChallenge: 'Le dÃ©fi', caseSolution: 'La solution', caseStack: 'Stack', caseDecisions: 'DÃ©cisions techniques',
-      caseLearned: 'Ce que j\'ai appris', caseNext: 'Prochaines Ã©tapes', caseGallery: 'Galerie', caseLinks: 'Liens',
-      caseBack: 'Tous les projets', caseNotFound: 'Cas non trouvÃ©',
-      available: 'Disponible pour des opportunitÃ©s', heroRole: 'DÃ©veloppeur Full Stack en formation',
-      viewProjects: 'Voir les projets', contactMe: 'Me contacter',
-      featuredLabel: 'Projets en vedette', featuredSub: 'Cas sÃ©lectionnÃ©s avec contexte, stack et dÃ©cisions.',
-      viewCase: 'Voir le cas', viewCode: 'Code', viewDemo: 'DÃ©mo',
-      scrollHint: 'Faites dÃ©filer pour explorer',
-    },
-    de: {
-    heroArtLabel: "Abstract portrait / living system",
-    heroEyebrow: "Full Stack Developer in training Â· 17 Â· Brazil",
-    heroDesc: "I build web products, desktop software, and integrations between apps and services â€” with clear scope, visual polish, and respect for what is actually implemented.",
-    heroCta: "View projects",
-    heroSecondary: "Get in touch",
-    heroScroll: "Scroll to explore",
-    heroNote: "Available for freelance, collaborations, and remote opportunities.",
-    workKicker: "Selected work",
-    workTitle: "Projects with context, not an empty showcase.",
-    workLead: "Each case shows what exists, the real stage, and the role I played.",
-    allProjects: "View all projects",
-    capKicker: "Capabilities",
-    capTitle: "From front to desktop, with integration in between.",
-    capLead: "A full-stack foundation in progress, applied in real, public projects.",
-    capFrontendTitle: "Web interfaces",
-    capFrontendDesc: "Landing pages, portfolios, and responsive interfaces with attention to hierarchy, accessibility, and polish.",
-    capBackendTitle: "Integrations & APIs",
-    capBackendDesc: "Discord bots, HTTP APIs, persistence, and automations that connect services reliably.",
-    capDesktopTitle: "Desktop software",
-    capDesktopDesc: "Windows tools with C#/.NET, system integration, and practical workflows.",
-    capArchTitle: "Architecture & product",
-    capArchDesc: "Project organization, documentation, scope decisions, and care for what is promised.",
-    svrKicker: "Founding initiative",
-    svrTitle: "SVR",
-    svrLead: "An initiative in the founding phase, focused on defining scope, priorities, and initial decisions with care. No premature promises.",
-    svrCta: "Learn about SVR",
-    contactKicker: "Contact",
-    contactTitle: "Let's build something solid.",
-    contactLead: "Open to freelance, collaborations, and opportunities. I respond with clarity about scope and timeline.",
-    contactCta: "Talk to me",
-    formName: "Name",
-    formEmail: "Email",
-    formMessage: "Message",
-    formSend: "Send message",
-    formDirect: "Or reach out directly",
-    projectsPageTitle: "Projects",
-    projectsPageLead: "Software cases with clear scope, stage, and contribution. No inflated promises.",
-    filterAll: "All",
-    filterWeb: "Web",
-    filterDesktop: "Desktop",
-    filterIntegrations: "Integrations",
-    filterSystems: "Systems",
-    caseProblem: "Problem",
-    caseSolution: "Solution",
-    caseStack: "Stack",
-    caseRole: "My role",
-    caseStatus: "Status",
-    caseHighlights: "Highlights",
-    caseLinks: "Links",
-    caseGallery: "Gallery",
-    casePrev: "Previous project",
-    caseNext: "Next project",
-    caseBack: "All projects",
-    aboutPageTitle: "About & Capabilities",
-    aboutPageLead: "Who I am, how I work, and what technologies I build with.",
-    aboutBioTitle: "About",
-    aboutBioP1: "I'm Marcos Vinicius, a full stack developer in training, 17, Brazil. I build web, desktop, and integration projects with focus on clarity, polish, and honest scope.",
-    aboutBioP2: "I prefer showing what is implemented, what is in development, and what is still planned â€” without inflating stage.",
-    aboutStackTitle: "Stack & Tools",
-    aboutProcessTitle: "How I work",
-    aboutProcess1: "I understand the problem before choosing the tool.",
-    aboutProcess2: "I define realistic scope and deliver in verifiable steps.",
-    aboutProcess3: "I document decisions and keep projects easy to maintain.",
-    contactPageTitle: "Contact",
-    contactPageLead: "Got a project, idea, or opportunity? Reach out.",
-    contactDiscord: "Discord",
-    contactEmail: "Email",
-    contactGithub: "GitHub",
-    contactLinkedin: "LinkedIn",
-    notFoundTitle: "Page not found",
-    notFoundDesc: "The path you tried to open does not exist or has been moved.",
-    notFoundCta: "Back to home",
-    viewCase: "View case",
-    implemented: "Implemented",
-    inDev: "In development",
-    prototype: "Prototype",
-    planned: "Planned",
-    footerRights: "All rights reserved.",
-    footerBuilt: "Designed and built by Marcos Vinicius.",
-    skipToContent: "Skip to content",
-      themeLight: 'Helles Design', themeDark: 'Dunkles Design',
-      themeAriaLight: 'Zum hellen Design wechseln', themeAriaDark: 'Zum dunklen Design wechseln',
-      copied: 'Kopiert', copyDiscord: '@nlyny kopieren', copyFallback: '@nlyny',
-      status_online: 'ONLINE', status_idle: 'ABWESEND', status_dnd: 'BITTE NICHT STÃ–REN', status_offline: 'OFFLINE',
-      statusStale: 'LETZTER STATUS Â· BOT OFFLINE', statusWaiting: 'WARTE AUF PRÃ„SENZ', statusUnavailable: 'STATUS NICHT VERFÃœGBAR',
-      discordHandle: '@nlyny', discordLoading: 'Status wird abgerufen...', discordMeta: 'Status und AktivitÃ¤t Ã¼ber eigenen Bot',
-      discordCta: 'Discord-Profil Ã¶ffnen',
-      contactLabel: 'DISCORD', activityNone: 'Gerade keine Ã¶ffentliche AktivitÃ¤t.',
-      discordProfile: 'Discord-Profil',
-      filterAll: 'Alle', filterWeb: 'Web', filterDesktop: 'Desktop', filterIntegrations: 'Integrationen',
-      filterOne: ' Projekt angezeigt', filterMany: ' Projekte angezeigt',
-      cmdK: 'Suchen...', cmdKTitle: 'Befehlspalette', cmdKPlaceholder: 'Zu Seite, Projekt oder Aktion...',
-      cmdNoResults: 'Keine Ergebnisse', cmdPages: 'Seiten', cmdProjects: 'Projekte', cmdActions: 'Aktionen',
-      cmdTheme: 'Design wechseln', cmdLang: 'Sprache Ã¤ndern', cmdTop: 'Nach oben',
-      caseChallenge: 'Die Herausforderung', caseSolution: 'Die LÃ¶sung', caseStack: 'Stack', caseDecisions: 'Technische Entscheidungen',
-      caseLearned: 'Was ich gelernt habe', caseNext: 'NÃ¤chste Schritte', caseGallery: 'Galerie', caseLinks: 'Links',
-      caseBack: 'Alle Projekte', caseNotFound: 'Fall nicht gefunden',
-      available: 'VerfÃ¼gbar fÃ¼r MÃ¶glichkeiten', heroRole: 'Full-Stack-Entwickler in Ausbildung',
-      viewProjects: 'Projekte ansehen', contactMe: 'Kontakt aufnehmen',
-      featuredLabel: 'AusgewÃ¤hlte Projekte', featuredSub: 'AusgewÃ¤hlte Cases mit Kontext, Stack und Entscheidungen.',
-      viewCase: 'Case ansehen', viewCode: 'Code', viewDemo: 'Demo',
-      scrollHint: 'Scrollen zum Entdecken',
-    },
-  };
-
-  // --- legacy row-based translation (keeps old pages working) ---
-  const rows = [
-    ['Pular para o conteÃºdo', 'Skip to content', 'Saltar al contenido', 'Aller au contenu', 'Zum Inhalt springen'],
-    ['Menu', 'Menu', 'MenÃº', 'Menu', 'MenÃ¼'],
-    ['InÃ­cio', 'Home', 'Inicio', 'Accueil', 'Start'],
-    ['Projetos', 'Projects', 'Proyectos', 'Projets', 'Projekte'],
-    ['Sistemas', 'Systems', 'Sistemas', 'SystÃ¨mes', 'Systeme'],
-    ['Contato', 'Contact', 'Contacto', 'Contact', 'Kontakt'],
-    ['VOLTAR AO TOPO â†‘', 'BACK TO TOP â†‘', 'VOLVER ARRIBA â†‘', 'RETOUR EN HAUT â†‘', 'NACH OBEN â†‘'],
-  ];
-  const dictionaries = {};
-  rows.forEach(([pt, en, es, fr, de]) => {
-    dictionaries.en ??= {}; dictionaries.es ??= {}; dictionaries.fr ??= {}; dictionaries.de ??= {};
-    dictionaries.en[pt] = en; dictionaries.es[pt] = es; dictionaries.fr[pt] = fr; dictionaries.de[pt] = de;
-  });
-  // Keep legacy aria/metadata support for old pages
-  const ariaTranslations = {
-    'NavegaÃ§Ã£o principal': { en: 'Main navigation', es: 'NavegaciÃ³n principal', fr: 'Navigation principale', de: 'Hauptnavigation' },
-    'Selecionar idioma': { en: 'Select language', es: 'Seleccionar idioma', fr: 'SÃ©lectionner la langue', de: 'Sprache auswÃ¤hlen' },
-    'Redes sociais': { en: 'Social links', es: 'Redes sociales', fr: 'RÃ©seaux sociaux', de: 'Soziale Links' },
-    'Abrir perfil no Discord': { en: 'Open Discord profile', es: 'Abrir perfil de Discord', fr: 'Ouvrir le profil Discord', de: 'Discord-Profil Ã¶ffnen' },
-    'Copiar @nlyny': { en: 'Copy @nlyny', es: 'Copiar @nlyny', fr: 'Copier @nlyny', de: '@nlyny kopieren' },
-    'Filtrar projetos': { en: 'Filter projects', es: 'Filtrar proyectos', fr: 'Filtrer les projets', de: 'Projekte filtern' },
-  };
-  const metadata = {
-    'index.html': {
-      'pt-BR': ['Marcos Vinicius â€” Desenvolvedor Full Stack', 'PortfÃ³lio de Marcos Vinicius. Desenvolvimento web, software para desktop e integraÃ§Ãµes, com cases, processo e contato direto.', 'Marcos Vinicius â€” Desenvolvedor Full Stack', 'Desenvolvedor full stack em formaÃ§Ã£o. Cases reais, processo claro e contato direto.'],
-      en: ['Marcos Vinicius â€” Full-Stack Developer', 'Portfolio of Marcos Vinicius. Web development, desktop software, and integrations with cases, process, and direct contact.', 'Marcos Vinicius â€” Full-Stack Developer', 'Full-stack developer in training. Real cases, clear process, direct contact.'],
-      es: ['Marcos Vinicius â€” Desarrollador Full Stack', 'Portafolio de Marcos Vinicius. Desarrollo web, software de escritorio e integraciones con casos, proceso y contacto directo.', 'Marcos Vinicius â€” Desarrollador Full Stack', 'Desarrollador full stack en formaciÃ³n. Casos reales, proceso claro y contacto directo.'],
-      fr: ['Marcos Vinicius â€” DÃ©veloppeur Full Stack', 'Portfolio de Marcos Vinicius. DÃ©veloppement web, logiciels desktop et intÃ©grations avec cas, processus et contact direct.', 'Marcos Vinicius â€” DÃ©veloppeur Full Stack', 'DÃ©veloppeur full stack en formation. Cas rÃ©els, processus clair, contact direct.'],
-      de: ['Marcos Vinicius â€” Full-Stack-Entwickler', 'Portfolio von Marcos Vinicius. Webentwicklung, Desktop-Software und Integrationen mit Cases, Prozess und direktem Kontakt.', 'Marcos Vinicius â€” Full-Stack-Entwickler', 'Full-Stack-Entwickler in Ausbildung. Echte Cases, klarer Prozess, direkter Kontakt.'],
-    },
-    'projetos.html': {
-      'pt-BR': ['Projetos | Marcos Vinicius', 'Cases de software: web, desktop e integraÃ§Ãµes com contexto, stack e decisÃµes.', 'Projetos | Marcos Vinicius', 'Cases de software com contexto, stack e decisÃµes.'],
-      en: ['Projects | Marcos Vinicius', 'Software cases: web, desktop, and integrations with context, stack, and decisions.', 'Projects | Marcos Vinicius', 'Software cases with context, stack, and decisions.'],
-      es: ['Proyectos | Marcos Vinicius', 'Casos de software: web, escritorio e integraciones con contexto, stack y decisiones.', 'Proyectos | Marcos Vinicius', 'Casos de software con contexto, stack y decisiones.'],
-      fr: ['Projets | Marcos Vinicius', 'Cas logiciels : web, desktop et intÃ©grations avec contexte, stack et dÃ©cisions.', 'Projets | Marcos Vinicius', 'Cas logiciels avec contexte, stack et dÃ©cisions.'],
-      de: ['Projekte | Marcos Vinicius', 'Software-Cases: Web, Desktop und Integrationen mit Kontext, Stack und Entscheidungen.', 'Projekte | Marcos Vinicius', 'Software-Cases mit Kontext, Stack und Entscheidungen.'],
-    },
-    'contato.html': {
-      'pt-BR': ['Contato | Marcos Vinicius', 'Fale com Marcos Vinicius no Discord ou veja o perfil completo.', 'Contato | Marcos Vinicius', 'Contato direto via Discord.'],
-      en: ['Contact | Marcos Vinicius', 'Reach Marcos Vinicius on Discord or view the full profile.', 'Contact | Marcos Vinicius', 'Direct contact via Discord.'],
-      es: ['Contacto | Marcos Vinicius', 'Contacta a Marcos Vinicius en Discord o ve el perfil completo.', 'Contacto | Marcos Vinicius', 'Contacto directo por Discord.'],
-      fr: ['Contact | Marcos Vinicius', 'Contactez Marcos Vinicius sur Discord ou consultez le profil complet.', 'Contact | Marcos Vinicius', 'Contact direct via Discord.'],
-      de: ['Kontakt | Marcos Vinicius', 'Erreiche Marcos Vinicius auf Discord oder sieh dir das Profil an.', 'Kontakt | Marcos Vinicius', 'Direkter Kontakt Ã¼ber Discord.'],
-    },
-    '404.html': {
-      'pt-BR': ['PÃ¡gina nÃ£o encontrada | Marcos Vinicius', 'A pÃ¡gina que vocÃª procurou nÃ£o existe.', '404 | Marcos Vinicius', 'PÃ¡gina nÃ£o encontrada.'],
-      en: ['Page not found | Marcos Vinicius', 'The page you requested does not exist.', '404 | Marcos Vinicius', 'Page not found.'],
-      es: ['PÃ¡gina no encontrada | Marcos Vinicius', 'La pÃ¡gina que buscaste no existe.', '404 | Marcos Vinicius', 'PÃ¡gina no encontrada.'],
-      fr: ['Page introuvable | Marcos Vinicius', 'La page demandÃ©e n\'existe pas.', '404 | Marcos Vinicius', 'Page introuvable.'],
-      de: ['Seite nicht gefunden | Marcos Vinicius', 'Die angeforderte Seite existiert nicht.', '404 | Marcos Vinicius', 'Seite nicht gefunden.'],
-    },
-  };
-
-  function resolveLocale(value) {
-    if (!value) return null;
-    const n = value.toLowerCase();
-    if (n.startsWith('pt')) return 'pt-BR';
-    if (n.startsWith('en')) return 'en';
-    if (n.startsWith('es')) return 'es';
-    if (n.startsWith('fr')) return 'fr';
-    if (n.startsWith('de')) return 'de';
-    return null;
-  }
-
-  let savedLocale = null;
-  try { savedLocale = localStorage.getItem(STORAGE_KEY); } catch {}
-  const locale = resolveLocale(savedLocale) || resolveLocale(navigator.language) || 'pt-BR';
-  const dict = dictionaries[locale] || {};
-
-  function translateTextNodes(root) {
-    if (locale === 'pt-BR') return;
-    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-    let node;
-    while ((node = walker.nextNode())) {
-      const value = node.nodeValue;
-      const trimmed = value.trim();
-      const translated = dict[trimmed];
-      if (!translated) continue;
-      const leading = value.match(/^\s*/)[0];
-      const trailing = value.match(/\s*$/)[0];
-      node.nodeValue = leading + translated + trailing;
+      copied: 'Copied!', copyDiscord: 'Copy @nlyny',
+      status_online: 'ONLINE', status_idle: 'IDLE', status_dnd: 'DND', status_offline: 'OFFLINE',
+      formSending: 'Sending...', formSuccess: 'Message sent. Thank you!', formError: 'Could not send. Try email instead.',
     }
+  };
+
+  // fill other locales with en/pt fallback (minimal to keep file small but functional)
+  for (const loc of ['es','fr','de']) {
+    dictionaries[loc] = Object.assign({}, dictionaries.en, dictionaries['pt-BR'], dictionaries.en);
+  }
+  // better per-locale overrides
+  Object.assign(dictionaries.es, {
+    skipToContent:'Saltar al contenido', navProjects:'Proyectos', navAbout:'Sobre mí', navContact:'Contacto',
+    changeTheme:'Cambiar tema', theme:'Tema', language:'Idioma', status:'Disponible para oportunidades',
+    heroKicker:'Desarrollador Full Stack', heroLead:'Construyo productos web, software de escritorio e integraciones con claridad, cuidado técnico y foco en lo que realmente hay que entregar.',
+    heroCtaProjects:'Ver proyectos', heroCtaContact:'Contactar', heroScroll:'Desplázate para explorar',
+    identityKicker:'Quién soy', identityTitle:'Construyo con intención, no con ruido.',
+    capKicker:'Lo que hago', capTitle:'Capacidades construidas en la práctica.',
+    workKicker:'Trabajos seleccionados', workTitle:'Proyectos con contexto, no una vitrina vacía.',
+    allProjects:'Ver todos los proyectos', contactKicker:'Contacto', contactTitle:'Construyamos algo serio.',
+    send:'Enviar mensaje', footerRights:'Todos los derechos reservados.',
+    projectsPageKicker:'Proyectos', projectsPageTitle:'Casos, experimentos y sistemas.',
+    aboutPageKicker:'Sobre mí', aboutPageTitle:'Ingeniería con cuidado, sin teatro.',
+    contactPageKicker:'Contacto', contactPageTitle:'Hablemos.',
+    viewCase:'Ver caso', backToProjects:'Volver a proyectos', caseNotFound:'Proyecto no encontrado.',
+    implemented:'Implementado', inDev:'En desarrollo', prototype:'Prototipo', planned:'Planeado', private:'Privado',
+  });
+  Object.assign(dictionaries.fr, {
+    skipToContent:'Aller au contenu', navProjects:'Projets', navAbout:'À propos', navContact:'Contact',
+    changeTheme:'Changer de thème', theme:'Thème', language:'Langue', status:'Disponible pour des opportunités',
+    heroKicker:'Développeur Full Stack', heroLead:'Je construis des produits web, des logiciels desktop et des intégrations avec clarté, soin technique et focus sur ce qui doit vraiment être livré.',
+    heroCtaProjects:'Voir les projets', heroCtaContact:'Me contacter', heroScroll:'Faites défiler pour explorer',
+    identityKicker:'Qui je suis', identityTitle:"Je construis avec intention, pas avec du bruit.",
+    capKicker:'Ce que je fais', capTitle:'Des capacités construites dans la pratique.',
+    workKicker:'Travaux sélectionnés', workTitle:'Des projets avec du contexte, pas une vitrine vide.',
+    allProjects:'Voir tous les projets', contactKicker:'Contact', contactTitle:'Construisons quelque chose de sérieux.',
+    send:'Envoyer le message', footerRights:'Tous droits réservés.',
+    projectsPageKicker:'Projets', projectsPageTitle:'Cas, expériences et systèmes.',
+    aboutPageKicker:'À propos', aboutPageTitle:'Ingénierie avec soin, sans théâtre.',
+    contactPageKicker:'Contact', contactPageTitle:'Parlons-en.',
+    viewCase:'Voir le cas', backToProjects:'Retour aux projets', caseNotFound:'Projet introuvable.',
+    implemented:'Implémenté', inDev:'En développement', prototype:'Prototype', planned:'Planifié', private:'Privé',
+  });
+  Object.assign(dictionaries.de, {
+    skipToContent:'Zum Inhalt springen', navProjects:'Projekte', navAbout:'Über mich', navContact:'Kontakt',
+    changeTheme:'Thema wechseln', theme:'Thema', language:'Sprache', status:'Verfügbar für Möglichkeiten',
+    heroKicker:'Full-Stack-Entwickler', heroLead:'Ich baue Webprodukte, Desktop-Software und Integrationen mit Klarheit, technischer Sorgfalt und Fokus auf das, was wirklich geliefert werden muss.',
+    heroCtaProjects:'Projekte ansehen', heroCtaContact:'Kontakt aufnehmen', heroScroll:'Scrollen zum Erkunden',
+    identityKicker:'Wer ich bin', identityTitle:'Ich baue mit Absicht, nicht mit Lärm.',
+    capKicker:'Was ich mache', capTitle:'Fähigkeiten aus der Praxis.',
+    workKicker:'Ausgewählte Arbeiten', workTitle:'Projekte mit Kontext, keine leere Vitrine.',
+    allProjects:'Alle Projekte ansehen', contactKicker:'Kontakt', contactTitle:'Lass uns etwas Ernstes bauen.',
+    send:'Nachricht senden', footerRights:'Alle Rechte vorbehalten.',
+    projectsPageKicker:'Projekte', projectsPageTitle:'Fälle, Experimente und Systeme.',
+    aboutPageKicker:'Über mich', aboutPageTitle:'Ingenieurarbeit mit Sorgfalt, ohne Theater.',
+    contactPageKicker:'Kontakt', contactPageTitle:'Lass uns sprechen.',
+    viewCase:'Fall ansehen', backToProjects:'Zurück zu Projekten', caseNotFound:'Projekt nicht gefunden.',
+    implemented:'Implementiert', inDev:'In Entwicklung', prototype:'Prototyp', planned:'Geplant', private:'Privat',
+  });
+
+  function normalize(raw) {
+    if (!raw) return 'pt-BR';
+    const l = String(raw).toLower();
+    if (l.startsWith('pt')) return 'pt-BR';
+    if (l.startsWith('en')) return 'en';
+    if (l.startsWith('es')) return 'es';
+    if (l.startsWith('fr')) return 'fr';
+    if (l.startsWith('de')) return 'de';
+    return 'pt-BR';
   }
 
-  function translateAttributes(root) {
-    if (locale === 'pt-BR') return;
-    root.querySelectorAll('[aria-label]').forEach((el) => {
-      const t = ariaTranslations[el.getAttribute('aria-label')]?.[locale];
-      if (t) el.setAttribute('aria-label', t);
-    });
-    root.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
-      const key = el.getAttribute('data-i18n-placeholder');
-      const t = messages[locale]?.[key] || messages['pt-BR'][key];
-      if (t) el.setAttribute('placeholder', t);
-    });
+  function detect() {
+    const params = new URLSearchParams(location.search);
+    const q = params.get('lang');
+    if (q && supported.includes(normalize(q))) return normalize(q);
+    try { const s = localStorage.getItem(STORAGE_KEY); if (s && supported.includes(s)) return s; } catch {}
+    const nav = navigator.languages || [navigator.language];
+    for (const n of nav) { const r = normalize(n); if (supported.includes(r)) return r; }
+    return 'pt-BR';
   }
 
-  function translateDataI18n(root) {
+  let current = detect();
+  document.documentElement.lang = current;
+
+  function dict() { return dictionaries[current] || dictionaries['pt-BR']; }
+  function t(key) { const d = dict(); return d[key] != null ? d[key] : (dictionaries['pt-BR'][key] != null ? dictionaries['pt-BR'][key] : key); }
+  function tf(key, params) {
+    let s = t(key);
+    if (params) for (const [k,v] of Object.entries(params)) s = s.replace(`{${k}}`, v);
+    return s;
+  }
+
+  function apply(root = document) {
     root.querySelectorAll('[data-i18n]').forEach((el) => {
-      const key = el.getAttribute('data-i18n');
-      const t = messages[locale]?.[key] || messages['pt-BR'][key];
-      if (t) el.textContent = t;
+      const k = el.getAttribute('data-i18n');
+      if (k) el.textContent = t(k);
     });
     root.querySelectorAll('[data-i18n-html]').forEach((el) => {
-      const key = el.getAttribute('data-i18n-html');
-      const t = messages[locale]?.[key] || messages['pt-BR'][key];
-      if (t) el.innerHTML = t;
+      const k = el.getAttribute('data-i18n-html');
+      if (k) el.innerHTML = t(k);
+    });
+    root.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+      const k = el.getAttribute('data-i18n-placeholder');
+      if (k) el.setAttribute('placeholder', t(k));
+    });
+    root.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+      const k = el.getAttribute('data-i18n-aria');
+      if (k) el.setAttribute('aria-label', t(k));
+    });
+    root.querySelectorAll('[data-i18n-title]').forEach((el) => {
+      const k = el.getAttribute('data-i18n-title');
+      if (k) el.setAttribute('title', t(k));
     });
   }
 
-  function apply(root = document.body) {
-    translateDataI18n(root);
-    translateTextNodes(root);
-    translateAttributes(root);
+  function setLocale(next) {
+    const r = normalize(next);
+    if (!supported.includes(r)) return;
+    current = r;
+    document.documentElement.lang = r;
+    try { localStorage.setItem(STORAGE_KEY, r); } catch {}
+    apply(document);
+    document.dispatchEvent(new CustomEvent('i18n:change', { detail: { locale: r } }));
   }
 
-  document.documentElement.lang = locale;
-  document.body.dataset.locale = locale;
-  apply(document.body);
-
-  const page = location.pathname.split('/').pop() || 'index.html';
-  const meta = metadata[page]?.[locale];
-  if (meta) {
-    document.title = meta[0];
-    document.querySelector('meta[name="description"]')?.setAttribute('content', meta[1]);
-    document.querySelector('meta[property="og:title"]')?.setAttribute('content', meta[2]);
-    document.querySelector('meta[property="og:description"]')?.setAttribute('content', meta[3]);
-  }
-  let ogLocale = document.querySelector('meta[property="og:locale"]');
-  if (!ogLocale) { ogLocale = document.createElement('meta'); ogLocale.setAttribute('property', 'og:locale'); document.head.append(ogLocale); }
-  ogLocale.setAttribute('content', { 'pt-BR': 'pt_BR', en: 'en_US', es: 'es_ES', fr: 'fr_FR', de: 'de_DE' }[locale]);
-
-  const languageSelect = document.querySelector('#language-select');
-  if (languageSelect) {
-    languageSelect.value = locale;
-    languageSelect.addEventListener('change', () => {
-      const nextLocale = resolveLocale(languageSelect.value);
-      try { window.localStorage.setItem('mv-portfolio-language', nextLocale); } catch { }
-      location.reload();
-    });
-  }
-  const langToggle = document.querySelector('.lang-toggle');
-  const langMenu = document.querySelector('.lang-menu');
-  const langOptions = document.querySelectorAll('.lang-option');
-  if (langToggle) {
-    const langLabel = langToggle.querySelector('.lang-label');
-    const short = { 'pt-BR': 'PT', en: 'EN', es: 'ES', fr: 'FR', de: 'DE' };
-    if (langLabel) langLabel.textContent = short[locale] || 'PT';
-    langToggle.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const open = langMenu?.classList.toggle('is-open');
-      langToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    document.addEventListener('click', (e) => {
-      if (!e.target.closest('.lang-switch')) { langMenu?.classList.remove('is-open'); langToggle.setAttribute('aria-expanded','false'); }
-    });
-  }
-  langOptions.forEach(btn => {
-    const l = btn.getAttribute('data-lang');
-    if (l === locale) btn.classList.add('is-active');
-    btn.addEventListener('click', () => {
-      const next = resolveLocale(l);
-      try { window.localStorage.setItem('mv-portfolio-language', next); } catch { }
-      location.reload();
-    });
-  });
-
-  window.portfolioI18n = {
-    locale,
-    supported,
-    t(key) { return messages[locale]?.[key] || messages['pt-BR'][key] || key; },
-    apply,
-    setLocale(next) {
-      const r = resolveLocale(next);
-      if (!r || !supported.includes(r)) return;
-      try { localStorage.setItem(STORAGE_KEY, r); } catch {}
-      location.reload();
-    },
+  const api = {
+    supportedLocales: supported.slice(),
+    getLocale: () => current,
+    setLocale,
+    t, tf, apply,
+    getMessages: () => dict(),
   };
-})();
+  window.I18N = api;
+  window.portfolioI18n = api; // compat
 
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => apply(document));
+  else apply(document);
+})();

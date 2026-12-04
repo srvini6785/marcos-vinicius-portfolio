@@ -1,351 +1,281 @@
-import { projects, getFeaturedProjects, getProjectsByCategory, STAGE_LABELS, CATEGORY_LABELS } from '../data/projects.js';
+import { createMotion } from './motion.js';
+import { DigitalMatterScene } from './scene.js';
+import { initTheme, initNav, initCursor, initMagnetic, initProjectFilter, initCopyDiscord, initContactForm, initYear, initScrollProgress } from './ui.js';
 
-import gsap from 'gsap';
+const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const I18N = window.I18N;
 
-const $ = (s, ctx = document) => ctx.querySelector(s);
-const $$ = (s, ctx = document) => Array.from(ctx.querySelectorAll(s));
-const prefersReduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function t(key) {
+  if (!I18N) return key;
+  const v = I18N.t(key);
+  return v || key;
+}
 
-/* ── Theme ── */
-function initTheme() {
-  const root = document.documentElement;
-  const key = 'mv-theme';
-  const saved = localStorage.getItem(key);
-  const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  const theme = saved || (systemDark ? 'dark' : 'dark'); // default dark, respect saved
-  root.setAttribute('data-theme', theme);
-  const toggle = $('#theme-toggle');
-  const syncLabel = () => {
-    if (!toggle) return;
-    const isDark = root.getAttribute('data-theme') === 'dark';
-    toggle.setAttribute('aria-pressed', String(isDark));
-    const label = isDark ? 'Alternar para tema claro' : 'Alternar para tema escuro';
-    toggle.setAttribute('aria-label', label);
-    toggle.title = label;
-    const icon = toggle.querySelector('.theme-icon');
-    if (icon) icon.textContent = isDark ? '☀' : '☾';
+function getLang() {
+  return I18N ? I18N.getLocale() : 'pt';
+}
+
+function pick(obj) {
+  if (!obj) return '';
+  if (typeof obj === 'string') return obj;
+  const lang = getLang();
+  return obj[lang] || obj.pt || obj.en || Object.values(obj)[0] || '';
+}
+
+async function initScene() {
+  const canvas = document.getElementById('hero-canvas');
+  if (!canvas) return null;
+  try {
+    const scene = new DigitalMatterScene(canvas);
+    return scene;
+  } catch (e) {
+    console.warn('[scene] init failed, falling back to static hero', e);
+    canvas.style.display = 'none';
+    document.documentElement.classList.add('no-webgl');
+    return null;
+  }
+}
+
+async function initProjects() {
+  const grid = document.querySelector('[data-projects-grid]');
+  const featuredGrid = document.querySelector('[data-featured-grid]');
+  if (!grid && !featuredGrid) return;
+
+  let mod;
+  try { mod = await import('../data/projects.js'); } catch (e) { console.error('[projects]', e); return; }
+  const { projects, STAGE_LABELS, CATEGORY_LABELS } = mod;
+
+  const stageLabel = (s) => {
+    const m = STAGE_LABELS[s];
+    return m ? pick(m) : s;
   };
-  syncLabel();
-  toggle?.addEventListener('click', () => {
-    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    localStorage.setItem(key, next);
-    syncLabel();
-  });
+  const catLabel = (c) => {
+    const m = CATEGORY_LABELS[c];
+    return m ? pick(m) : c;
+  };
+
+  function card(p, index) {
+    const num = String(index + 1).padStart(2, '0');
+    const tags = (p.stack || []).slice(0, 4).map((s) => `<span class="tag">${s}</span>`).join('');
+    return `
+      <article class="project-card" data-reveal data-category="${p.category}">
+        <a class="project-card-link" href="case.html?id=${encodeURIComponent(p.id)}" aria-label="${pick(p.name)} — ${t('viewCase') || 'Ver case'}">
+          <div class="project-card-media">
+            <div class="project-card-media-inner">
+              <span class="project-index">${num}</span>
+              <div class="project-visual" data-project-visual="${p.id}">
+                ${projectVisual(p.id)}
+              </div>
+            </div>
+          </div>
+          <div class="project-card-body">
+            <div class="project-card-meta">
+              <span class="project-cat">${catLabel(p.category)}</span>
+              <span class="project-stage project-stage--${p.stage}">${stageLabel(p.stage)}</span>
+            </div>
+            <h3 class="project-card-title">${pick(p.name)}</h3>
+            <p class="project-card-desc">${pick(p.tagline)}</p>
+            <div class="project-card-tags">${tags}</div>
+            <span class="project-card-cta">
+              <span>${t('viewCase') || 'Ver case'}</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </div>
+        </a>
+      </article>`;
+  }
+
+  function projectVisual(id) {
+    const visuals = {
+      'occds': `<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="OCCDS visual"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7fb4ff" stop-opacity="0.35"/><stop offset="100%" stop-color="#c9ced8" stop-opacity="0.05"/></linearGradient></defs><rect width="600" height="400" fill="#0d1018"/><g stroke="url(#g1)" fill="none"><rect x="40" y="40" width="520" height="320" rx="2"/><rect x="70" y="80" width="200" height="120" rx="2"/><rect x="300" y="80" width="230" height="50" rx="2"/><rect x="300" y="150" width="230" height="50" rx="2"/><rect x="70" y="230" width="460" height="100" rx="2"/><line x1="70" y1="260" x2="530" y2="260"/><line x1="70" y1="290" x2="530" y2="290"/></g><g fill="#7fb4ff"><circle cx="85" cy="245" r="3" opacity="0.9"/><circle cx="85" cy="275" r="3" opacity="0.5"/><circle cx="85" cy="305" r="3" opacity="0.5"/></g><text x="300" y="205" text-anchor="middle" fill="#e7e9ee" font-family="monospace" font-size="13" opacity="0.5">OCCDS / WORKFLOW</text></svg>`,
+      'bot-discord': `<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bot Discord visual"><rect width="600" height="400" fill="#0d1018"/><g fill="none" stroke="#7fb4ff" stroke-opacity="0.35"><rect x="60" y="60" width="480" height="280" rx="2"/><line x1="180" y1="60" x2="180" y2="340"/><line x1="60" y1="120" x2="180" y2="120"/><line x1="60" y1="170" x2="180" y2="170"/></g><g fill="#7fb4ff" fill-opacity="0.15" stroke="#7fb4ff" stroke-opacity="0.4"><rect x="210" y="90" width="200" height="36" rx="2"/><rect x="310" y="145" width="200" height="36" rx="2"/><rect x="210" y="200" width="160" height="36" rx="2"/></g><circle cx="120" cy="90" r="18" fill="none" stroke="#c9ced8" stroke-opacity="0.3"/><text x="350" y="300" text-anchor="middle" fill="#e7e9ee" font-family="monospace" font-size="13" opacity="0.5">BOT / MODERATION</text></svg>`,
+      'woocommerce-raffle': `<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="WooCommerce Raffle visual"><rect width="600" height="400" fill="#0d1018"/><g stroke="#7fb4ff" stroke-opacity="0.3" fill="none"><rect x="60" y="70" width="480" height="260" rx="2"/><line x1="60" y1="120" x2="540" y2="120"/><circle cx="300" cy="230" r="70"/><circle cx="300" cy="230" r="45"/><path d="M300 160 L300 230 L355 260"/></g><g fill="#c9ced8" fill-opacity="0.08" stroke="#c9ced8" stroke-opacity="0.25"><rect x="90" y="85" width="90" height="20" rx="2"/><rect x="200" y="85" width="90" height="20" rx="2"/></g><text x="300" y="360" text-anchor="middle" fill="#e7e9ee" font-family="monospace" font-size="13" opacity="0.5">WOO / RAFFLE FLOW</text></svg>`,
+      'android-tool': `<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Android Tool visual"><rect width="600" height="400" fill="#0d1018"/><g stroke="#7fb4ff" stroke-opacity="0.35" fill="none"><rect x="220" y="40" width="160" height="320" rx="18"/><rect x="235" y="70" width="130" height="240" rx="2"/><circle cx="300" cy="335" r="12"/></g><g stroke="#c9ced8" stroke-opacity="0.25" fill="none"><line x1="255" y1="110" x2="345" y2="110"/><line x1="255" y1="150" x2="345" y2="150"/><line x1="255" y1="190" x2="325" y2="190"/><rect x="255" y="230" width="90" height="28" rx="2" stroke="#7fb4ff" stroke-opacity="0.5"/></g><text x="300" y="385" text-anchor="middle" fill="#e7e9ee" font-family="monospace" font-size="13" opacity="0.5">ANDROID / UTILITY</text></svg>`,
+    };
+    return visuals[id] || `<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="400" fill="#0d1018"/><rect x="40" y="40" width="520" height="320" fill="none" stroke="#7fb4ff" stroke-opacity="0.2"/></svg>`;
+  }
+
+  if (featuredGrid) {
+    const featured = projects.filter((p) => p.featured);
+    featuredGrid.innerHTML = featured.map((p, i) => card(p, i)).join('');
+  }
+  if (grid) {
+    grid.innerHTML = projects.map((p, i) => card(p, i)).join('');
+  }
 }
 
-/* ── Nav ── */
-function initNav() {
-  const header = $('.site-header');
-  const toggle = $('.menu-toggle');
-  const nav = $('#primary-nav');
-  const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 12);
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
-  toggle?.addEventListener('click', () => {
-    const open = toggle.getAttribute('aria-expanded') === 'true';
-    toggle.setAttribute('aria-expanded', String(!open));
-    nav?.classList.toggle('is-open', !open);
-    document.body.classList.toggle('nav-open', !open);
-  });
-  nav?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
-    toggle?.setAttribute('aria-expanded', 'false');
-    nav.classList.remove('is-open');
-    document.body.classList.remove('nav-open');
-  }));
-  // active link
-  const path = location.pathname.replace(/\/$/, '') || '/index.html';
-  nav?.querySelectorAll('a[href]').forEach((a) => {
-    const href = a.getAttribute('href');
-    if (!href) return;
-    const normalized = href.replace(/\/$/, '');
-    const isHome = (path.endsWith('/index.html') || path === '/' || path.endsWith('/portfolio'));
-    const match = (normalized === '/index.html' && isHome) || (normalized !== '/index.html' && path.endsWith(normalized.replace(/^\//, '/')));
-    if (match) a.setAttribute('aria-current', 'page');
-  });
-}
-
-/* ── Reveal ── */
-function initReveal() {
-  const items = $$('[data-reveal]');
-  if (!items.length) return;
-  if (prefersReduced() || !('IntersectionObserver' in window)) {
-    items.forEach((el) => el.classList.add('is-visible'));
+async function initCasePage() {
+  const main = document.querySelector('[data-case-root]');
+  if (!main) return;
+  const params = new URLSearchParams(location.search);
+  const id = params.get('id');
+  let mod;
+  try { mod = await import('../data/projects.js'); } catch (e) { return; }
+  const { projects, STAGE_LABELS, CATEGORY_LABELS } = mod;
+  const project = projects.find((p) => p.id === id);
+  if (!project) {
+    main.innerHTML = `<section class="section case-not-found"><div class="container"><p class="eyebrow">Case</p><h1 class="page-title">Case não encontrado</h1><p class="lead">O projeto solicitado não existe. <a href="projetos.html">Voltar para projetos</a>.</p></div></section>`;
     return;
   }
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
-  items.forEach((el, i) => {
-    el.style.transitionDelay = `${(i % 5) * 60}ms`;
-    io.observe(el);
-  });
-}
 
-/* ── Smooth scroll (Lenis lazy) ── */
-async function initLenis() {
-  if (prefersReduced()) return;
-  try {
-    const { default: Lenis } = await import('lenis');
-    const lenis = new Lenis({ duration: 1.05, smoothWheel: true, wheelMultiplier: 0.9 });
-    function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
-    requestAnimationFrame(raf);
-    // anchor links
-    $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
-      const id = a.getAttribute('href');
-      if (!id || id === '#') return;
-      const target = document.querySelector(id);
-      if (!target) return;
-      e.preventDefault();
-      lenis.scrollTo(target, { offset: -90 });
-      history.pushState(null, '', id);
-    }));
-  } catch { /* fallback: native smooth scroll */ }
-}
+  const stageLabel = (s) => { const m = STAGE_LABELS[s]; return m ? pick(m) : s; };
+  const catLabel = (c) => { const m = CATEGORY_LABELS[c]; return m ? pick(m) : c; };
+  document.title = `${pick(project.name)} — Marcos Vinicius`;
 
-/* ── Hero word reveal ── */
-function initHeroReveal() {
-  const title = $('.hero-title[data-split]');
-  if (!title || prefersReduced()) return;
-  const text = title.textContent.trim();
-  const words = text.split(/\s+/);
-  title.textContent = '';
-  words.forEach((w, i) => {
-    const wrap = document.createElement('span');
-    wrap.className = 'word-wrap';
-    const inner = document.createElement('span');
-    inner.className = 'word';
-    inner.textContent = w;
-    inner.style.transitionDelay = `${i * 55}ms`;
-    wrap.appendChild(inner);
-    title.appendChild(wrap);
-    if (i < words.length - 1) title.appendChild(document.createTextNode(' '));
-  });
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    title.querySelectorAll('.word').forEach((w) => w.classList.add('is-in'));
-  }));
-}
-
-/* ── Counters ── */
-function initCounters() {
-  const counters = $$('[data-count-to]');
-  if (!counters.length) return;
-  const animate = (el) => {
-    const to = parseFloat(el.dataset.countTo || '0');
-    const suffix = el.dataset.countSuffix || '';
-    const prefix = el.dataset.countPrefix || '';
-    const duration = 1400;
-    if (prefersReduced()) { el.textContent = prefix + to + suffix; return; }
-    const start = performance.now();
-    const step = (now) => {
-      const t = Math.min(1, (now - start) / duration);
-      const ease = 1 - Math.pow(1 - t, 3);
-      const val = Math.round(to * ease);
-      el.textContent = prefix + val + suffix;
-      if (t < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  };
-  if (!('IntersectionObserver' in window)) { counters.forEach(animate); return; }
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) { animate(e.target); io.unobserve(e.target); } });
-  }, { threshold: 0.5 });
-  counters.forEach((c) => io.observe(c));
-}
-
-/* ── Magnetic buttons ── */
-function initMagnetic() {
-  if (prefersReduced() || window.matchMedia('(pointer: coarse)').matches) return;
-  $$('.magnetic').forEach((btn) => {
-    btn.addEventListener('mousemove', (e) => {
-      const r = btn.getBoundingClientRect();
-      const x = (e.clientX - r.left - r.width / 2) * 0.18;
-      const y = (e.clientY - r.top - r.height / 2) * 0.18;
-      btn.style.transform = `translate(${x}px, ${y}px)`;
-    });
-    btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
-  });
-}
-
-/* ── Cursor glow ── */
-function initCursorGlow() {
-  if (prefersReduced() || window.matchMedia('(pointer: coarse)').matches) return;
-  const glow = document.createElement('div');
-  glow.className = 'cursor-glow';
-  document.body.appendChild(glow);
-  let mx = 0, my = 0, cx = 0, cy = 0;
-  window.addEventListener('mousemove', (e) => { mx = e.clientX; my = e.clientY; glow.style.opacity = '1'; }, { passive: true });
-  window.addEventListener('mouseleave', () => { glow.style.opacity = '0'; });
-  function loop() {
-    cx += (mx - cx) * 0.08; cy += (my - cy) * 0.08;
-    glow.style.transform = `translate(${cx}px, ${cy}px) translate(-50%,-50%)`;
-    requestAnimationFrame(loop);
-  }
-  requestAnimationFrame(loop);
-}
-
-/* ── Projects rendering ── */
-function locale() { return window.portfolioI18n?.locale || document.documentElement.lang || 'pt-BR'; }
-function t(key) { return window.portfolioI18n?.t?.(key) || key; }
-function pick(obj) { if (!obj) return ''; if (typeof obj === 'string') return obj; return obj[locale()] || obj['pt-BR'] || Object.values(obj)[0] || ''; }
-
-function projectCard(p) {
-  const stage = STAGE_LABELS[p.stage] ? pick(STAGE_LABELS[p.stage]) : p.stage;
-  const cat = CATEGORY_LABELS[p.category] ? pick(CATEGORY_LABELS[p.category]) : p.category;
-  const tags = (p.stack || []).slice(0, 4).map((s) => `<span class="tag">${s}</span>`).join('');
-  return `<article class="project-card" data-reveal>
-    <div class="project-card-inner">
-      <div class="project-card-top">
-        <span class="project-index mono">${p.id.toUpperCase()}</span>
-        <span class="badge ${p.stage === 'implemented' ? 'badge-ok' : p.stage === 'in-development' ? 'badge-wip' : 'badge-plan'}">${stage}</span>
-      </div>
-      <h3 class="project-name">${pick(p.name)}</h3>
-      <p class="project-tagline">${pick(p.tagline)}</p>
-      <div class="project-tags">${tags}</div>
-      <div class="project-card-footer">
-        <span class="mono muted">${cat}</span>
-        <a class="project-link" href="/cases/${p.id}.html" aria-label="Ver case ${pick(p.name)}">
-          <span data-i18n="viewCase">Ver case</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-      </div>
-    </div>
-  </article>`;
-}
-
-function initFeaturedProjects() {
-  const container = $('#featured-projects');
-  if (!container) return;
-  const items = getFeaturedProjects().slice(0, 4);
-  container.innerHTML = items.map(projectCard).join('');
-}
-
-function initProjectsPage() {
-  const grid = $('#projects-grid');
-  if (!grid) return;
-  const filters = $$('.filter-btn');
-  const count = $('#projects-count');
-  const render = (cat) => {
-    const items = getProjectsByCategory(cat);
-    grid.innerHTML = items.map(projectCard).join('');
-    if (count) count.textContent = `${items.length} ${items.length === 1 ? 'projeto' : 'projetos'}`;
-    initReveal();
-  };
-  render('all');
-  filters.forEach((btn) => btn.addEventListener('click', () => {
-    filters.forEach((b) => { b.classList.remove('is-active'); b.setAttribute('aria-pressed', 'false'); });
-    btn.classList.add('is-active');
-    btn.setAttribute('aria-pressed', 'true');
-    render(btn.dataset.filter || 'all');
-  }));
-}
-
-/* ── Case page ── */
-function initCasePage() {
-  const root = document.body.dataset.case;
-  if (!root) return;
-  const p = projects.find((x) => x.id === root);
-  if (!p) return;
-  const set = (sel, val) => { const el = $(sel); if (el) el.innerHTML = val; };
-  const setText = (sel, val) => { const el = $(sel); if (el) el.textContent = val; };
-  setText('#case-title', pick(p.name));
-  setText('#case-tagline', pick(p.tagline));
-  setText('#case-stage', STAGE_LABELS[p.stage] ? pick(STAGE_LABELS[p.stage]) : p.stage);
-  setText('#case-category', CATEGORY_LABELS[p.category] ? pick(CATEGORY_LABELS[p.category]) : p.category);
-  set('#case-context', `<p>${pick(p.context)}</p>`);
-  set('#case-problem', `<p>${pick(p.problem)}</p>`);
-  set('#case-solution', `<ul class="detail-list">${(p.solution?.[locale()] || p.solution?.['pt-BR'] || []).map((s) => `<li>${s}</li>`).join('')}</ul>`);
-  set('#case-stack', (p.stack || []).map((s) => `<span class="tag">${s}</span>`).join(''));
-  set('#case-decisions', `<ul class="detail-list">${(p.decisions?.[locale()] || p.decisions?.['pt-BR'] || []).map((s) => `<li>${s}</li>`).join('')}</ul>`);
-  set('#case-learned', `<p>${pick(p.learned)}</p>`);
-  set('#case-next', `<ul class="detail-list">${(p.next?.[locale()] || p.next?.['pt-BR'] || []).map((s) => `<li>${s}</li>`).join('')}</ul>`);
-  const links = $('#case-links');
-  if (links) {
-    const gh = p.links?.github;
-    const demo = p.links?.demo;
-    let html = '';
-    if (gh) html += `<a class="btn btn-primary magnetic" href="${gh}" target="_blank" rel="noopener noreferrer">GitHub <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></a>`;
-    if (demo) html += `<a class="btn btn-ghost magnetic" href="${demo}" target="_blank" rel="noopener noreferrer">Demo</a>`;
-    if (!gh && !demo) html += `<span class="badge badge-plan">${locale().startsWith('pt') ? 'Código sob solicitação / privado' : 'Code on request / private'}</span>`;
-    links.innerHTML = html;
-  }
-  // update title
-  const name = pick(p.name);
-  document.title = `${name} — Case | Marcos Vinicius`;
   const metaDesc = document.querySelector('meta[name="description"]');
-  if (metaDesc) metaDesc.setAttribute('content', pick(p.tagline));
+  if (metaDesc) metaDesc.setAttribute('content', pick(project.tagline));
+
+  const setText = (sel, val) => { const el = main.querySelector(sel); if (el) el.textContent = val; };
+  const setHTML = (sel, val) => { const el = main.querySelector(sel); if (el) el.innerHTML = val; };
+
+  setText('[data-case-name]', pick(project.name));
+  setText('[data-case-tagline]', pick(project.tagline));
+  setText('[data-case-stage]', stageLabel(project.stage));
+  setText('[data-case-category]', catLabel(project.category));
+  setText('[data-case-overview]', pick(project.overview));
+  setText('[data-case-problem]', pick(project.problem));
+  setText('[data-case-solution]', pick(project.solution));
+
+  const featList = main.querySelector('[data-case-features]');
+  if (featList) featList.innerHTML = (project.features || []).map((f) => `<li>${pick(f)}</li>`).join('');
+  const decList = main.querySelector('[data-case-decisions]');
+  if (decList) decList.innerHTML = (project.decisions || []).map((d) => `<li>${pick(d)}</li>`).join('');
+  const stackWrap = main.querySelector('[data-case-stack]');
+  if (stackWrap) stackWrap.innerHTML = (project.stack || []).map((s) => `<span class="tag">${s}</span>`).join('');
+  const learnWrap = main.querySelector('[data-case-learned]');
+  if (learnWrap) learnWrap.innerHTML = (project.learned || []).map((l) => `<li>${pick(l)}</li>`).join('');
+
+  const linksWrap = main.querySelector('[data-case-links]');
+  if (linksWrap) {
+    const { github, demo } = project.links || {};
+    const parts = [];
+    if (github) parts.push(`<a class="btn btn-primary" href="${github}" target="_blank" rel="noopener noreferrer">GitHub</a>`);
+    if (demo) parts.push(`<a class="btn btn-ghost" href="${demo}" target="_blank" rel="noopener noreferrer">Demo</a>`);
+    if (!parts.length) parts.push(`<span class="muted-note">Links privados ou indisponíveis publicamente.</span>`);
+    linksWrap.innerHTML = parts.join('');
+  }
+
+  // prev/next
+  const idx = projects.findIndex((p) => p.id === project.id);
+  const prev = projects[idx - 1];
+  const next = projects[idx + 1];
+  const nav = main.querySelector('[data-case-nav]');
+  if (nav) {
+    nav.innerHTML = `
+      <div>${prev ? `<a class="case-nav-link" href="case.html?id=${prev.id}"><span class="case-nav-dir">← Anterior</span><span class="case-nav-name">${pick(prev.name)}</span></a>` : ''}</div>
+      <div style="text-align:right">${next ? `<a class="case-nav-link" href="case.html?id=${next.id}"><span class="case-nav-dir">Próximo →</span><span class="case-nav-name">${pick(next.name)}</span></a>` : ''}</div>
+    `;
+  }
 }
 
-/* ── Command palette ── */
-function initCommandPalette() {
-  const overlay = document.createElement('div');
-  overlay.className = 'cmdk-overlay';
-  overlay.innerHTML = `<div class="cmdk" role="dialog" aria-modal="true" aria-label="Navegação rápida">
-    <div class="cmdk-head"><input class="cmdk-input" placeholder="Ir para... (projetos, contato, SVR)" autocomplete="off" /><kbd class="mono">Esc</kbd></div>
-    <ul class="cmdk-list"></ul>
-  </div>`;
-  document.body.appendChild(overlay);
-  const input = overlay.querySelector('.cmdk-input');
-  const list = overlay.querySelector('.cmdk-list');
-  const actions = [
-    { label: 'Início', href: '/index.html' },
-    { label: 'Projetos', href: '/projetos.html' },
-    { label: 'Sobre / Sistemas', href: '/sistemas.html' },
-    { label: 'Contato', href: '/contato.html' },
-    { label: 'SVR', href: '/svr.html' },
-    ...projects.map((p) => ({ label: `Case: ${pick(p.name)}`, href: `/cases/${p.id}.html` })),
-  ];
-  let active = 0;
-  const render = (q = '') => {
-    const f = actions.filter((a) => a.label.toLowerCase().includes(q.toLowerCase()));
-    list.innerHTML = f.map((a, i) => `<li><a href="${a.href}" class="cmdk-item ${i === active ? 'is-active' : ''}" data-i="${i}">${a.label}</a></li>`).join('') || `<li class="cmdk-empty">Nenhum resultado</li>`;
-  };
-  const open = () => { overlay.classList.add('is-open'); input.value = ''; active = 0; render(); input.focus(); };
-  const close = () => { overlay.classList.remove('is-open'); };
-  overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
-  input.addEventListener('input', () => { active = 0; render(input.value); });
-  document.addEventListener('keydown', (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); overlay.classList.contains('is-open') ? close() : open(); }
-    if (!overlay.classList.contains('is-open')) return;
-    if (e.key === 'Escape') close();
-    const items = $$('.cmdk-item', list);
-    if (e.key === 'ArrowDown') { e.preventDefault(); active = Math.min(active + 1, items.length - 1); render(input.value); }
-    if (e.key === 'ArrowUp') { e.preventDefault(); active = Math.max(active - 1, 0); render(input.value); }
-    if (e.key === 'Enter') { e.preventDefault(); items[active]?.click(); }
+function initI18nBindings() {
+  if (!I18N) return;
+  I18N.init();
+
+  document.querySelectorAll('[data-lang-select]').forEach((sel) => {
+    const wrap = sel.closest('[data-lang-switch]');
+    const btn = wrap ? wrap.querySelector('[data-lang-toggle]') : null;
+    const menu = wrap ? wrap.querySelector('[data-lang-menu]') : null;
+    const options = menu ? Array.from(menu.querySelectorAll('[data-lang]')) : [];
+    const sync = (locale) => {
+      if (btn) btn.querySelector('[data-lang-current]').textContent = String(locale).toUpper();
+      options.forEach((o) => o.setAttribute('aria-selected', o.dataset.lang === locale ? 'true' : 'false'));
+    };
+    sync(I18N.getLocale());
+    if (btn && menu) {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = menu.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      options.forEach((o) => o.addEventListener('click', () => {
+        I18N.setLocale(o.dataset.lang);
+      }));
+      document.addEventListener('click', (e) => {
+        if (!wrap.contains(e.target)) { menu.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); }
+      });
+    }
+  });
+
+  // simple select fallback
+  document.querySelectorAll('select[data-lang-select]').forEach((sel) => {
+    sel.value = I18N.getLocale();
+    sel.addEventListener('change', () => I18N.setLocale(sel.value));
   });
 }
 
-/* ── Discord copy ── */
-function initCopyDiscord() {
-  $$('.copy-discord').forEach((btn) => btn.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText('@nlyny');
-      const prev = btn.textContent;
-      btn.textContent = 'Copiado!';
-      setTimeout(() => { btn.textContent = prev; }, 1500);
-    } catch { /* ignore */ }
-  }));
+function initHeroVisualText() {
+  const el = document.querySelector('[data-hero-title]');
+  if (!el) return;
+  // keep text accessible; split handled by motion
 }
 
-/* ── Year ── */
-function initYear() { $$('#year').forEach((el) => { el.textContent = String(new Date().getFullYear()); }); }
-
-/* ── Init ── */
-document.addEventListener('DOMContentLoaded', () => {
+async function boot() {
   initTheme();
   initNav();
-  initHeroReveal();
-  initFeaturedProjects();
-  initProjectsPage();
-  initCasePage();
-  initReveal();
-  initCounters();
+  initCursor();
   initMagnetic();
-  initCursorGlow();
-  initCommandPalette();
   initCopyDiscord();
+  initContactForm();
   initYear();
-  initLenis();
-});
+  initScrollProgress();
+  initI18nBindings();
+
+  const motion = createMotion({ prefersReduced });
+  const scene = await initScene();
+
+  await initProjects();
+  await initCasePage();
+  initProjectFilter();
+
+  // hero
+  motion.splitWords('[data-hero-title]');
+  motion.animateSplitWords('[data-hero-title]', { delay: 0.35 });
+  motion.heroEntrance();
+  const canvasWrap = document.querySelector('.hero-canvas-wrap');
+  motion.bindHeroScroll(canvasWrap);
+
+  motion.sectionHeaders();
+  motion.revealDefaults();
+  motion.counters();
+  motion.parallaxImages();
+
+  // connect scene to scroll
+  if (scene && !prefersReduced) {
+    const { gsap, ScrollTrigger } = motion;
+    ScrollTrigger.create({
+      trigger: '.hero',
+      start: 'top top',
+      end: 'bottom top',
+      scrub: true,
+      onUpdate: (self) => scene.setScrollProgress(self.progress * 0.25),
+    });
+    const chapters = document.querySelectorAll('[data-scene-chapter]');
+    chapters.forEach((ch) => {
+      const chapter = ch.dataset.sceneChapter;
+      ScrollTrigger.create({
+        trigger: ch,
+        start: 'top 60%',
+        end: 'bottom 40%',
+        onEnter: () => scene.setChapter(chapter),
+        onEnterBack: () => scene.setChapter(chapter),
+      });
+    });
+
+    // project hover drives scene accent
+    document.querySelectorAll('.project-card').forEach((card, i) => {
+      card.addEventListener('mouseenter', () => scene.setAccent(i));
+      card.addEventListener('mouseleave', () => scene.setAccent(0));
+    });
+  }
+
+  // refresh after fonts/images settle
+  window.addEventListener('load', () => { motion.refresh(); if (scene) scene.onResize(); });
+  setTimeout(() => motion.refresh(), 500);
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', boot);
+} else {
+  boot();
+}
