@@ -4,11 +4,11 @@ Portfólio multipágina em HTML, CSS e JavaScript. A produção fica dividida em
 
 ## Páginas
 
-- `index.html`: apresentação e visão geral.
-- `svr.html`: SVR, projeto empresarial em desenvolvimento.
-- `projetos.html`: OCCDS, Android e WhatsApp.
-- `sistemas.html`: linguagens, tecnologias ligadas a projetos e experiência histórica em comunidades Discord.
-- `contato.html`: GitHub e perfil Discord com presença dinâmica.
+- `/` — apresentação e três destaques do catálogo.
+- `/dev` — linguagens e ferramentas, projetos, comunidades e contato.
+- `/sobre` — biografia e acesso ao histórico de comunidades.
+- `/svr` e `/cases/{kage-bot,kyze,woocommerce-raffle,android-tool,whatsapp}` — detalhes dos projetos de `src/dev/projects.js`.
+- `public/_redirects` mantém os endereços antigos. O build gera o sitemap com as rotas atuais.
 
 ## Como a presença funciona
 
@@ -59,18 +59,10 @@ Primeiro publique o site no Cloudflare Pages e confirme que ele abre em `*.pages
 
 O servidor local serve as páginas e retorna presença indisponível. A presença de produção vem da Pages Function e do bot publicado na Discloud.
 
-## Conteúdo e estágios
+## Conteúdo e idiomas
 
-A SVR é apresentada em fase de fundação, sem produtos ou serviços divulgados como disponíveis. O OCCDS é um plugin desenvolvido para rifas no WooCommerce; o site que o utilizava foi desativado. O case Android descreve uma ferramenta desktop via ADB que passou de Python/PySide6 para Java/JavaFX. O case de WhatsApp é identificado como protótipo, sem resultados de produção informados.
+O catálogo em `src/dev/projects.js` alimenta os destaques, os cases, o sitemap e os dados estruturados. A interface usa o módulo `assets/js/i18n.js` nos cinco idiomas. Os números vêm de `src/data/metrics.js` e o teste verifica a correspondência deste resumo.
 
-O portfólio destaca mais de 50 sites criados em diferentes contextos e mais de 10 sistemas empresariais completos e privados.
+50+ websites e 15+ sistemas empresariais privados. Desde 2018, mais de 35 comunidades administradas e atuação como staff em mais de 40 outras. Cada grupo soma cerca de 15 milhões de membros, com possíveis repetições.
 
-## Idiomas e linguagens
-
-A interface oferece português brasileiro, inglês, espanhol, francês e alemão; a preferência fica salva no navegador. A seção de linguagens lista JavaScript, Python, Lua, TypeScript, Java, C#, C++, C, SQL, PHP, Go, Kotlin, Swift, Rust, Ruby e Bash/Shell.
-
-## GitHub e experiência complementar
-
-Perfil público: <https://github.com/srvini6785>.
-
-Experiência complementar: atuação histórica como staff em mais de 30 comunidades Discord, que já não estão ativas. A estimativa de aproximadamente 15 milhões representa a soma dos tamanhos informados para essas comunidades, não pessoas únicas nem alcance atual.
+[CONFIRMAR] Stack pública do Android: há referências a Tkinter e a PySide6/JavaFX. Escopo e stack do WhatsApp aguardam confirmação.

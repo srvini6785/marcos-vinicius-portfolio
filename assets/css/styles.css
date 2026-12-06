@@ -66,16 +66,16 @@ small, figcaption, .stack { font:500 .85rem/1.5 var(--mono); color:var(--sub) }
 .progress { height:1px; transform-origin:left; transform:scaleX(0); background:var(--accent) }
 .brand { width:fit-content; display:block }
 .brand svg { width:clamp(50px,4.35vw,76px) }
-nav,.controls,.language>button,.sound,.scroll-hint,.sound-tools,.inline-links,.addresses>div,.action,.end-links,.filters { display:flex; align-items:center }
+nav,.controls,.language>button,.sound,.scroll-hint,.sound-tools,.inline-links,.action,.end-links,.filters { display:flex; align-items:center }
 nav { gap:clamp(25px,3vw,64px) }
 nav a { font-size:.93rem; font-weight:500; color:var(--sub); position:relative; padding:12px 0; transition:color .25s }
 nav a:hover,nav a[aria-current] { color:var(--ink) }
 nav a::after { content:''; position:absolute; bottom:5px; height:2px; background:var(--accent); left:0; right:0; transform:scaleX(0); transform-origin:left; transition:transform .32s var(--ease) }
 nav a:hover::after,nav a[aria-current]::after { transform:scaleX(1) }
 .controls { justify-self:end; gap:14px; font-size:.88rem; font-weight:500 }
-.controls button,.motion,.addresses button { display:grid; place-items:center; min-height:44px; min-width:42px }
+.controls button,.motion { display:grid; place-items:center; min-height:44px; min-width:42px }
 .controls .language>button { display:flex; gap:8px }
-.controls button:hover,.sound:hover,.scroll-hint:hover,.motion:hover,.addresses button:hover,footer a:hover,.row a:hover,.services a:hover { color:var(--accent) }
+.controls button:hover,.sound:hover,.scroll-hint:hover,.motion:hover,footer a:hover,.row a:hover { color:var(--accent) }
 .language { position:relative }
 .language:before { content:''; position:absolute; height:16px; top:14px; left:-13px; border-left:1px solid var(--line) }
 .language .chevron { width:14px }
@@ -91,7 +91,7 @@ nav a:hover::after,nav a[aria-current]::after { transform:scaleX(1) }
 }
 .hero { padding-block:max(68px,9svh); }
 .intro,.copy { min-width:0; position:relative; z-index:2 }
-.eyebrow,.hud,.filters,.stack,.choice small,.record small,.case small,figcaption {
+.eyebrow,.hud,.filters,.stack,.record small,.case small,figcaption {
   font-family:var(--mono); font-weight:500; text-transform:uppercase; letter-spacing:.105em; font-size:.8rem; line-height:1.5;
 }
 .eyebrow { color:var(--sub); display:flex; align-items:center; gap:14px; margin-bottom:clamp(16px,2.5svh,32px); letter-spacing:.15em }
@@ -143,7 +143,7 @@ nav a:hover::after,nav a[aria-current]::after { transform:scaleX(1) }
 .line-link:hover,.record:hover .line-link { color:var(--accent) }
 .inline-links { flex-wrap:wrap; gap:2rem }
 .selection { margin:1rem 0 2.25rem }
-.choice,.services a,.addresses>div { border-bottom:1px solid var(--line) }
+.choice { border-bottom:1px solid var(--line) }
 .choice button { width:100%; display:flex; justify-content:space-between; align-items:center; gap:12px; text-align:left; padding:.52em 0; letter-spacing:-.055em; font-size:clamp(1.65rem,3.2vw,4rem); overflow-wrap:anywhere }
 .choice button[aria-expanded=false] { color:var(--sub) }
 .choice button:hover { color:var(--accent) }
@@ -152,13 +152,7 @@ nav a:hover::after,nav a[aria-current]::after { transform:scaleX(1) }
 .choice i:after { transform:rotate(90deg); transition:transform .35s }
 .choice [aria-expanded=true] i:after { transform:none }
 .choice>div { padding:0 1rem 1.8rem 0 }
-.choice p { font-size:clamp(1rem,1.2vw,1.3rem); margin:.9rem 0 }
 .stack { display:flex; flex-wrap:wrap; letter-spacing:.04em; gap:8px 20px; margin:1.2rem 0; color:var(--accent); text-transform:none; font-size:.9rem }
-.services,.addresses { margin:2rem 0; border-top:1px solid var(--line) }
-.services a,.addresses>div { display:flex; justify-content:space-between; align-items:center; padding:1.1rem 0; gap:.5rem; flex-wrap:wrap }
-.services strong,.addresses a { font-weight:500; font-size:clamp(1.05rem,1.58vw,1.85rem); letter-spacing:-.035em; overflow-wrap:anywhere }
-.addresses>div { padding:.8rem 0; min-height:70px }
-.addresses a:hover { color:var(--accent) }
 .archive,.details { position:relative; padding:calc(var(--mast) + 4rem) var(--space) 6rem; background:color-mix(in srgb,var(--paper) 91%, transparent) }
 .archive h1 { font-size:clamp(4rem,9vw,11rem) }
 .filters { gap:clamp(14px,2vw,40px); margin:2rem 0; flex-wrap:wrap }
@@ -202,7 +196,6 @@ footer span { margin-right:auto }
   .record { gap:4vw }
   .hero h1 { font-size:10vw }
   .hud { font-size:.75rem }
-  .services a { align-items:flex-start; flex-direction:column }
 }
 @media(max-width:620px), (max-aspect-ratio:4/5) {
   :root { --mast:68px; --space:6.5vw }
@@ -231,7 +224,6 @@ footer span { margin-right:auto }
   .filters { gap:4px 18px; margin:1rem 0 }
   .filters button { font-size:.9rem }
   footer span { width:100% }
-  .addresses a { font-size:1.04rem }
   .case .anchor { order:2 }
 }
 @media(max-width:360px) {

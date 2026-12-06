@@ -76,24 +76,12 @@ export function bindUI({labels,changeLanguage,pause,refresh}) {
       sync(d);
     } else if(button.matches('.motion'))pause();
     else if(button.matches('.sound')) {await toggleAudio();sync(labels())}
-    else if(button.matches('[data-filter]')) {
-      const filter=button.dataset.filter;
-      document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
-      document.querySelectorAll('[data-category]').forEach(a=>{a.hidden=filter!=='all'&&a.dataset.category!==filter});
-      refresh();
-    } else if(button.matches('[data-index]')) {
+    else if(button.matches('[data-index]')) {
       document.querySelectorAll('[data-index]').forEach(b=>{
         b.setAttribute('aria-expanded',String(b===button));
         document.getElementById(b.getAttribute('aria-controls')).hidden=b!==button;
       });
       refresh();
-    } else if(button.dataset.copy) {
-      const icon=button.innerHTML;
-      try {
-        await navigator.clipboard.writeText(button.dataset.copy);
-        button.textContent=d.copied;
-        setTimeout(()=>{button.innerHTML=icon},1700);
-      } catch { window.prompt(d.copy,button.dataset.copy) }
     }
   });
   function progress() {

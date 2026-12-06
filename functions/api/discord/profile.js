@@ -1,3 +1,5 @@
+import {safeAvatar} from '../../../src/js/profile.js';
+
 const TARGET_USER_ID = '1391275957121192037';
 const DEFAULT_USERNAME = 'nlyny';
 const MAX_STALE_AGE = 8 * 60 * 1000;
@@ -29,20 +31,7 @@ function emptyProfile(connection = 'waiting') {
 }
 
 function safeString(value, limit) {
-  return typeof value === 'string' ? value.trim().slice(0, limit) || null : null;
-}
-
-function safeAvatar(value) {
-  const avatar = safeString(value, 500);
-  if (!avatar) return null;
-
-  try {
-    const url = new URL(avatar);
-    if (url.protocol !== 'https:' || !['cdn.discordapp.com', 'media.discordapp.net'].includes(url.hostname)) return null;
-    return url.href;
-  } catch {
-    return null;
-  }
+  return typeof value === 'string' ? value.replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g, '').trim().slice(0, limit) || null : null;
 }
 
 export async function onRequestGet({ env }) {
@@ -53,15 +42,15 @@ export async function onRequestGet({ env }) {
     if (!profile) return jsonResponse(emptyProfile());
 
     const age = profile.updatedAt ? Date.now() - Date.parse(profile.updatedAt) : Number.POSITIVE_INFINITY;
-    const connection = age > MAX_STALE_AGE ? 'stale' : VALID_CONNECTIONS.has(profile.connection) ? profile.connection : 'waiting';
+    const connection = !Number.isFinite(age) || age < -30_000 || age >= MAX_STALE_AGE ? 'stale' : VALID_CONNECTIONS.has(profile.connection) ? profile.connection : 'waiting';
 
     return jsonResponse({
       ...emptyProfile(connection),
       username: safeString(profile.username, 32) || DEFAULT_USERNAME,
       displayName: safeString(profile.displayName, 64),
-      avatar: safeAvatar(profile.avatar),
-      status: VALID_STATUSES.has(profile.status) ? profile.status : null,
-      activity: safeString(profile.activity, 100),
+      avatar: safeAvatar(profile.avatar) || null,
+      status: connection === 'live' && VALID_STATUSES.has(profile.status) ? profile.status : null,
+      activity: connection === 'live' && profile.status !== 'offline' ? safeString(profile.activity, 100) : null,
       updatedAt: typeof profile.updatedAt === 'string' ? profile.updatedAt : null,
     });
   } catch {
@@ -75,7 +64,11 @@ export async function onRequestPost({ request, env }) {
   if (!expectedSecret || authorization !== `Bearer ${expectedSecret}`) {
     return jsonResponse({ error: 'Unauthorized' }, 401);
   }
-  if (!env.PROFILE_KV) return jsonResponse({ error: 'Profile storage is not configured' }, 503);
+  if (!env.PROFILE_KV) return jsonResponse({ error: 'Unavailable' }, 503);
+
+  if (request.headers.get('content-type')?.split(';')[0].trim().toLowerCase() !== 'application/json') {
+    return jsonResponse({ error: 'Invalid content type' }, 415);
+  }
 
   const contentLength = Number.parseInt(request.headers.get('Content-Length') || '0', 10);
   if (Number.isFinite(contentLength) && contentLength > 4_096) {
@@ -84,12 +77,25 @@ export async function onRequestPost({ request, env }) {
 
   let input;
   try {
-    input = await request.json();
+    const reader = request.body.getReader();
+    const decoder = new TextDecoder('utf-8', { fatal: true });
+    let raw = '', size = 0;
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > 4096) {
+        void reader.cancel().catch(() => {});
+        return jsonResponse({ error: 'Payload too large' }, 413);
+      }
+      raw += decoder.decode(value, {stream:true});
+    }
+    input = JSON.parse(raw + decoder.decode());
   } catch {
     return jsonResponse({ error: 'Invalid JSON' }, 400);
   }
 
-  if (!input || input.userId !== TARGET_USER_ID) {
+  if (!input || input.userId !== TARGET_USER_ID || !VALID_CONNECTIONS.has(input.connection)) {
     return jsonResponse({ error: 'Unexpected profile' }, 400);
   }
 
@@ -98,7 +104,7 @@ export async function onRequestPost({ request, env }) {
     userId: TARGET_USER_ID,
     username: safeString(input.username, 32) || DEFAULT_USERNAME,
     displayName: safeString(input.displayName, 64),
-    avatar: safeAvatar(input.avatar),
+    avatar: safeAvatar(input.avatar) || null,
     status: VALID_STATUSES.has(input.status) ? input.status : null,
     activity: safeString(input.activity, 100),
     updatedAt: new Date().toISOString(),
@@ -106,7 +112,7 @@ export async function onRequestPost({ request, env }) {
   };
 
   try {
-    await env.PROFILE_KV.put('discord-profile', JSON.stringify(profile));
+    await env.PROFILE_KV.put('discord-profile', JSON.stringify(profile), {expirationTtl: 900});
     return jsonResponse({ saved: true, updatedAt: profile.updatedAt }, 202);
   } catch {
     return jsonResponse({ error: 'Could not save profile' }, 503);

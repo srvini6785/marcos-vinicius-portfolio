@@ -1,245 +1,103 @@
 <!doctype html>
 <html lang="pt-BR" data-theme="dark">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark light">
-  <meta name="theme-color" content="#09090c">
-  <title>Marcos Vinicius â€” Desenvolvedor Full Stack</title>
-  <meta name="description" content="PortfÃ³lio de Marcos Vinicius. Desenvolvimento web, software para desktop e integraÃ§Ãµes entre aplicaÃ§Ãµes e serviÃ§os, com casos apresentados com clareza.">
-  <meta name="author" content="Marcos Vinicius (NLYNY)">
-  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#05090f">
+  <title>Marcos Vinicius — Desenvolvedor Full Stack</title>
+  <meta name="description" content="Desenvolvo aplicações web, automações e ferramentas para desktop.">
+  <link rel="canonical" href="https://nlyny.is-a.dev/">
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="pt_BR">
-  <meta property="og:site_name" content="Marcos Vinicius">
-  <meta property="og:title" content="Marcos Vinicius â€” Desenvolvedor Full Stack">
-  <meta property="og:description" content="Projetos de desenvolvimento web, software para desktop e integraÃ§Ãµes, com escopo e estÃ¡gio apresentados com clareza.">
-  <meta property="og:url" content="https://marcosvinicius.dev/">
-  <meta property="og:image" content="https://marcosvinicius.dev/og/og-default.svg">
+  <meta property="og:title" content="Marcos Vinicius — Desenvolvedor Full Stack">
+  <meta property="og:description" content="Desenvolvo aplicações web, automações e ferramentas para desktop.">
+  <meta property="og:url" content="https://nlyny.is-a.dev/">
+  <meta property="og:image" content="https://nlyny.is-a.dev/art/valley.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Marcos Vinicius â€” Desenvolvedor Full Stack">
-  <meta name="twitter:description" content="Projetos de desenvolvimento web, software para desktop e integraÃ§Ãµes, com escopo e estÃ¡gio apresentados com clareza.">
-  <meta name="twitter:image" content="https://marcosvinicius.dev/og/og-default.svg">
-  <link rel="canonical" href="https://marcosvinicius.dev/">
-  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <script>(()=>{try{const k='mv-theme';const s=localStorage.getItem(k);const d=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=(s==='light'||s==='dark')?s:d;}catch{}})();</script>
-  <script type="module" crossorigin src="./assets/app-DirTjHqa.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/app-C234yjF5.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/art/valley.webp" as="image">
+  <script src="/theme.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Marcos Vinicius","url":"https://nlyny.is-a.dev/","sameAs":["https://github.com/srvini6785"]}</script>
+  <script type="module" crossorigin src="/assets/projects-Bho6UFLd.js"></script>
+  <script type="module" crossorigin src="/assets/app-D3XPQPJm.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/app-Cb_apBlv.css">
 </head>
-<body class="page-home">
-  <a class="skip-link" href="#conteudo" data-i18n="skip">Pular para o conteÃºdo</a>
-  <div class="ambient" aria-hidden="true">
-    <div class="ambient-orb orb-a"></div>
-    <div class="ambient-orb orb-b"></div>
-    <div class="ambient-grid"></div>
+<body data-page="index">
+  <div class="world" aria-hidden="true">
+    <div class="landscape"></div>
+    <canvas id="matter"></canvas>
   </div>
-  <div class="grain" aria-hidden="true"></div>
-
-  <header class="site-header" data-header>
-    <div class="container header-inner">
-      <a class="brand" href="/" aria-label="Marcos Vinicius â€” inÃ­cio">
-        <span class="brand-mark" aria-hidden="true">MV</span>
-        <span class="brand-text">Marcos Vinicius</span>
-      </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
-        <span class="sr-only" data-i18n="menuOpen">Abrir menu</span>
-        <span aria-hidden="true"></span><span aria-hidden="true"></span>
-      </button>
-      <nav class="site-nav" id="site-nav" data-nav aria-label="Principal">
-        <a href="/" data-nav-link data-i18n="navHome">InÃ­cio</a>
-        <a href="/projetos.html" data-nav-link data-i18n="navProjects">Projetos</a>
-        <a href="/sistemas.html" data-nav-link data-i18n="navSystems">Sistemas</a>
-        <a href="/contato.html" data-nav-link data-i18n="navContact">Contato</a>
-        <div class="nav-tools">
-          <button class="tool-btn" type="button" data-theme-toggle aria-label="Alternar tema">
-            <span class="theme-icon" aria-hidden="true"></span>
-            <span class="tool-label" data-theme-label>Tema</span>
-          </button>
-          <label class="lang-picker">
-            <span class="sr-only" data-i18n="language">Idioma</span>
-            <select data-lang-select aria-label="Idioma">
-              <option value="pt-BR">PT</option>
-              <option value="en">EN</option>
-              <option value="es">ES</option>
-              <option value="fr">FR</option>
-              <option value="de">DE</option>
-            </select>
-          </label>
+  <div id="site"><a href="#conteudo" class="skip">Pular para o conteúdo</a>
+    <header class="mast"><div class="mast-inner">
+      <a href="/" class="brand" aria-label="Marcos Vinicius"><svg viewBox="0 0 72 34" width="62" aria-hidden="true"><path d="M0 32 15 2h7l5 17L39 2h8l6 21L63 2h9L57 32h-9L42 13 29 32h-7l-5-17-8 17Z" fill="currentColor"/></svg></a>
+      <nav id="menu"><a href="/" aria-current="page">Início</a><a href="/projetos.html" >Projetos</a><a href="/sistemas.html" >Sistemas</a><a href="/dev" >Dev</a><a href="/sobre.html" >Sobre</a><a href="/contato.html" >Contato</a></nav>
+      <div class="controls">
+        <button type="button" data-theme-toggle aria-label="Alternar tema" title="Alternar tema"><svg aria-hidden="true" class="icon sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><svg aria-hidden="true" class="icon moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 13A9 9 0 0 1 11 3.2 9 9 0 1 0 20.8 13Z"/></svg></button>
+        <div class="language"><button data-locale-toggle aria-label="Idioma" aria-expanded="false" aria-controls="languages"><svg aria-hidden="true" class="icon globe" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>PT<svg aria-hidden="true" class="icon chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div id="languages" hidden><button lang="pt-BR" data-lang="pt-BR" aria-pressed="true">Português</button><button lang="en" data-lang="en" aria-pressed="false">English</button><button lang="es" data-lang="es" aria-pressed="false">Español</button><button lang="fr" data-lang="fr" aria-pressed="false">Français</button><button lang="de" data-lang="de" aria-pressed="false">Deutsch</button></div>
         </div>
-      </nav>
+        <button class="hamburger" aria-label="Menu" aria-controls="menu" aria-expanded="false"><i></i><i></i></button>
+      </div>
+    </div><div class="progress"></div></header><main id="conteudo"><section class="chapter hero" id="inicio">
+    <div class="intro">
+      <p class="eyebrow">Desenvolvedor Full Stack</p>
+      <h1><span><b>Marcos</b></span> <span><b>Vinicius<span class="period">.</span></b></span></h1>
+      <p class="lead">Desenvolvo aplicações web, automações e ferramentas para desktop.</p>
+      <a class="action" href="#projetos"><svg aria-hidden="true" class="icon grid" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><g fill="currentColor" stroke="none"><rect x="3" y="3" width="7.5" height="7.5" rx="1.4"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.4"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.4"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.4"/></g></svg>Ver projetos</a>
     </div>
-  </header>
-
-  <main id="conteudo" class="page-shell">
-    <section class="hero section" aria-labelledby="hero-title">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow" data-reveal>
-            <span class="eyebrow-line" aria-hidden="true"></span>
-            <span data-i18n="heroEyebrow">Desenvolvedor Full Stack em formaÃ§Ã£o</span>
-          </p>
-          <h1 id="hero-title" class="hero-title" data-reveal>
-            <span class="hero-title-line" data-i18n="heroLine1">CÃ³digo aplicado</span>
-            <span class="hero-title-line hero-title-accent" data-i18n="heroLine2">a problemas reais.</span>
-          </h1>
-          <p class="hero-lead" data-reveal data-i18n="heroLead">Construo projetos web, software para desktop e integraÃ§Ãµes entre aplicaÃ§Ãµes e serviÃ§os. Cada case deixa claro o que estÃ¡ implementado, em desenvolvimento ou planejado.</p>
-          <div class="hero-actions" data-reveal>
-            <a class="btn btn-primary" href="/projetos.html" data-magnetic><span data-i18n="ctaProjects">Ver projetos</span></a>
-            <a class="btn btn-ghost" href="/contato.html" data-magnetic><span data-i18n="ctaContact">Entrar em contato</span></a>
-          </div>
-          <div class="hero-proof" data-reveal aria-label="Resumo">
-            <div class="proof-item">
-              <span class="proof-value" data-count="4">4</span>
-              <span class="proof-label" data-i18n="proofCases">cases documentados</span>
-            </div>
-            <div class="proof-item">
-              <span class="proof-value" data-count="5">5</span>
-              <span class="proof-label" data-i18n="proofLangs">idiomas na interface</span>
-            </div>
-            <div class="proof-item">
-              <span class="proof-value">Web Â· Desktop</span>
-              <span class="proof-label" data-i18n="proofFocus">foco de atuaÃ§Ã£o</span>
-            </div>
-          </div>
-        </div>
-        <div class="hero-visual" data-reveal aria-hidden="true">
-          <div class="hero-frame">
-            <div class="hero-frame-glow"></div>
-            <div class="hero-frame-grid"></div>
-            <div class="hero-frame-orbit orbit-a"></div>
-            <div class="hero-frame-orbit orbit-b"></div>
-            <div class="hero-frame-core">
-              <div class="core-ring"></div>
-              <div class="core-dot"></div>
-              <div class="core-label mono">&lt;build /&gt;</div>
-            </div>
-            <div class="hero-float-card card-a">
-              <span class="mono">stack</span>
-              <strong>Web Â· Desktop Â· APIs</strong>
-            </div>
-            <div class="hero-float-card card-b">
-              <span class="mono">status</span>
-              <strong data-i18n="heroStatus">Em evoluÃ§Ã£o contÃ­nua</strong>
-            </div>
-          </div>
-        </div>
+    <div class="anchor" data-pose="identity"><img class="poster" src="/art/matter.webp" alt="" width="920" height="920">
+    <button class="rotate" aria-label="Girar escultura 3D" title="Girar escultura 3D"></button></div>
+    <div class="hud">
+      <a href="#projetos" class="scroll-hint"><svg aria-hidden="true" class="icon mouse" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="1" width="14" height="22" rx="7"/><path d="M12 6v4"/></svg>Role para explorar</a>
+      <div class="sound-tools">
+        <button type="button" class="motion" aria-label="Pausar animação" title="Pausar animação"><svg aria-hidden="true" class="icon pause" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6v12m6-12v12" stroke-width="3"/></svg><svg aria-hidden="true" class="icon play" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="m7 4 12 8-12 8Z"/></svg></button>
+        <button type="button" class="sound" aria-pressed="false"><i class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></i><span>Som desligado</span></button>
       </div>
-      <div class="hero-scroll container" aria-hidden="true">
-        <span class="scroll-line"></span>
-        <span class="mono" data-i18n="scroll">Scroll</span>
-      </div>
-    </section>
-
-    <section class="section section-selected" aria-labelledby="selected-title">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span data-i18n="selectedEyebrow">Trabalho selecionado</span></p>
-          <div class="section-head-row">
-            <h2 id="selected-title" class="section-title" data-i18n="selectedTitle">Projetos com escopo real.</h2>
-            <a class="link-arrow" href="/projetos.html" data-i18n="seeAll">Ver todos os projetos</a>
-          </div>
-          <p class="section-lead" data-i18n="selectedLead">Cases apresentados com contexto, estÃ¡gio de maturidade e evidÃªncias pÃºblicas â€” sem inflar o que ainda nÃ£o existe.</p>
-        </div>
-        <div class="project-grid" data-featured-grid data-reveal></div>
-      </div>
-    </section>
-
-    <section class="section section-capabilities" aria-labelledby="cap-title">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span data-i18n="capEyebrow">Capacidades</span></p>
-          <h2 id="cap-title" class="section-title" data-i18n="capTitle">Do front ao sistema, com critÃ©rio.</h2>
-          <p class="section-lead" data-i18n="capLead">AtuaÃ§Ã£o orientada a resolver problemas concretos: interfaces claras, lÃ³gica confiÃ¡vel e integraÃ§Ãµes que fazem sentido.</p>
-        </div>
-        <div class="cap-grid">
-          <article class="cap-card" data-reveal>
-            <div class="cap-icon mono">01</div>
-            <h3 data-i18n="cap1Title">Desenvolvimento Web</h3>
-            <p data-i18n="cap1Desc">Sites e aplicaÃ§Ãµes com HTML, CSS e JavaScript, priorizando estrutura semÃ¢ntica, performance e clareza.</p>
-          </article>
-          <article class="cap-card" data-reveal>
-            <div class="cap-icon mono">02</div>
-            <h3 data-i18n="cap2Title">Software para Desktop</h3>
-            <p data-i18n="cap2Desc">Ferramentas prÃ¡ticas em Python, focadas em automaÃ§Ã£o, operaÃ§Ã£o local e utilidade real.</p>
-          </article>
-          <article class="cap-card" data-reveal>
-            <div class="cap-icon mono">03</div>
-            <h3 data-i18n="cap3Title">IntegraÃ§Ãµes & APIs</h3>
-            <p data-i18n="cap3Desc">ConexÃµes entre aplicaÃ§Ãµes e serviÃ§os externos, com tratamento de estado, erros e dados em tempo real.</p>
-          </article>
-          <article class="cap-card" data-reveal>
-            <div class="cap-icon mono">04</div>
-            <h3 data-i18n="cap4Title">Sistemas em evoluÃ§Ã£o</h3>
-            <p data-i18n="cap4Desc">Projetos tratados como produtos vivos: escopo definido, estÃ¡gio explÃ­cito e evoluÃ§Ã£o documentada.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-svr" aria-labelledby="svr-title">
-      <div class="container svr-grid">
-        <div class="svr-copy" data-reveal>
-          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span data-i18n="svrEyebrow">Iniciativa em fundaÃ§Ã£o</span></p>
-          <h2 id="svr-title" class="section-title">SVR</h2>
-          <p class="section-lead" data-i18n="svrLead">SVR estÃ¡ em fase de fundaÃ§Ã£o, focada na definiÃ§Ã£o de escopo, prioridades e decisÃµes iniciais. Produtos e entregas tÃ©cnicas serÃ£o apresentados somente quando houver base pÃºblica confirmada.</p>
-          <div class="svr-tags">
-            <span class="tag" data-i18n="svrTag1">Escopo em definiÃ§Ã£o</span>
-            <span class="tag" data-i18n="svrTag2">Sem promessas pÃºblicas</span>
-          </div>
-          <a class="link-arrow" href="/svr.html" data-i18n="svrCta">Entender a iniciativa</a>
-        </div>
-        <div class="svr-panel" data-reveal>
-          <div class="svr-panel-inner">
-            <div class="svr-logo-mark" aria-hidden="true">
-              <svg viewBox="0 0 120 120" width="120" height="120" fill="none">
-                <rect x="8" y="8" width="104" height="104" rx="28" stroke="currentColor" stroke-opacity=".2"/>
-                <path d="M36 76V44h18c10 0 16 5 16 12 0 5-3 9-8 11l10 9h-11l-9-8h-6v8H36Zm10-16h7c4 0 6-2 6-4s-2-4-6-4h-7v8Zm34 16 14-32h-11l-8 20-8-20H56l14 32h10Z" fill="currentColor"/>
-              </svg>
-            </div>
-            <ul class="svr-list">
-              <li><span class="mono">01</span><span data-i18n="svrP1">DefiniÃ§Ã£o de direÃ§Ã£o e prioridades</span></li>
-              <li><span class="mono">02</span><span data-i18n="svrP2">EstruturaÃ§Ã£o antes da exposiÃ§Ã£o pÃºblica</span></li>
-              <li><span class="mono">03</span><span data-i18n="svrP3">ComunicaÃ§Ã£o sÃ³ com base confirmada</span></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-contact-cta" aria-labelledby="cta-title">
-      <div class="container cta-banner" data-reveal>
-        <div>
-          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span data-i18n="ctaEyebrow">Contato</span></p>
-          <h2 id="cta-title" class="section-title" data-i18n="ctaTitle">Tem um projeto ou ideia?</h2>
-          <p class="section-lead" data-i18n="ctaLead">Estou aberto a oportunidades, colaboraÃ§Ãµes e conversas sobre desenvolvimento.</p>
-        </div>
-        <div class="cta-actions">
-          <a class="btn btn-primary" href="/contato.html" data-magnetic><span data-i18n="ctaContact">Entrar em contato</span></a>
-          <a class="btn btn-ghost" href="https://github.com/NLYNY" target="_blank" rel="noopener noreferrer" data-magnetic><span>GitHub</span></a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <span class="brand-mark" aria-hidden="true">MV</span>
-        <div>
-          <strong>Marcos Vinicius</strong>
-          <p data-i18n="footerTagline">Desenvolvedor Full Stack em formaÃ§Ã£o</p>
-        </div>
-      </div>
-      <nav class="footer-nav" aria-label="RodapÃ©">
-        <a href="/projetos.html" data-i18n="navProjects">Projetos</a>
-        <a href="/sistemas.html" data-i18n="navSystems">Sistemas</a>
-        <a href="/contato.html" data-i18n="navContact">Contato</a>
-        <a href="https://github.com/NLYNY" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </nav>
-      <p class="footer-copy mono">Â© <span data-year></span> Marcos Vinicius</p>
     </div>
-  </footer>
-
-  <script src="/assets/js/i18n.js"></script>
+  </section><section class="chapter flip" id="projetos"><div class="anchor" data-pose="work"><img class="poster" src="/art/matter.webp" alt="" width="920" height="920">
+    <button class="rotate" aria-label="Girar escultura 3D" title="Girar escultura 3D"></button></div>
+    <div class="copy"><h2 class="eyebrow">Projetos em destaque</h2>
+      <div class="selection">
+        <article class="choice">
+          <h3><button aria-expanded="true" data-index="0" aria-controls="occds">OCCDS BETA<i aria-hidden="true"></i></button></h3>
+          <div id="occds" >
+            <small>Web &nbsp; / &nbsp; Implementado &nbsp; / &nbsp; 2025</small>
+            <p>Dashboard financeiro pessoal com visão de fluxo, contas e recorrências.</p><ul class="stack"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>LocalStorage</li></ul>
+            <a class="line-link" href="/cases/occds.html">Ver projeto</a>
+          </div>
+        </article>
+        <article class="choice">
+          <h3><button aria-expanded="false" data-index="1" aria-controls="woocommerce-raffle">WooCommerce Raffle Plugin<i aria-hidden="true"></i></button></h3>
+          <div id="woocommerce-raffle" hidden>
+            <small>Web &nbsp; / &nbsp; Implementado &nbsp; / &nbsp; 2024</small>
+            <p>Plugin WordPress para rifas com numeração, sorteio e painel administrativo.</p><ul class="stack"><li>PHP</li><li>WordPress</li><li>WooCommerce</li><li>MySQL</li></ul>
+            <a class="line-link" href="/cases/woocommerce-raffle.html">Ver projeto</a>
+          </div>
+        </article>
+        <article class="choice">
+          <h3><button aria-expanded="false" data-index="2" aria-controls="bot-discord">Bot Discord<i aria-hidden="true"></i></button></h3>
+          <div id="bot-discord" hidden>
+            <small>Integrações &nbsp; / &nbsp; Protótipo &nbsp; / &nbsp; 2024</small>
+            <p>Bot para automação de comunidade com comandos, moderação e integrações.</p><ul class="stack"><li>Node.js</li><li>discord.js</li><li>APIs</li></ul>
+            <a class="line-link" href="/cases/bot-discord.html">Ver projeto</a>
+          </div>
+        </article></div>
+      <a class="action" href="/projetos.html"><svg aria-hidden="true" class="icon grid" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><g fill="currentColor" stroke="none"><rect x="3" y="3" width="7.5" height="7.5" rx="1.4"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.4"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.4"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.4"/></g></svg>Todos os projetos</a>
+    </div></section><section class="chapter" id="sistemas">
+    <div class="copy"><p class="eyebrow">Desenvolvimento</p><h2>Sistemas</h2>
+      <div class="services"><a href="/cases/occds.html"><strong>Aplicações web</strong><small>HTML · CSS · JavaScript</small></a><a href="/cases/android-tool.html"><strong>Ferramentas desktop</strong><small>Python · ADB · Tkinter</small></a><a href="/cases/bot-discord.html"><strong>Integrações e bots</strong><small>Node.js · discord.js · APIs</small></a></div>
+      <a class="line-link" href="/dev#linguagens">Tecnologias</a>
+    </div><div class="anchor" data-pose="systems"><img class="poster" src="/art/matter.webp" alt="" width="920" height="920">
+    <button class="rotate" aria-label="Girar escultura 3D" title="Girar escultura 3D"></button></div></section><section class="chapter flip" id="sobre"><div class="anchor" data-pose="about"><img class="poster" src="/art/matter.webp" alt="" width="920" height="920">
+    <button class="rotate" aria-label="Girar escultura 3D" title="Girar escultura 3D"></button></div>
+    <div class="copy"><p class="eyebrow">Sobre</p><h2>Marcos<br>Vinicius</h2><p>Sou Marcos Vinicius, desenvolvedor full stack no Brasil. Comecei criando ferramentas para o meu dia a dia, de um painel de finanças a um utilitário para configurar celulares Android.</p>
+      <div class="inline-links"><a class="line-link" href="/sobre.html">Mais sobre mim</a><a class="line-link" href="/svr.html">SVR</a></div>
+    </div></section><section class="chapter contact" id="contato">
+    <div class="copy"><p class="eyebrow">Contato</p><h2>Vamos conversar?</h2><p>Me conte o que você quer construir, o que já existe e onde posso ajudar.</p>
+      <div class="addresses"><div><a data-email>Email</a><button data-copy="" aria-label="Copiar e-mail"><svg aria-hidden="true" class="icon copy" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16V5a2 2 0 0 1 2-2h10"/></svg></button></div>
+      <div><a href="https://github.com/srvini6785" rel="noopener noreferrer" target="_blank">GitHub</a></div>
+      <div><a href="https://discord.com/users/1391275957121192037" target="_blank" rel="noopener noreferrer">Discord · @nlyny</a><button data-copy="nlyny" aria-label="Copiar Discord"><svg aria-hidden="true" class="icon copy" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16V5a2 2 0 0 1 2-2h10"/></svg></button></div></div>
+    </div><div class="anchor" data-pose="contact"><img class="poster" src="/art/matter.webp" alt="" width="920" height="920">
+    <button class="rotate" aria-label="Girar escultura 3D" title="Girar escultura 3D"></button></div></section></main>
+    <footer><span>© 2026 Marcos Vinicius</span><a href="https://github.com/srvini6785" target="_blank" rel="noopener noreferrer">GitHub</a><a href="#conteudo">Voltar ao topo</a></footer></div>
 </body>
 </html>

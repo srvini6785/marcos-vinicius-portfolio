@@ -25,7 +25,7 @@ app.get('/api/discord/profile', (_request, response) => {
 
 app.use('/assets', express.static(path.join(root, 'assets'), { dotfiles: 'deny' }));
 
-const publicPages = new Set(['index.html', 'svr.html', 'projetos.html', 'sistemas.html', 'contato.html']);
+const publicPages = new Set(['index.html', 'svr.html', 'sistemas.html', 'contato.html', 'dev.html']);
 app.get('/', (_request, response) => response.sendFile(path.join(root, 'index.html')));
 app.get('/:page', (request, response, next) => {
   if (!publicPages.has(request.params.page)) return next();

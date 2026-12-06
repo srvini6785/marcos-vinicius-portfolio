@@ -1,7 +1,14 @@
+import {metrics} from '../../src/data/metrics.js';
 // Columns share a fixed order so a missing locale fails during the build.
 export const languages = { 'pt-BR': 'Português', en: 'English', es: 'Español', fr: 'Français', de: 'Deutsch' };
 const keys = Object.keys(languages);
 const labels = {
+  pending: 'A confirmar|Unconfirmed|Por confirmar|À préciser|Offen',
+  buildingBadge: 'Em desenvolvimento|In development|En desarrollo|En développement|In Entwicklung',
+  svrProduct: 'Produtos|Products|Productos|Produits|Produkte',
+  svrImplemented: 'Implementado|Implemented|Implementado|Implémenté|Implementiert',
+  svrPreview: 'Ver site em construção|See the site under construction|Ver sitio en construcción|Voir le site en construction|Website im Aufbau ansehen',
+  dev: 'Dev|Dev|Dev|Dev|Dev',
   skip: 'Pular para o conteúdo|Skip to content|Saltar al contenido|Aller au contenu|Zum Inhalt',
   home: 'Início|Home|Inicio|Accueil|Start',
   work: 'Projetos|Projects|Proyectos|Projets|Projekte',
@@ -15,7 +22,6 @@ const labels = {
   intro: 'Desenvolvo aplicações web, automações e ferramentas para desktop.|I build web apps, automations and desktop tools.|Desarrollo aplicaciones web, automatizaciones y herramientas de escritorio.|Je développe des applications web, des automatisations et des outils de bureau.|Ich entwickle Webanwendungen, Automatisierungen und Desktop-Tools.',
   show: 'Ver projetos|Explore projects|Ver proyectos|Voir les projets|Projekte ansehen',
   explore: 'Role para explorar|Scroll to explore|Desliza para explorar|Défiler pour explorer|Zum Entdecken scrollen',
-  available: 'Disponível para projetos|Available for work|Disponible para proyectos|Disponible pour des projets|Verfügbar für Projekte',
   soundOff: 'Som desligado|Sound off|Sonido apagado|Son désactivé|Ton aus',
   soundOn: 'Som ligado|Sound on|Sonido activado|Son activé|Ton an',
   rotate: 'Girar escultura 3D|Rotate 3D sculpture|Girar escultura 3D|Faire pivoter la sculpture 3D|3D-Skulptur drehen',
@@ -25,23 +31,19 @@ const labels = {
   all: 'Todos|All|Todos|Tous|Alle',
   allWork: 'Todos os projetos|All projects|Todos los proyectos|Tous les projets|Alle Projekte',
   read: 'Ver projeto|View project|Ver proyecto|Voir le projet|Projekt ansehen',
-  next: 'Próximo projeto|Next project|Siguiente proyecto|Projet suivant|Nächstes Projekt',
   art: 'Representação abstrata|Abstract study|Representación abstracta|Illustration abstraite|Abstrakte Darstellung',
   engineering: 'Desenvolvimento|Development|Desarrollo|Développement|Entwicklung',
-  craft: 'Como trabalho|How I work|Cómo trabajo|Ma méthode|Meine Arbeitsweise',
   web: 'Aplicações web|Web applications|Aplicaciones web|Applications web|Webanwendungen',
   desktop: 'Ferramentas desktop|Desktop tools|Herramientas de escritorio|Outils de bureau|Desktop-Tools',
   api: 'Integrações e bots|Integrations and bots|Integraciones y bots|Intégrations et bots|Integrationen und Bots',
   software: 'Tecnologias|Technologies|Tecnologías|Technologies|Technologien',
   learn: 'Mais sobre mim|More about me|Más sobre mí|Mon parcours|Mehr über mich',
-  bio: 'Sou Marcos Vinicius, desenvolvedor full stack em formação no Brasil. Comecei criando ferramentas para o meu dia a dia, de um painel de finanças a um utilitário para configurar celulares Android.|I’m Marcos Vinicius, a full stack developer in training based in Brazil. I started by building tools for my daily routine, from a finance dashboard to a utility for setting up Android phones.|Soy Marcos Vinicius, desarrollador full stack en formación en Brasil. Empecé creando herramientas para mi día a día, desde un panel financiero hasta una utilidad para configurar móviles Android.|Je suis Marcos Vinicius, développeur full stack en formation au Brésil. J’ai commencé par créer mes propres outils, d’un tableau de bord financier à un utilitaire de configuration Android.|Ich bin Marcos Vinicius, angehender Full-Stack-Entwickler aus Brasilien. Angefangen habe ich mit Werkzeugen für meinen Alltag, von einem Finanzdashboard bis hin zur Einrichtung von Android-Geräten.',
-  approach: 'Antes de escolher a tecnologia, procuro entender onde a pessoa perde tempo. Desenho o fluxo, construo uma primeira versão e registro as decisões que vão orientar as próximas mudanças.|Before picking a technology, I look for where people lose time. I map the workflow, build a first version and document the decisions behind future changes.|Antes de elegir una tecnología, busco dónde se pierde tiempo. Diseño el flujo, construyo una primera versión y documento las decisiones para los próximos cambios.|Avant de choisir une technologie, je cherche où les utilisateurs perdent du temps. Je dessine le parcours, réalise une première version et documente les décisions qui guideront la suite.|Vor der Technikwahl untersuche ich, wo Zeit verloren geht. Ich skizziere den Ablauf, entwickle eine erste Version und dokumentiere die Entscheidungen für spätere Änderungen.',
+  bio: 'Sou Marcos Vinicius, desenvolvedor full stack no Brasil. Comecei criando ferramentas para o meu dia a dia, de um painel de finanças a um utilitário para configurar celulares Android.|I’m Marcos Vinicius, a full stack developer in training based in Brazil. I started by building tools for my daily routine, from a finance dashboard to a utility for setting up Android phones.|Soy Marcos Vinicius, desarrollador full stack en formación en Brasil. Empecé creando herramientas para mi día a día, desde un panel financiero hasta una utilidad para configurar móviles Android.|Je suis Marcos Vinicius, développeur full stack en formation au Brésil. J’ai commencé par créer mes propres outils, d’un tableau de bord financier à un utilitaire de configuration Android.|Ich bin Marcos Vinicius, angehender Full-Stack-Entwickler aus Brasilien. Angefangen habe ich mit Werkzeugen für meinen Alltag, von einem Finanzdashboard bis hin zur Einrichtung von Android-Geräten.',
   community: 'Comunidades do Discord|Discord communities|Comunidades de Discord|Communautés Discord|Discord-Communitys',
-  history: 'Atuei na moderação de mais de 30 comunidades do Discord, hoje inativas. Elas somavam cerca de 15 milhões de membros, com possíveis repetições entre servidores.|I helped moderate more than 30 Discord communities that are now inactive. Together they had about 15 million memberships, including people on multiple servers.|Moderé más de 30 comunidades de Discord, hoy inactivas. Sumaban unos 15 millones de miembros, con posibles repeticiones entre servidores.|J’ai modéré plus de 30 communautés Discord désormais inactives. Elles comptaient environ 15 millions d’inscriptions, doublons possibles entre serveurs compris.|Ich moderierte über 30 inzwischen inaktive Discord-Communitys mit zusammen rund 15 Millionen Mitgliedschaften, einschließlich Mehrfachmitgliedschaften.',
+  communityNote: 'Os totais somam os membros de cada servidor. Uma pessoa pode aparecer em mais de uma comunidade.|Totals add up each server’s members, with possible overlap between them — not unique members.|Los totales suman miembros de cada servidor, con posibles repeticiones entre ellos: no son miembros únicos.|Les totaux additionnent les membres de chaque serveur, avec doublons possibles — ce ne sont pas des membres uniques.|Die Summen addieren die Mitglieder jedes Servers, mit möglichen Überschneidungen — keine eindeutigen Mitglieder.',
   tools: 'Ferramentas|Tools|Herramientas|Outils|Werkzeuge',
   code: 'Linguagens e estudos|Languages and studies|Lenguajes y estudios|Langages et études|Sprachen und Lernfelder',
-  initiative: 'Iniciativa em formação|Early-stage initiative|Iniciativa en formación|Initiative en préparation|Initiative im Aufbau',
-  svr: 'A SVR é uma iniciativa de tecnologia em fase de fundação. Estou definindo qual problema abordar primeiro e o que precisa entrar na primeira versão do produto.|SVR is a technology initiative in its early stages. I’m defining which problem to tackle first and what the first product release needs to include.|SVR es una iniciativa tecnológica en fase de fundación. Estoy definiendo qué problema abordar primero y qué debe incluir la primera versión del producto.|SVR est une initiative technologique en cours de création. Je définis le premier problème à résoudre et les fonctions essentielles du premier produit.|SVR ist eine Technologieinitiative im Aufbau. Ich kläre gerade, welches Problem zuerst gelöst werden soll und was die erste Produktversion braucht.',
+  svr: 'Empresa de desenvolvimento de sistemas e bots personalizados, fundada por Storm e Vini. A SVR nasce da prática de construir e operar ferramentas para comunidades e negócios.|A company building custom systems and bots, founded by Storm and Vini. SVR comes from hands-on experience building and operating tools for communities and businesses.|Empresa de desarrollo de sistemas y bots personalizados, fundada por Storm y Vini. SVR nace de la práctica de construir y operar herramientas para comunidades y negocios.|Une entreprise de systèmes et bots sur mesure fondée par Storm et Vini. SVR naît de l’expérience concrète à construire et opérer des outils pour les communautés et les entreprises.|Ein Unternehmen für maßgeschneiderte Systeme und Bots, gegründet von Storm und Vini. SVR entsteht aus praktischer Erfahrung beim Bauen und Betreiben von Tools für Communities und Unternehmen.',
   discuss: 'Vamos conversar?|Let’s talk.|¿Hablamos?|On en parle ?|Reden wir?',
   invitation: 'Me conte o que você quer construir, o que já existe e onde posso ajudar.|Tell me what you want to build, what you have so far and where I can help.|Cuéntame qué quieres construir, qué tienes y cómo puedo ayudar.|Parlez-moi de votre projet, de ce qui existe et de ce que je peux apporter.|Erzähl mir, was du bauen möchtest, was schon da ist und wo ich helfen kann.',
   copy: 'Copiar|Copy|Copiar|Copier|Kopieren',
@@ -50,18 +52,56 @@ const labels = {
   problem: 'Problema|Problem|Problema|Problème|Problem',
   solution: 'Solução|Solution|Solución|Solution|Lösung',
   contribution: 'Minha contribuição|My contribution|Mi aporte|Ma contribution|Mein Beitrag',
-  decisions: 'Decisões técnicas|Technical decisions|Decisiones técnicas|Choix techniques|Technische Entscheidungen',
   top: 'Voltar ao topo|Back to top|Volver arriba|Retour en haut|Nach oben',
+  open: 'Abrir em nova aba|Open in new tab|Abrir en nueva pestaña|Ouvrir dans un nouvel onglet|In neuem Tab öffnen',
+  ctaWork: 'Ver projetos|See projects|Ver proyectos|Voir les projets|Projekte ansehen',
+  numbersTitle: 'Em números|By the numbers|En números|En chiffres|In Zahlen',
+  nWebsites: 'websites desenvolvidos|websites built|sitios web desarrollados|sites web développés|gebaute Websites',
+  nSystems: 'sistemas empresariais privados|private enterprise systems|sistemas empresariales privados|systèmes d’entreprise privés|private Unternehmenssysteme',
+  nLanguages: 'linguagens de programação|programming languages|lenguajes de programación|langages de programmation|Programmiersprachen',
+  languagesTitle: 'Linguagens de programação|Programming languages|Lenguajes de programación|Langages de programmation|Programmiersprachen',
+  lvlAll: 'Conhecimento e uso|Knowledge and use|Conocimiento y uso|Connaissances et usage|Kenntnisse und Nutzung',
+  projectsTitle: 'Projetos principais|Featured projects|Proyectos principales|Projets principaux|Ausgewählte Projekte',
+  stack: 'Stack|Stack|Stack|Stack|Stack',
+  readCase: 'Ver detalhes|View details|Ver detalles|Voir les détails|Details ansehen',
+  svrPhase: 'Fases|Phases|Fases|Phases|Phasen',
+  svrPlanned: 'Planejado|Planned|Planeado|Planifié|Geplant',
+  svrPhaseFoundation: 'Fundação|Foundation|Fundación|Fondation|Gründung',
+  svrPhaseStructure: 'Estrutura|Structure|Estructura|Structure|Aufbau',
+  svrPhaseAnalysis: 'Análise|Analysis|Análisis|Analyse|Analyse',
+  svrPhaseValidation: 'Validação|Validation|Validación|Validation|Validierung',
+  communityHistory: 'Atuo em comunidades do Discord desde {since}, há mais de {years} anos. Administrei mais de {administered} comunidades, somando cerca de {membersMillions} milhões de membros, e atuei como staff em mais de {staffed} outras, também somando cerca de {membersMillions} milhões. Entre elas, servidores brasileiros como Goularte, It’s a Trap, Let’s Do It e a antiga VDP (encerrada). Essa vivência me deu base prática em moderação em escala, automação, segurança de comunidades e operação de equipes.|Since {since} I have worked in Discord communities: over {years} years of experience. I administered more than {administered} communities, adding up to about {membersMillions} million members, and worked as staff in more than {staffed} others, also adding up to about {membersMillions} million. Among them, Brazilian servers such as Goularte, It’s a Trap, Let’s Do It and the former VDP (now closed). That experience gave me a practical foundation in moderation at scale, automation, community security and team operations.|Desde {since} trabajo en comunidades de Discord: más de {years} años de experiencia. Administré más de {administered} comunidades, sumando unos {membersMillions} millones de miembros, y fui staff en más de {staffed} otras, también sumando unos {membersMillions} millones. Entre ellas, servidores brasileños como Goularte, It’s a Trap, Let’s Do It y la antigua VDP (cerrada). Esa experiencia me dio base práctica en moderación a escala, automatización, seguridad de comunidades y operación de equipos.|Depuis {since}, je travaille dans des communautés Discord : plus de {years} ans d’expérience. J’ai administré plus de {administered} communautés, totalisant environ {membersMillions} millions de membres, et j’ai été staff dans plus de {staffed} autres, totalisant aussi environ {membersMillions} millions. Parmi elles, des serveurs brésiliens comme Goularte, It’s a Trap, Let’s Do It et l’ancienne VDP (fermée). Cette expérience m’a donné une base pratique en modération à grande échelle, automatisation, sécurité des communautés et opération d’équipes.|Seit {since} arbeite ich in Discord-Communities: mehr als {years} Jahre Erfahrung. Ich habe mehr als {administered} Communities verwaltet — zusammen rund {membersMillions} Millionen Mitglieder — und war Staff in mehr als {staffed} weiteren, ebenfalls rund {membersMillions} Millionen. Darunter brasilianische Server wie Goularte, It’s a Trap, Let’s Do It und das ehemalige VDP (geschlossen). Diese Erfahrung gab mir praktische Grundlagen in Moderation im großen Stil, Automatisierung, Community-Sicherheit und Team-Operation.',
+  skills: 'Linguagens|Languages|Lenguajes|Langages|Sprachen',
+  people: 'Comunidades|Communities|Comunidades|Communautés|Communitys',
+  statement: 'Desenvolvo sistemas web e automações que conectam ferramentas e eliminam tarefas manuais.|I build web systems and automations that connect tools and cut manual work.|Desarrollo sistemas web y automatizaciones que conectan herramientas y eliminan tareas manuales.|Je développe des systèmes web et des automatisations pour relier les outils et réduire le travail manuel.|Ich entwickle Websysteme und Automatisierungen, die Werkzeuge verbinden und Handarbeit reduzieren.',
+  years: 'anos em comunidades|years in communities|años en comunidades|ans en communautés|Jahre in Communitys',
+  since: 'Desde {since}|Since {since}|Desde {since}|Depuis {since}|Seit {since}',
+  prompt: 'Escolha uma linguagem para ver um exemplo de código.|Choose a language to see a code sample.|Elige un lenguaje para ver un ejemplo de código.|Sélectionnez un langage pour voir un exemple de code.|Wähle eine Sprache für ein Codebeispiel.',
+  founders: 'Fundadores|Founders|Fundadores|Fondateurs|Gründer',
+  website: 'Site institucional|Company website|Web corporativa|Site vitrine|Firmenwebsite',
+  private: '{websites}+ websites e {systems}+ sistemas empresariais privados|{websites}+ websites and {systems}+ private business systems|{websites}+ sitios web y {systems}+ sistemas empresariales privados|{websites}+ sites et {systems}+ systèmes d’entreprise privés|{websites}+ Websites und {systems}+ private Unternehmenssysteme',
+  privateNote: 'Os trabalhos privados ficam fora deste catálogo para preservar a identidade dos clientes.|Private work stays outside this catalogue to protect client identities.|Los trabajos privados se omiten para proteger la identidad de los clientes.|Les réalisations privées restent confidentielles pour protéger l’identité des clients.|Private Arbeiten bleiben zum Schutz der Kundenidentität unveröffentlicht.',
+  unavailable: 'Presença indisponível|Presence unavailable|Presencia no disponible|Présence indisponible|Status nicht verfügbar',
+  profile: 'Ver perfil|View profile|Ver perfil|Voir le profil|Profil öffnen',
+  online: 'Disponível|Online|En línea|En ligne|Online',
+  idle: 'Ausente|Idle|Ausente|Absent|Abwesend',
+  dnd: 'Não perturbar|Do not disturb|No molestar|Ne pas déranger|Bitte nicht stören',
+  offline: 'Offline|Offline|Sin conexión|Hors ligne|Offline',
+  illustration: 'Ilustração do projeto|Project illustration|Ilustración del proyecto|Illustration du projet|Projektillustration',
+  email: 'Enviar e-mail|Send email|Enviar correo|Envoyer un e-mail|E-Mail senden',
+  details: 'Como funciona|How it works|Cómo funciona|Fonctionnement|Funktionsweise',
+  communityTitle: 'Discord & Community Systems|Discord & Community Systems|Discord & Community Systems|Discord & Community Systems|Discord & Community Systems',
+  projectContribution: 'O que eu fiz|What I did|Lo que hice|Ce que j’ai fait|Was ich getan habe',
 };
 const columns = Object.entries(labels).map(([k, v]) => {
-  const words = v.split('|');
-  if (words.length !== keys.length) throw new Error('Missing translation for ' + k);
+  const words = v.replace(/\{(\w+)\}/g, (_, key) => {
+    if (!Object.hasOwn(metrics,key)) throw Error('Unknown metric: ' + key);
+    return metrics[key];
+  }).split('|');
+  if (words.length !== keys.length || words.some(word => !word.trim())) throw new Error('Missing translation for ' + k);
   return [k, words];
 });
 export function strings(locale) {
   const position = Math.max(0, keys.indexOf(locale));
   return Object.fromEntries(columns.map(([key, values]) => [key, values[position]]));
-}
-export function local(obj, locale) {
-  return obj[locale === 'pt-BR' ? 'pt' : locale] || obj.pt;
 }

@@ -9,7 +9,14 @@ const profileApiUrl = process.env.PROFILE_API_URL?.trim() || '';
 const profileApiSecret = process.env.PROFILE_INGEST_SECRET?.trim() || '';
 const validSnowflake = (value) => /^\d{17,20}$/.test(value);
 
-if (!token || !validSnowflake(guildId) || !validSnowflake(userId) || !profileApiUrl || !profileApiSecret) {
+function secureEndpoint(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && !url.username && !url.password && url.pathname === '/api/discord/profile';
+  } catch { return false; }
+}
+
+if (!token || !validSnowflake(guildId) || !validSnowflake(userId) || !secureEndpoint(profileApiUrl) || !profileApiSecret) {
   console.error('[discord] Required bot and profile API environment variables are missing or invalid.');
   process.exit(1);
 }
@@ -60,6 +67,7 @@ async function publishPresence(connection) {
   try {
     const response = await fetch(profileApiUrl, {
       method: 'POST',
+      redirect: 'error',
       headers: {
         Authorization: `Bearer ${profileApiSecret}`,
         'Content-Type': 'application/json',
@@ -70,7 +78,7 @@ async function publishPresence(connection) {
 
     if (!response.ok) console.error(`[profile] Update rejected by API (${response.status}).`);
   } catch (error) {
-    console.error('[profile] Could not publish the current presence:', error.message);
+    console.error('[profile] Could not publish the current presence.');
   } finally {
     clearTimeout(timeout);
   }
@@ -90,7 +98,7 @@ function schedulePublish(connection = null) {
 function refreshTargetPresence(guild) {
   if (!guild || guild.id !== guildId) return;
   targetGuildAvailable = true;
-  savePresence(guild.presences.cache.get(userId));
+  if (!savePresence(guild.presences.cache.get(userId))) lastPresence = null;
   schedulePublish();
 }
 
@@ -108,11 +116,13 @@ client.once('ready', (readyClient) => {
 });
 
 client.on('guildAvailable', (guild) => refreshTargetPresence(guild));
-client.on('guildDelete', (guild) => {
+client.on('guildUnavailable', markUnavailable);
+client.on('guildDelete', markUnavailable);
+function markUnavailable(guild) {
   if (guild.id !== guildId) return;
   targetGuildAvailable = false;
   schedulePublish('unavailable');
-});
+}
 client.on('presenceUpdate', (_oldPresence, newPresence) => {
   if (savePresence(newPresence)) schedulePublish();
 });
@@ -121,14 +131,16 @@ client.on('shardResume', () => {
   targetGuildAvailable = Boolean(client.guilds.cache.has(guildId));
   refreshTargetPresence(client.guilds.cache.get(guildId));
 });
-client.on('error', (error) => console.error('[discord] Gateway error:', error.message));
+client.on('error', (error) => console.error('[discord] Gateway error.'));
 
 const heartbeat = setInterval(() => {
   if (client.isReady()) schedulePublish();
 }, 4 * 60 * 1000);
 
 client.login(token).catch((error) => {
-  console.error('[discord] Could not connect to the Gateway:', error.message);
+  console.error('[discord] Could not connect to the Gateway.');
+  clearInterval(heartbeat);
+  client.destroy();
   process.exitCode = 1;
 });
 
