@@ -96,6 +96,8 @@ function devCase(item,d) {
     '<small>'+d[item.stage]+'</small>',tags(item),
     '<a class="line-link" href="#context">'+d.context+'</a></div>',
     sculpture(d,'systems'),'</section><div class="details" id="context">',
+    row(d.context,item.problem),
+    row(d.contribution,item.work),
     row(d.solution,item.detail),
     row(item.id==='svr'?d.svrProduct:d.software,mark||d.pending),
     '<div class="end-links"><a href="/dev#'+item.id+'">'+d.allWork+' · Dev</a>'+url+'</div></div></article>',
@@ -106,7 +108,7 @@ function inside(page,d,items) {
   if(item) return devCase(item,d);
   return `<section class="chapter"><div class="copy">${eyebrow(d.about)}
     <h1>Marcos Vinicius</h1><p>${d.bio}</p><a class="line-link" href="/dev#comunidades">${d.community}</a></div>
-    ${sculpture(d,'about')}</section>`;
+    ${sculpture(d,'about')}</section><div class="details">${row(d.engineering,d.bioApproach)}${row(d.contribution,d.bioDirection)}</div>`;
 }
 export function render(page,lang) {
   const d = strings(lang), items = itemsFor(lang);
